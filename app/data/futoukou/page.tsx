@@ -33,6 +33,7 @@ import {
   FUTOUKOU_LEARNING_OUTCOME_REFLECTED,
   FUTOUKOU_SUPPORT_NEEDS,
   FUTOUKOU_POST_JUNIOR_HIGH_EXPERIENCE,
+  FUTOUKOU_SUPPORT_CENTER_SCALE,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -300,6 +301,29 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/shussekiritsu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-11-29追加。上の「出席扱いになる割合は機関によって差がある」カードは
+              学校側の行政統計だったが、今回は教育支援センターを設置する教育委員会・
+              施設自身への実態調査（文部科学省委託調査）から、1施設あたり実際に何人が
+              通っているかという利用規模を見せるカード（出典・検証経緯はlib/data/
+              futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>教育支援センター、1施設の1日の利用者は平均8人程度</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省の委託調査（{FUTOUKOU_SUPPORT_CENTER_SCALE.publishedAt}公表、全国{FUTOUKOU_SUPPORT_CENTER_SCALE.validResponses.total.toLocaleString()}の教育委員会が回答）によると、{FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.month}時点の教育支援センター（適応指導教室）の1日あたり利用人数は、単独施設で平均{FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average}人（中央値{FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.median}人）、他施設と複合・併設されている施設で平均{FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.average}人（中央値{FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.median}人）でした。全国35万人超の不登校児童生徒数に対し、1つ1つの施設の受け入れ規模は小さいことがわかります。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '単独施設・平均', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average, unit: '人' },
+                { label: '単独施設・中央値', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.median, unit: '人' },
+                { label: '複合/併設・平均', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.average, unit: '人' },
+                { label: '複合/併設・中央値', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.median, unit: '人' },
+              ]}
+            />
+            <Link href="/data/futoukou/riyoukibo" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

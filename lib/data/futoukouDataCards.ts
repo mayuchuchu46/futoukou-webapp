@@ -39,6 +39,7 @@ import {
   FUTOUKOU_CONTINUATION_RATE_COMBINED,
   FUTOUKOU_CONSULTATION_STATUS_R7,
   FUTOUKOU_NATIONAL_AVG_PER_1000_R7,
+  FUTOUKOU_SUPPORT_CENTER_SCALE,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -685,6 +686,29 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: `高校生（${FUTOUKOU_LATEST_R7.label}）`, value: FUTOUKOU_LATEST_R7.highSchoolTotal, unit: '人' },
         { label: `新規不登校・高校（${FUTOUKOU_LATEST_R7.label}）`, value: FUTOUKOU_LATEST_R7.newHighSchoolTotal, unit: '人' },
         { label: `特別支援学校（高等部、${FUTOUKOU_LATEST_R7.label}）`, value: FUTOUKOU_LATEST_R7.specialSupportHighSchoolTotal, unit: '人' },
+      ],
+    },
+  },
+  {
+    // 2026-11-29追加。既存の'shussekiritsu'カード（学校側の行政統計から見た教育支援
+    // センターの出席扱い率）とは別に、教育支援センターの設置主体（教育委員会・施設）
+    // 自身への実態調査から、1施設あたりの実際の利用規模を見せるカード。相互確認の
+    // 経緯はfutoukouStats.tsのFUTOUKOU_SUPPORT_CENTER_SCALEのコメント参照。
+    slug: 'riyoukibo',
+    addedAt: '2026-11-29',
+    title: '教育支援センター、1施設の1日の利用者は平均8人程度',
+    headlineValue: `${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average}人`,
+    headlineLabel: `教育支援センター（単独施設）の1日あたり平均利用人数（${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.month}、文部科学省委託調査）`,
+    description: `文部科学省の委託調査（${FUTOUKOU_SUPPORT_CENTER_SCALE.publishedAt}公表、全国${FUTOUKOU_SUPPORT_CENTER_SCALE.validResponses.total.toLocaleString()}の教育委員会が回答）によると、${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.month}時点で教育支援センター（適応指導教室）単独施設の1日あたり利用人数は平均${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average}人（中央値${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.median}人）、他の公共・民間施設と複合または併設されている施設では平均${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.average}人（中央値${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.median}人）でした。全国で35万人を超える不登校児童生徒数の規模に対し、1つ1つの施設が実際に受け入れている人数は小規模であることがわかります（なお${FUTOUKOU_SUPPORT_CENTER_SCALE.annualUsers.fiscalYear}の年間利用児童生徒数は、別集計で全国合計${FUTOUKOU_SUPPORT_CENTER_SCALE.annualUsers.total.toLocaleString()}人でした）。`,
+    tweetText: `教育支援センター（適応指導教室）、1施設あたりの1日の利用者は単独施設で平均${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average}人（中央値${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.median}人）。全国35万人超の不登校児童生徒数に対し、1つ1つの居場所の規模は意外と小さいようです。`,
+    chart: {
+      type: 'bars',
+      caption: `${FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.month}の1日あたり利用人数（単独施設・複合または併設施設別）。`,
+      stats: [
+        { label: '単独施設・平均', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.average, unit: '人' },
+        { label: '単独施設・中央値', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.standalone.median, unit: '人' },
+        { label: '複合/併設・平均', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.average, unit: '人' },
+        { label: '複合/併設・中央値', value: FUTOUKOU_SUPPORT_CENTER_SCALE.dailyAverage.combined.median, unit: '人' },
       ],
     },
   },
