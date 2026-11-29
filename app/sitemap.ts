@@ -268,11 +268,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // 教育支援センター紹介ページ（/gakko/shien/[no]）。app/gakko/shien/[no]/page.tsxの
-  // hasEnoughInfoと同じ条件（addressが確認できている施設のみindex対象）に合わせる
-  // （2026-11-02追加、「個別施設への直リンクして欲しかった」との指摘を受けて個別
-  // ページを追加した際に合わせて追加）。
+  // hasEnoughInfoと同じ条件に合わせる（2026-11-02追加、「個別施設への直リンクして
+  // 欲しかった」との指摘を受けて個別ページを追加した際に合わせて追加。2026-11-29、
+  // address条件のみだと471件中345件がindex対象になるが、うち314件はnoteもofficialUrlも
+  // 無いテンプレート的な薄いページだったため、noteかofficialUrlのいずれかも必須の条件に
+  // 強化した。詳細はpage.tsx側のコメントとfutoukou-seo-drop-2026-11.md参照）。
   const shienEntries: MetadataRoute.Sitemap = EDUCATION_SUPPORT_CENTERS.filter(
-    (s) => s.address
+    (s) => s.address && (s.note || s.officialUrl)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/shien/${s.no}`,
     changeFrequency: 'monthly',
