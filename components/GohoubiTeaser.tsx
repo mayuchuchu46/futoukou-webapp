@@ -12,6 +12,11 @@ import Link from 'next/link';
 // 取得できた場合はそのプレビュー文言に差し替え、リンク先も一覧ページ
 // （/gohoubi/voices）に変える。未取得・0件の間は従来どおり静的な説明文と
 // /gohoubiへのリンクのまま（壊れた見た目にしない）。
+//
+// [2026-11-29] KotobaTeaser.tsxと合わせてデザイン改善。塗りつぶしバッジ型を
+// やめて、アイコンを円形バッジに収めた見出しテキストのみの形に整理。
+// プレビュー文言も1行省略から2行クランプ（.qtext-clamp-2）に変更し、
+// 読める情報量を増やした。
 export default function GohoubiTeaser() {
   const [preview, setPreview] = useState<string | null>(null);
 
@@ -33,40 +38,42 @@ export default function GohoubiTeaser() {
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
+        gap: 12,
         margin: '0 0 10px',
-        padding: '10px 14px',
-        border: '2px solid var(--main)',
-        background: 'linear-gradient(135deg, #ffffff 0%, var(--sub) 160%)',
+        padding: '12px 14px',
+        border: '1px solid var(--border)',
+        background: 'var(--card)',
         textDecoration: 'none',
         color: 'inherit',
       }}
     >
-      <span style={{ flex: '0 0 auto', fontSize: 22, lineHeight: 1 }}>🎁</span>
+      <span
+        aria-hidden="true"
+        style={{
+          flex: '0 0 auto',
+          width: 40,
+          height: 40,
+          borderRadius: '50%',
+          background: 'var(--sub)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: 19,
+          lineHeight: 1,
+        }}
+      >
+        🎁
+      </span>
       <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: 'var(--main)' }}>親のご褒美クラブ</span>
         <span
-          style={{
-            display: 'inline-block',
-            fontWeight: 800,
-            fontSize: 15,
-            color: '#fff',
-            background: 'var(--main)',
-            padding: '2px 9px',
-            borderRadius: 6,
-            letterSpacing: '0.02em',
-          }}
-        >
-          親のご褒美クラブ
-        </span>
-        <span
+          className={preview ? 'qtext-clamp-2' : undefined}
           style={{
             display: 'block',
             fontSize: 11.5,
             color: 'var(--muted)',
-            marginTop: 4,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
+            marginTop: 3,
+            lineHeight: 1.5,
           }}
         >
           {preview || '今日の頑張りを入れると、ご褒美を提案します'}

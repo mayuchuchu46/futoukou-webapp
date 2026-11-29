@@ -4,7 +4,14 @@ import Link from 'next/link';
 // 直書きしていたJSXを、PC（960px以上）ではPcSidebar側にも同じものを出したい
 // （「PCはこの２つはサイドにおくのでいいかも」との指摘を受けて、FutoukouDataTeaserと
 // 合わせてサイドへ移動）ため、FutoukouDataTeaserと同じ形でコンポーネント化した
-// （2026-11-09）。見た目・文言は移動前のまま変更していない。
+// （2026-11-09）。
+//
+// [2026-11-29] 「子どもの本音翻訳・親のご褒美クラブもデザイン改善して」との指摘を
+// 受けて、塗りつぶしバッジ型から見直し。この2つは「入力すると提案が返ってくる
+// ミニツール」という役割は変えず、CTAバナーのままにしつつ、アイコンを円形バッジに
+// 収めて見出しをテキストのみに整理し、細い枠線に変更して圧迫感を減らした
+// （GohoubiTeaser.tsxと共通デザイン）。語録（GorokuTeaser.tsx）は「読んで良さを
+// 感じる」コンテンツなので、こちらとは別に引用カード風デザインのまま据え置き。
 export default function KotobaTeaser() {
   return (
     <Link
@@ -14,32 +21,35 @@ export default function KotobaTeaser() {
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
+        gap: 12,
         margin: '0 0 10px',
-        padding: '10px 14px',
-        border: '2px solid var(--main)',
-        background: 'linear-gradient(135deg, #ffffff 0%, var(--sub) 160%)',
+        padding: '12px 14px',
+        border: '1px solid var(--border)',
+        background: 'var(--card)',
         textDecoration: 'none',
         color: 'inherit',
       }}
     >
-      <span style={{ flex: '0 0 auto', fontSize: 22, lineHeight: 1 }}>💬</span>
+      <span
+        aria-hidden="true"
+        style={{
+          flex: '0 0 auto',
+          width: 40,
+          height: 40,
+          borderRadius: '50%',
+          background: 'var(--sub)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: 19,
+          lineHeight: 1,
+        }}
+      >
+        💬
+      </span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span
-          style={{
-            display: 'inline-block',
-            fontWeight: 800,
-            fontSize: 15,
-            color: '#fff',
-            background: 'var(--main)',
-            padding: '2px 9px',
-            borderRadius: 6,
-            letterSpacing: '0.02em',
-          }}
-        >
-          子どもの本音翻訳
-        </span>
-        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--muted)', marginTop: 4 }}>子供が言った一言を、気持ちと返し方に変換します</span>
+        <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: 'var(--main)' }}>子どもの本音翻訳</span>
+        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--muted)', marginTop: 3 }}>子供が言った一言を、気持ちと返し方に変換します</span>
       </span>
       <span style={{ flex: '0 0 auto', color: 'var(--main)', fontWeight: 700 }}>›</span>
     </Link>
