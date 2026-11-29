@@ -134,13 +134,26 @@ export default async function FutoukouDataCardPage({
             </div>
           </div>
 
+          {/* このデータを読んで気になったことをそのまま相談につなげる導線（2026-11-29追加、
+              「データでみる不登校のページもニュースページのように、これに関して質問して
+              みるみたいな箇所ほしい」との要望を受けて）。app/news/[id]/page.tsxの
+              「このニュース、うちの子にも関係あるかも…」カードと同じ/ask?prefill=…の
+              仕組みを流用し、カードごとのtitle/headlineValueを文面に差し込む。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>
-              うちの子の場合はどうなんだろう……と思ったら
+              このデータ、うちの子にも関係あるかも…と思ったら
             </div>
-            <div className="qtext">登録不要・匿名で、AIと専門家・経験者に相談できます。</div>
-            <Link href="/ask" className="btn-primary sidebar-ask-btn-pink" style={{ textDecoration: 'none', width: '100%' }}>
-              相談してみる →
+            <div className="qtext">
+              気になったことをそのまま相談できます。登録不要・匿名で使えます。
+            </div>
+            <Link
+              href={`/ask?prefill=${encodeURIComponent(`「${card.title}」というデータ（${card.headlineValue}）を見て、気になっていることがあります。
+
+`)}&childHint=1`}
+              className="btn-primary sidebar-ask-btn-pink"
+              style={{ textDecoration: 'none', width: '100%' }}
+            >
+              このことについて相談する →
             </Link>
           </div>
 
