@@ -47,7 +47,7 @@ export function buildGohoubiShareText(
       : trimmed;
     lines.push(shown, '');
   }
-  lines.push(`どうする先生からのご褒美の提案は「${suggestion.title}」でした！`);
+  lines.push(`どうする先生からのご褒美の提案は「${suggestion.title}」でした！笑`);
 
   if (suggestion.is_product && suggestion.shop_keyword) {
     const link = getShareAffiliateLink(suggestion.shop_keyword);
