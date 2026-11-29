@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { relativeTimeLabel } from '@/lib/relativeTime';
 import ReportButton from '@/components/ReportButton';
 import ReactionIcons from '@/components/ReactionIcons';
 import { GOHOUBI_REACTION_TYPES } from '@/lib/gohoubiReactions';
 import GohoubiClient from '@/app/gohoubi/GohoubiClient';
 import GohoubiProductLinks from '@/components/GohoubiProductLinks';
+import { SITE_URL } from '@/lib/site';
+import { pickShareSuggestion, buildGohoubiShareText } from '@/lib/gohoubiShare';
 
 type Suggestion = { title: string; category: string; reason: string; is_product?: boolean; shop_keyword?: string };
 type Post = {
@@ -68,7 +71,9 @@ export default function VoicesClient() {
 
       {posts?.map((p) => (
         <div className="card" key={p.id} style={{ alignItems: 'flex-start', gap: 8, marginBottom: 10 }}>
-          <div className="muted" style={{ fontSize: 11 }}>{relativeTimeLabel(p.created_at)}</div>
+          <Link href={`/gohoubi/voices/${p.id}`} className="muted" style={{ fontSize: 11 }}>
+            {relativeTimeLabel(p.created_at)}
+          </Link>
           <div className="qtext">{p.text}</div>
           {p.encouragement && (
             <div
@@ -119,6 +124,23 @@ export default function VoicesClient() {
             </div>
             <ReportButton id={p.id} endpoint="/api/gohoubi-voices/report" />
           </div>
+          {/* 他の人の投稿もシェアできるように（2026-11-30追加）。シェア文・OGP画像は
+              その投稿専用ページ（/gohoubi/voices/[id]）を指すので、シェア先では
+              投稿内容を反映したカードが出る。 */}
+          <a
+            className="share-btn"
+            style={{ width: '100%', justifyContent: 'center' }}
+            href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+              text: buildGohoubiShareText(pickShareSuggestion(p.suggestions)),
+              url: `${SITE_URL}/gohoubi/voices/${p.id}`,
+              hashtags: 'どうする先生,親のご褒美クラブ',
+            })}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="share-btn-icon">𝕏</span>
+            この投稿をシェア
+          </a>
         </div>
       ))}
 

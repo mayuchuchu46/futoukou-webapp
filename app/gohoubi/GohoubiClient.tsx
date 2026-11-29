@@ -14,7 +14,7 @@ import {
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
 import GohoubiProductLinks from '@/components/GohoubiProductLinks';
-import { getShareAffiliateLink } from '@/lib/rakutenAffiliate';
+import { pickShareSuggestion, buildGohoubiShareText, buildGohoubiOgParams } from '@/lib/gohoubiShare';
 
 const EXAMPLES = [
   '子どもと長時間、進路の話をした',
@@ -35,6 +35,11 @@ type GohoubiResult = {
   is_fallback: boolean;
   encouragement: string;
   suggestions: Suggestion[];
+  // 投稿がgohoubi_postsに保存できた場合のみ入る（2026-11-30追加）。本人が後から
+  // 自分の投稿ページ（/gohoubi/voices/[id]）を見たりシェアしたりするのに使う。
+  // crisis・fallback・保存失敗時はundefinedのまま（その場合はURLにクエリを
+  // 載せる簡易シェアにフォールバックする）。
+  post_id?: string;
 };
 
 export default function GohoubiClient({ embedded = false }: { embedded?: boolean } = {}) {
@@ -244,47 +249,45 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
             </div>
           )}
 
-          <div className="share-btn-row" style={{ margin: '0 0 10px' }}>
-            {(() => {
-              // シェアするのは「やってみる」を選んだ提案があればそれ、無ければ先頭の提案
-              // （従来通り）。is_productな提案の場合は、アフィリエイトリンクをシェア文に
-              // 添える（2026-11-30追加）。ステマ規制（景品表示法）対応として、
-              // リンクの前に必ず「（PR）」を付けて広告であることを明示する。
-              const sharedSuggestion =
-                (triedItem && result.suggestions.find((s) => s.title === triedItem.title)) ||
-                result.suggestions[0];
-              const shareAffiliateUrl =
-                sharedSuggestion?.is_product && sharedSuggestion.shop_keyword
-                  ? getShareAffiliateLink(sharedSuggestion.shop_keyword)
-                  : null;
-              const shareText = shareAffiliateUrl
-                ? `今日のご褒美は「${sharedSuggestion!.title}」にしました。\n気になった方はこちら（PR）→ ${shareAffiliateUrl}`
-                : `今日のご褒美は「${sharedSuggestion?.title}」にしました。`;
-              // シェアするURLに提案内容を載せて、シェアカード画像
-              // （app/api/gohoubi-og/route.tsx）が共通バナーではなく内容を反映した
-              // 画像になるようにする（2026-11-30追加）。
-              const ogParams = new URLSearchParams({ st: sharedSuggestion?.title || '' });
-              if (sharedSuggestion?.is_product && sharedSuggestion.shop_keyword) {
-                ogParams.set('si', sharedSuggestion.shop_keyword);
-              }
-              const shareUrl = `${SITE_URL}/gohoubi?${ogParams.toString()}`;
-              return (
-                <a
-                  className="share-btn"
-                  href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                    text: shareText,
-                    url: shareUrl,
-                    hashtags: 'どうする先生,親のご褒美クラブ',
-                  })}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="share-btn-icon">𝕏</span>
-                  この結果をシェア
-                </a>
-              );
-            })()}
-          </div>
+          {(() => {
+            // シェアするのは「やってみる」を選んだ提案があればそれ、無ければ先頭の提案
+            // （従来通り）。is_productな提案の場合は、アフィリエイトリンクをシェア文に
+            // （PR）表示付きで添える（lib/gohoubiShare.ts、2026-11-30追加）。
+            const sharedSuggestion = pickShareSuggestion(result.suggestions, triedItem?.title);
+            const shareText = buildGohoubiShareText(sharedSuggestion);
+            // 投稿がgohoubi_postsに保存できていれば、その投稿専用ページ
+            // （/gohoubi/voices/[id]、OGP画像も内容に応じて自動生成される）を
+            // シェア・閲覧用のURLにする。保存できなかった場合（crisis・fallback・
+            // 保存失敗）は、従来通り/gohoubiにクエリを載せる簡易フォールバックにする。
+            const permalinkUrl = result.post_id ? `${SITE_URL}/gohoubi/voices/${result.post_id}` : null;
+            const shareUrl = permalinkUrl || `${SITE_URL}/gohoubi?${buildGohoubiOgParams(sharedSuggestion).toString()}`;
+            return (
+              <>
+                <div className="share-btn-row" style={{ margin: '0 0 10px' }}>
+                  <a
+                    className="share-btn"
+                    href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                      text: shareText,
+                      url: shareUrl,
+                      hashtags: 'どうする先生,親のご褒美クラブ',
+                    })}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="share-btn-icon">𝕏</span>
+                    この結果をシェア
+                  </a>
+                </div>
+                {permalinkUrl && (
+                  <div style={{ textAlign: 'center', margin: '0 0 10px' }}>
+                    <Link href={`/gohoubi/voices/${result.post_id}`} className="backlink" style={{ fontSize: 13 }}>
+                      この投稿のページを見る →
+                    </Link>
+                  </div>
+                )}
+              </>
+            );
+          })()}
 
           <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--main)', background: 'var(--sub)' }}>
             <Link
