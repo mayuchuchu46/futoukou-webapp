@@ -13,8 +13,7 @@ import {
   setGohoubiTried,
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
-import { buildRakutenSearchAffiliateLink, findCuratedRakutenProduct } from '@/lib/rakutenAffiliate';
-import { buildAmazonAffiliateLink, hasCuratedAmazonProduct } from '@/lib/amazonAffiliate';
+import GohoubiProductLinks from '@/components/GohoubiProductLinks';
 
 const EXAMPLES = [
   '子どもと長時間、進路の話をした',
@@ -224,79 +223,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
                 <span className="cat-badge" style={{ background: 'var(--sub)', color: '#1F4A3C' }}>{s.category}</span>
                 <div className="qtext-main">{s.title}</div>
                 <div className="muted" style={{ fontSize: 13 }}>{s.reason}</div>
-                {s.is_product && s.shop_keyword && (() => {
-                  const rakutenProduct = findCuratedRakutenProduct(s.shop_keyword);
-                  return (
-                    <div style={{ width: '100%' }}>
-                      {rakutenProduct && (
-                        <a
-                          href={rakutenProduct.affiliateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                          style={{
-                            display: 'flex',
-                            gap: 10,
-                            alignItems: 'center',
-                            border: '1px solid rgba(0,0,0,0.1)',
-                            borderRadius: 8,
-                            padding: 8,
-                            marginBottom: 8,
-                            textDecoration: 'none',
-                            color: 'inherit',
-                          }}
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={rakutenProduct.imageUrl}
-                            alt={rakutenProduct.name}
-                            style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6, flexShrink: 0 }}
-                          />
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div
-                              style={{
-                                fontSize: 13,
-                                lineHeight: 1.3,
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                display: '-webkit-box',
-                                WebkitLineClamp: 2,
-                                WebkitBoxOrient: 'vertical',
-                              }}
-                            >
-                              {rakutenProduct.name}
-                            </div>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: '#BF0000', marginTop: 2 }}>
-                              {rakutenProduct.price}（参考価格）
-                            </div>
-                          </div>
-                          <span className="share-btn" style={{ flexShrink: 0 }}>楽天で見る</span>
-                        </a>
-                      )}
-                      <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-                        {!rakutenProduct && (
-                          <a
-                            className="share-btn"
-                            style={{ flex: 1, justifyContent: 'center' }}
-                            href={buildRakutenSearchAffiliateLink(s.shop_keyword)}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                          >
-                            楽天市場で探す
-                          </a>
-                        )}
-                        <a
-                          className="share-btn"
-                          style={{ flex: 1, justifyContent: 'center' }}
-                          href={buildAmazonAffiliateLink(s.shop_keyword)}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                        >
-                          {hasCuratedAmazonProduct(s.shop_keyword) ? 'Amazonで見る' : 'Amazonで探す'}
-                        </a>
-                      </div>
-                    </div>
-                  );
-                })()}
+                {s.is_product && s.shop_keyword && <GohoubiProductLinks shopKeyword={s.shop_keyword} />}
                 <button
                   type="button"
                   className={isChecked ? 'btn-secondary' : 'btn-primary'}

@@ -6,8 +6,9 @@ import ReportButton from '@/components/ReportButton';
 import ReactionIcons from '@/components/ReactionIcons';
 import { GOHOUBI_REACTION_TYPES } from '@/lib/gohoubiReactions';
 import GohoubiClient from '@/app/gohoubi/GohoubiClient';
+import GohoubiProductLinks from '@/components/GohoubiProductLinks';
 
-type Suggestion = { title: string; category: string; reason: string };
+type Suggestion = { title: string; category: string; reason: string; is_product?: boolean; shop_keyword?: string };
 type Post = {
   id: string;
   text: string;
@@ -86,12 +87,24 @@ export default function VoicesClient() {
             </div>
           )}
           {p.suggestions?.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {p.suggestions.map((s, i) => (
-                <span key={i} className="cat-badge" style={{ background: 'var(--sub)', color: '#1F4A3C' }}>
-                  {s.title}
-                </span>
+                <div key={i} style={{ width: '100%' }}>
+                  <span className="cat-badge" style={{ background: 'var(--sub)', color: '#1F4A3C' }}>
+                    {s.title}
+                  </span>
+                  {s.is_product && s.shop_keyword && (
+                    <div style={{ marginTop: 6 }}>
+                      <GohoubiProductLinks shopKeyword={s.shop_keyword} />
+                    </div>
+                  )}
+                </div>
               ))}
+            </div>
+          )}
+          {p.suggestions?.some((s) => s.is_product && s.shop_keyword) && (
+            <div className="muted" style={{ fontSize: 11, margin: '0 0 2px' }}>
+              ※商品の画像・リンクや「楽天市場で探す」「Amazonで見る／探す」は広告（アフィリエイトリンク）です。購入いただくと運営者に紹介料が入る場合があります。価格は変動する場合があるため参考価格としてご覧ください。
             </div>
           )}
           <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
