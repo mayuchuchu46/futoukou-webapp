@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 // 「子どもの本音翻訳」（/kotoba）への誘導バナー。もとはapp/HomeClient.tsx内に
 // 直書きしていたJSXを、PC（960px以上）ではPcSidebar側にも同じものを出したい
@@ -12,6 +13,10 @@ import Link from 'next/link';
 // 収めて見出しをテキストのみに整理し、細い枠線に変更して圧迫感を減らした
 // （GohoubiTeaser.tsxと共通デザイン）。語録（GorokuTeaser.tsx）は「読んで良さを
 // 感じる」コンテンツなので、こちらとは別に引用カード風デザインのまま据え置き。
+//
+// [2026-11-29 追記] 「アイコンのイラストもっとかわいくして」との指摘を受けて、
+// 絵文字💬からサイト既存の手描き風イラストアイコン（/assets/icon_comment.png、
+// app/result等のicon_bulbと同じシリーズ）に変更。ブランドカラーの線画で統一感が出る。
 export default function KotobaTeaser() {
   return (
     <Link
@@ -41,11 +46,9 @@ export default function KotobaTeaser() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: 19,
-          lineHeight: 1,
         }}
       >
-        💬
+        <Image src="/assets/icon_comment.png" alt="" width={22} height={22} />
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: 'var(--main)' }}>子どもの本音翻訳</span>

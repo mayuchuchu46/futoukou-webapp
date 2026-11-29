@@ -17,6 +17,12 @@ import Link from 'next/link';
 // やめて、アイコンを円形バッジに収めた見出しテキストのみの形に整理。
 // プレビュー文言も1行省略から2行クランプ（.qtext-clamp-2）に変更し、
 // 読める情報量を増やした。
+//
+// [2026-11-29 追記] 「アイコンのイラストもっとかわいくして」との指摘を受けて、
+// 絵文字🎁から、サイトの他アイコン（/assets/icon_*.png＝手描き風・太い線画・
+// ブランドカラー）と同じテイストの、ご褒美箱SVGイラストに変更。ちょうど良い
+// 「プレゼント箱」のpng素材が無かったため、同じ線画スタイル（var(--main)の
+// 太めの輪郭線＋暖色の差し色リボン）でSVGとして描き起こした。
 export default function GohoubiTeaser() {
   const [preview, setPreview] = useState<string | null>(null);
 
@@ -58,11 +64,15 @@ export default function GohoubiTeaser() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: 19,
-          lineHeight: 1,
         }}
       >
-        🎁
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="10.5" width="17" height="9.5" rx="1.5" fill="#fff" stroke="var(--main)" strokeWidth="1.8" strokeLinejoin="round" />
+          <rect x="2.5" y="7.5" width="19" height="4" rx="1.3" fill="#F2A33D" stroke="var(--main)" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M12 7.5V20" stroke="var(--main)" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M12 7.5c0-2.2-1.6-3.6-3.2-3.6-1.3 0-2.1 1-1.5 2 .5.9 2.1 1.6 4.7 1.6Z" fill="#F2A33D" stroke="var(--main)" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M12 7.5c0-2.2 1.6-3.6 3.2-3.6 1.3 0 2.1 1 1.5 2-.5.9-2.1 1.6-4.7 1.6Z" fill="#fff" stroke="var(--main)" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: 'var(--main)' }}>親のご褒美クラブ</span>
