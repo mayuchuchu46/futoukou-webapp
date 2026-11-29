@@ -24,15 +24,37 @@ export function pickShareSuggestion(
   return suggestions[0];
 }
 
-// Xシェア文。商品提案（is_product）の場合は、楽天アフィリエイトリンクを
+const SHARE_INPUT_TEXT_MAX = 80;
+
+// Xシェア文。「今日のご褒美は〇〇にしました」という定型文だけでなく、本人が実際に
+// 書いた「今日あったこと・頑張ったこと」を先頭に載せ、その下で「どうする先生からの
+// ご褒美の提案」として提案を紹介する形にした（2026-11-30、「がんばったことを書いて、
+// どうする先生からのご褒美の提案これでした、みたいな感じで出したい」との要望を
+// 受けて変更）。inputTextが無い場合（古いデータ・取得できない場合）は提案部分だけの
+// 従来通りの文になる。商品提案（is_product）の場合は、楽天アフィリエイトリンクを
 // 景品表示法のステマ規制対応として「（PR）」表示付きで添える。
-export function buildGohoubiShareText(suggestion: ShareableSuggestion | undefined): string {
+export function buildGohoubiShareText(
+  suggestion: ShareableSuggestion | undefined,
+  inputText?: string | null
+): string {
   if (!suggestion) return '';
+
+  const lines: string[] = [];
+  if (inputText && inputText.trim()) {
+    const trimmed = inputText.trim();
+    const shown = trimmed.length > SHARE_INPUT_TEXT_MAX
+      ? `${trimmed.slice(0, SHARE_INPUT_TEXT_MAX)}…`
+      : trimmed;
+    lines.push(shown, '');
+  }
+  lines.push(`どうする先生からのご褒美の提案は「${suggestion.title}」でした！`);
+
   if (suggestion.is_product && suggestion.shop_keyword) {
     const link = getShareAffiliateLink(suggestion.shop_keyword);
-    return `今日のご褒美は「${suggestion.title}」にしました。\n気になった方はこちら（PR）→ ${link}`;
+    lines.push(`気になった方はこちら（PR）→ ${link}`);
   }
-  return `今日のご褒美は「${suggestion.title}」にしました。`;
+
+  return lines.join('\n');
 }
 
 // app/api/gohoubi-og/route.tsxに渡すクエリ（シェア内容を反映したOGP画像用）。

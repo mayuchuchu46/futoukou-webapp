@@ -25,7 +25,7 @@ type Post = {
 // app/api/gohoubi-og/route.tsxと共通の仕組み）。
 export default function VoiceDetailClient({ post, shareUrl }: { post: Post; shareUrl: string }) {
   const sharedSuggestion = pickShareSuggestion(post.suggestions);
-  const shareText = buildGohoubiShareText(sharedSuggestion);
+  const shareText = buildGohoubiShareText(sharedSuggestion, post.text);
 
   return (
     <div className="card" style={{ alignItems: 'flex-start', gap: 8 }}>

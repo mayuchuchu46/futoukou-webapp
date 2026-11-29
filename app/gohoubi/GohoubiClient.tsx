@@ -254,7 +254,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
             // （従来通り）。is_productな提案の場合は、アフィリエイトリンクをシェア文に
             // （PR）表示付きで添える（lib/gohoubiShare.ts、2026-11-30追加）。
             const sharedSuggestion = pickShareSuggestion(result.suggestions, triedItem?.title);
-            const shareText = buildGohoubiShareText(sharedSuggestion);
+            const shareText = buildGohoubiShareText(sharedSuggestion, input);
             // 投稿がgohoubi_postsに保存できていれば、その投稿専用ページ
             // （/gohoubi/voices/[id]、OGP画像も内容に応じて自動生成される）を
             // シェア・閲覧用のURLにする。保存できなかった場合（crisis・fallback・

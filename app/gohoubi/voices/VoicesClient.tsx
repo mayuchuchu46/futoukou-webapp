@@ -131,7 +131,7 @@ export default function VoicesClient() {
             className="share-btn"
             style={{ width: '100%', justifyContent: 'center' }}
             href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-              text: buildGohoubiShareText(pickShareSuggestion(p.suggestions)),
+              text: buildGohoubiShareText(pickShareSuggestion(p.suggestions), p.text),
               url: `${SITE_URL}/gohoubi/voices/${p.id}`,
               hashtags: 'どうする先生,親のご褒美クラブ',
             })}`}
