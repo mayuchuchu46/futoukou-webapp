@@ -3,10 +3,17 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-// 「どうする先生語録」（/goroku）への誘導バナー。components/KotobaTeaser.tsx・
-// GohoubiTeaser.tsxと同じ見た目・パターンで実装（2026-11-29追加）。
-// GohoubiTeaserと同様、最新1件のプレビューを/api/goroku/latestから取得して表示する
-// （取得できるまで・0件の間は静的な説明文のまま）。
+// 「どうする先生語録」（/goroku）への誘導バナー。
+//
+// [2026-11-29] 当初はcomponents/KotobaTeaser.tsx・GohoubiTeaser.tsxと全く同じ見た目
+// （アイコン＋塗りつぶしバッジ＋1行説明文のCTA型）で実装していたが、「もうちょっと
+// デザイン洗練させられないか」との指摘を受けて作り直した。kotoba/gohoubiは
+// 「入力すると提案が返ってくるミニツール」なので一覧性より行動喚起（CTA）が主役だが、
+// goroku語録は「読んで良さを感じてもらう」コンテンツなので、実際の語録本文を引用風に
+// 大きく見せる、編集コンテンツ寄りのカードデザインに変更した。装飾の引用符
+// （var(--main)の薄い色）、語録本文はイタリック体で2行までクランプ（.qtext-clamp-2）。
+// kotoba/gohoubi側はCTA型のまま変更していない（それぞれの役割に合わせて差別化する
+// 方針）。
 export default function GorokuTeaser() {
   const [preview, setPreview] = useState<string | null>(null);
 
@@ -27,43 +34,60 @@ export default function GorokuTeaser() {
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
+        gap: 12,
         margin: '0 0 10px',
-        padding: '10px 14px',
-        border: '2px solid var(--main)',
-        background: 'linear-gradient(135deg, #ffffff 0%, var(--sub) 160%)',
+        padding: '14px 16px',
+        border: '1px solid var(--border)',
+        background: 'linear-gradient(135deg, #ffffff 0%, var(--bg) 100%)',
         textDecoration: 'none',
         color: 'inherit',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <span style={{ flex: '0 0 auto', fontSize: 22, lineHeight: 1 }}>📝</span>
-      <span style={{ flex: 1, minWidth: 0 }}>
+      {/* 背景に薄く大きな引用符を置き、「語録＝引用」であることを雰囲気で伝える
+          装飾（クリックには関与しないdecorative要素）。 */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: -6,
+          top: -22,
+          fontSize: 86,
+          lineHeight: 1,
+          fontWeight: 800,
+          color: 'var(--main)',
+          opacity: 0.1,
+          fontFamily: 'Georgia, serif',
+        }}
+      >
+        “
+      </span>
+      <span style={{ flex: 1, minWidth: 0, position: 'relative' }}>
         <span
           style={{
             display: 'inline-block',
             fontWeight: 800,
-            fontSize: 15,
-            color: '#fff',
-            background: 'var(--main)',
-            padding: '2px 9px',
-            borderRadius: 6,
-            letterSpacing: '0.02em',
+            fontSize: 12,
+            color: 'var(--main)',
+            letterSpacing: '0.04em',
+            marginBottom: 5,
           }}
         >
           どうする先生語録
         </span>
         <span
+          className="qtext-clamp-2"
           style={{
             display: 'block',
-            fontSize: 11.5,
-            color: 'var(--muted)',
-            marginTop: 4,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
+            fontSize: 14.5,
+            fontStyle: 'italic',
+            fontWeight: 600,
+            lineHeight: 1.5,
+            color: 'var(--text)',
           }}
         >
-          {preview || '毎日朝と夜につぶやいている、ひとこと'}
+          {preview ? `「${preview}」` : '毎日朝と夜につぶやいている、ひとこと'}
         </span>
       </span>
       <span style={{ flex: '0 0 auto', color: 'var(--main)', fontWeight: 700 }}>›</span>
