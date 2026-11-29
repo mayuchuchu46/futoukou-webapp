@@ -11,6 +11,7 @@ import TodayQuestionTeaser from './TodayQuestionTeaser';
 import MimamoriShindanTeaser from './MimamoriShindanTeaser';
 import KotobaTeaser from './KotobaTeaser';
 import GohoubiTeaser from './GohoubiTeaser';
+import GorokuTeaser from './GorokuTeaser';
 import MyRegionCard from './MyRegionCard';
 import { Consultation } from '@/lib/types';
 import { getUid } from '@/lib/uid';
@@ -276,6 +277,15 @@ export default function PcSidebar({
       {isDesktop && (
         <div className="home-gohoubi-side">
           <GohoubiTeaser />
+        </div>
+      )}
+
+      {/* 「どうする先生語録」の誘導バナー（2026-11-29追加）。子どもの本音翻訳・
+          親のご褒美クラブと同じPC／モバイル出し分けパターン。本文側
+          （app/HomeClient.tsx）はモバイル専用（.home-goroku-mobile）にした。 */}
+      {isDesktop && (
+        <div className="home-goroku-side">
+          <GorokuTeaser />
         </div>
       )}
 

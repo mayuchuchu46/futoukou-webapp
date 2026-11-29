@@ -15,6 +15,7 @@ import NewsTeaser from '@/components/NewsTeaser';
 import FutoukouDataTeaser from '@/components/FutoukouDataTeaser';
 import KotobaTeaser from '@/components/KotobaTeaser';
 import GohoubiTeaser from '@/components/GohoubiTeaser';
+import GorokuTeaser from '@/components/GorokuTeaser';
 import GohoubiFeedCard from '@/components/GohoubiFeedCard';
 import MimamoriShindanTeaser from '@/components/MimamoriShindanTeaser';
 import FeaturedGakkoRanking from '@/components/FeaturedGakkoRanking';
@@ -768,6 +769,15 @@ export default function HomeClient({
             {showExtras && (
               <div className="home-gohoubi-mobile">
                 <GohoubiTeaser />
+              </div>
+            )}
+
+            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。子どもの
+                本音翻訳・親のご褒美クラブと同じ見た目で直下に置く。PC（960px以上）では
+                PcSidebar側（.home-goroku-side）に出すため、こちらはモバイル専用。 */}
+            {showExtras && (
+              <div className="home-goroku-mobile">
+                <GorokuTeaser />
               </div>
             )}
 

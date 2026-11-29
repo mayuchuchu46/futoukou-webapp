@@ -1265,3 +1265,22 @@ create index if not exists members_reset_token_idx on members (reset_token);
 alter table experts add column if not exists reset_token text;
 alter table experts add column if not exists reset_token_expires_at timestamptz;
 create index if not exists experts_reset_token_idx on experts (reset_token);
+
+-- 「どうする先生語録」機能（2026-11-29追加）。どうする先生が毎日朝・夜にXへ投稿する
+-- オリジナルの語録（ひとこと）を保存し、/gorokuページで一覧公開する。
+-- lib/goroku.ts（AI生成）・app/api/cron/post-goroku/route.ts（Vercel Cronから
+-- 1日2回起動し、生成→X投稿→ここへ保存までを行う）を参照。
+-- jst_date + slot のunique制約で、同じ日・同じスロットの重複投稿を防ぐ
+-- （cronの二重起動・手動再実行への保険）。
+create table if not exists goroku_posts (
+  id uuid primary key default gen_random_uuid(),
+  text text not null,
+  slot text not null check (slot in ('morning', 'night')),
+  jst_date date not null,
+  tweet_id text,
+  posted_to_x timestamptz,
+  created_at timestamptz not null default now(),
+  unique (jst_date, slot)
+);
+alter table goroku_posts enable row level security;
+create index if not exists goroku_posts_created_at_idx on goroku_posts (created_at desc);
