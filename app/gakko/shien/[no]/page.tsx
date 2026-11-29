@@ -42,8 +42,16 @@ export async function generateMetadata({
   const title = `${center.name}｜教育支援センター - ${SITE_NAME}`;
   const description = `${center.prefecture}${center.city}にある公的・無料の不登校支援施設「教育支援センター（適応指導教室）」${center.name}の情報です。`;
   const url = `${SITE_URL}/gakko/shien/${center.no}`;
-  // 住所が確認できている施設のみindex対象にする（他カテゴリの詳細ページと同じ考え方）。
-  const hasEnoughInfo = !!center.address;
+  // 2026-11-29：住所のみの条件だと、個別ページ471件のうち345件がindex対象になるが、
+  // そのうち314件（91%）がnote（紹介文）を一切持たず、officialUrlも無く、ページの
+  // 内容が「名称＋住所＋定型説明文＋地図」のみというテンプレート的な薄いページに
+  // なっていることが判明した（定時制高校の薄い重複ページ問題と同じ、クロール予算を
+  // 圧迫する構造）。これらの個別ページは2026-11-02追加（10/30に始まった表示回数急落の
+  // 直後）で、Search Consoleのクロールリクエスト数急減（futoukou-seo-drop-2026-11.md
+  // 参照）の一因である可能性があるため、note（紹介文）かofficialUrlのいずれかが
+  // 確認できている施設のみindex対象にする条件に強化した。app/sitemap.tsの
+  // shienEntriesフィルターと同じ条件に揃える。
+  const hasEnoughInfo = !!(center.address && (center.note || center.officialUrl));
 
   return {
     title,
