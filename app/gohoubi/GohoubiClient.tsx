@@ -14,7 +14,7 @@ import {
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
 import { buildRakutenSearchAffiliateLink } from '@/lib/rakutenAffiliate';
-import { buildAmazonSearchAffiliateLink } from '@/lib/amazonAffiliate';
+import { buildAmazonAffiliateLink, hasCuratedAmazonProduct } from '@/lib/amazonAffiliate';
 
 const EXAMPLES = [
   '子どもと長時間、進路の話をした',
@@ -238,11 +238,11 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
                     <a
                       className="share-btn"
                       style={{ flex: 1, justifyContent: 'center' }}
-                      href={buildAmazonSearchAffiliateLink(s.shop_keyword)}
+                      href={buildAmazonAffiliateLink(s.shop_keyword)}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                     >
-                      Amazonで探す
+                      {hasCuratedAmazonProduct(s.shop_keyword) ? 'Amazonで見る' : 'Amazonで探す'}
                     </a>
                   </div>
                 )}
@@ -261,7 +261,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
 
           {result.suggestions.some((s) => s.is_product && s.shop_keyword) && (
             <div className="muted" style={{ fontSize: 11, textAlign: 'center', margin: '0 0 10px' }}>
-              ※「楽天市場で探す」「Amazonで探す」は広告（アフィリエイトリンク）です。購入いただくと運営者に紹介料が入る場合があります。
+              ※「楽天市場で探す」「Amazonで見る／探す」は広告（アフィリエイトリンク）です。購入いただくと運営者に紹介料が入る場合があります。
             </div>
           )}
 

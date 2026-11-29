@@ -15,9 +15,17 @@ import Anthropic from '@anthropic-ai/sdk';
 // futoko-dosuru.comの楽天市場提携が承認されたことを受け、提案のうち「購入可能なモノ」に
 // ついては is_product・shop_keywordを判定させ、GohoubiClient.tsx側で楽天市場
 // （lib/rakutenAffiliate.ts）とAmazon（lib/amazonAffiliate.ts、Amazonアソシエイト・
-// セントラルでfutoko-dosuru.com登録・トラッキングID dosuru0a-22発行済み）両方の
-// 検索リンクを添える。「お風呂にゆっくり浸かる」のような行動系の提案には出さない
-// （無理に物販に結びつけない）。
+// セントラルでfutoko-dosuru.com登録・トラッキングID dosuru0a-22発行済み）両方のリンクを
+// 添える。「お風呂にゆっくり浸かる」のような行動系の提案には出さない（無理に物販に
+// 結びつけない）。
+//
+// Amazon側は本来「商品画像・価格付きのカード」を並べたいという要望だったが、
+// Product Advertising API（画像・価格を動的取得できる唯一の公式手段）は紹介実績の
+// あるアソシエイトしか申請できず、SiteStripeも画像ウィジェットを提供していないため
+// （2026-11-29時点でAmazon上で確認済み）、現状では実現不可。次善策として、
+// lib/amazonAffiliate.tsに人手で厳選した商品（入浴剤・ドリップコーヒー・お菓子・
+// 文房具）のASINを登録し、該当するshop_keywordの場合はその商品ページへ直接リンク、
+// それ以外は従来通りAmazon検索結果へのリンクにフォールバックする。
 
 export const GOHOUBI_SYSTEM_PROMPT = `あなたは「どうする先生」の一機能「親のご褒美クラブ」として、不登校・学校生活に悩む
 子を持つ保護者が今日あったこと・頑張ったことを書いた内容を読み、その保護者自身への
