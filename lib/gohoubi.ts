@@ -11,12 +11,13 @@ import Anthropic from '@anthropic-ai/sdk';
 // lib/kotobaHonyaku.tsのCRISIS_PRECHECK_WORDS・CRISIS_FALLBACK_MESSAGEをそのまま
 // 再利用する（判定ロジックを増やさず、既存の窓口案内と文言を統一するため）。
 //
-// アフィリエイト連携（2026-11-12追加）：もしもアフィリエイトでfutoko-dosuru.comの
-// 楽天市場提携が承認されたことを受け、提案のうち「購入可能なモノ」については
-// is_product・shop_keywordを判定させ、GohoubiClient.tsx側で楽天市場の検索リンク
-// （lib/rakutenAffiliate.ts）を添える。「お風呂にゆっくり浸かる」のような行動系の
-// 提案には出さない（無理に物販に結びつけない）。Amazonは提携審査中のため未実装、
-// 承認後に同様の仕組みで追加予定。
+// アフィリエイト連携（2026-11-12追加、2026-11-29にAmazon追加）：もしもアフィリエイトで
+// futoko-dosuru.comの楽天市場提携が承認されたことを受け、提案のうち「購入可能なモノ」に
+// ついては is_product・shop_keywordを判定させ、GohoubiClient.tsx側で楽天市場
+// （lib/rakutenAffiliate.ts）とAmazon（lib/amazonAffiliate.ts、Amazonアソシエイト・
+// セントラルでfutoko-dosuru.com登録・トラッキングID dosuru0a-22発行済み）両方の
+// 検索リンクを添える。「お風呂にゆっくり浸かる」のような行動系の提案には出さない
+// （無理に物販に結びつけない）。
 
 export const GOHOUBI_SYSTEM_PROMPT = `あなたは「どうする先生」の一機能「親のご褒美クラブ」として、不登校・学校生活に悩む
 子を持つ保護者が今日あったこと・頑張ったことを書いた内容を読み、その保護者自身への

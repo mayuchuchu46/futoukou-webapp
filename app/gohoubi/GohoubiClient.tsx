@@ -14,6 +14,7 @@ import {
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
 import { buildRakutenSearchAffiliateLink } from '@/lib/rakutenAffiliate';
+import { buildAmazonSearchAffiliateLink } from '@/lib/amazonAffiliate';
 
 const EXAMPLES = [
   '子どもと長時間、進路の話をした',
@@ -224,15 +225,26 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
                 <div className="qtext-main">{s.title}</div>
                 <div className="muted" style={{ fontSize: 13 }}>{s.reason}</div>
                 {s.is_product && s.shop_keyword && (
-                  <a
-                    className="share-btn"
-                    style={{ width: '100%', justifyContent: 'center' }}
-                    href={buildRakutenSearchAffiliateLink(s.shop_keyword)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                  >
-                    楽天市場で探す
-                  </a>
+                  <div style={{ display: 'flex', gap: 8, width: '100%' }}>
+                    <a
+                      className="share-btn"
+                      style={{ flex: 1, justifyContent: 'center' }}
+                      href={buildRakutenSearchAffiliateLink(s.shop_keyword)}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                    >
+                      楽天市場で探す
+                    </a>
+                    <a
+                      className="share-btn"
+                      style={{ flex: 1, justifyContent: 'center' }}
+                      href={buildAmazonSearchAffiliateLink(s.shop_keyword)}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                    >
+                      Amazonで探す
+                    </a>
+                  </div>
                 )}
                 <button
                   type="button"
@@ -249,7 +261,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
 
           {result.suggestions.some((s) => s.is_product && s.shop_keyword) && (
             <div className="muted" style={{ fontSize: 11, textAlign: 'center', margin: '0 0 10px' }}>
-              ※「楽天市場で探す」は広告（アフィリエイトリンク）です。購入いただくと運営者に紹介料が入る場合があります。
+              ※「楽天市場で探す」「Amazonで探す」は広告（アフィリエイトリンク）です。購入いただくと運営者に紹介料が入る場合があります。
             </div>
           )}
 
