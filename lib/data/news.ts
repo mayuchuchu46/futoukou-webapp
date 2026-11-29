@@ -311,6 +311,27 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'tokyo-futoko-shogakko-zoka-chugakko-gensho-2026-11',
+    date: '2026-11-26',
+    addedAt: '2026-11-30',
+    title: '東京都の不登校、小学校は13413人に増加も、中学校は17824人で215人減少',
+    summary:
+      '東京都教育委員会は2026年11月26日、令和7年度（2025年度）の「児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」の結果を公表しました。都内公立小学校の不登校児童数は13,413人（不登校の割合2.26%）で前年度から117人増え、割合も上昇しましたが、公立中学校の不登校生徒数は17,824人（同7.62%）で前年度から215人減少し、割合も低下しました。高校については不登校の人数は公表されておらず、長期欠席者数6,403人のみが示されています。',
+    sourceName: '東京都教育委員会',
+    sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026112617',
+    category: 'research',
+    stats: [
+      { label: '小学校', value: 13413, unit: '人' },
+      { label: '中学校', value: 17824, unit: '人' },
+    ],
+    statsCaption:
+      '東京都内公立学校の不登校児童生徒数（令和7年度、東京都教育委員会調べ）。小学校は前年度比117人増、中学校は同215人減。',
+    headline: {
+      value: '215人減',
+      label: '東京都の公立中学校の不登校生徒数は、全国的な増加傾向の中で前年度から215人減少（令和7年度）',
+    },
+  },
+  {
     id: 'nijin-osaka-ibaraki-soujiji-alternative-school-2026-11',
     date: '2026-11-25',
     addedAt: '2026-11-26',
