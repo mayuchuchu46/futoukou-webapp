@@ -1,24 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { postTweet } from '@/lib/xPost';
 import { generateGoroku, type GorokuSlot } from '@/lib/goroku';
-import { SITE_URL } from '@/lib/site';
 
-// 「どうする先生語録」の自動生成・自動投稿cron（2026-11-29追加）。
-// Vercel Cronから1日2回（朝・夜）起動され、毎回AIでオリジナルの語録を1つ生成し、
-// Xへ投稿した上でgoroku_postsテーブルに保存する（/gorokuページで一覧表示する）。
+// 「どうする先生語録」の自動生成cron（2026-11-29追加）。
+// Vercel Cronから1日2回（朝・夜）起動され、毎回AIでオリジナルの語録を1つ生成して
+// goroku_postsテーブルに保存する（/gorokuページで一覧表示する）。
 //
 // どのスロット（朝/夜）かは、vercel.json側で2つのcronエントリを分け、それぞれ
 // ?slot=morning / ?slot=night をpathに付与することで区別する（cron式自体に
 // slot情報は持たせられないため）。
 //
 // 【認証】他のcron（post-to-x等）と同じくCRON_SECRETで認証する。
-// 【重複防止】同じ日・同じslotで既に投稿済みなら何もしない（Vercel Cronの重複起動や
-// 手動での再実行による二重投稿を防ぐ）。
-
-const HASHTAGS = '#不登校 #どうする先生';
-const MAX_TWEET_LENGTH = 280;
+// 【重複防止】同じ日・同じslotで既に生成済みなら何もしない（Vercel Cronの重複起動や
+// 手動での再実行による二重生成を防ぐ）。
+//
+// [2026-11-29 修正] 当初はここでX（lib/xPost.ts）への自動投稿もまとめて行い、
+// 投稿成功後にのみDBへ保存する実装だった。だが「Xへの投稿は自動ではなく、本人が
+// ページ上のシェアボタンから手動でやる予定」との指摘を受けて設計変更：自動投稿は
+// 行わず、生成した語録をそのままDBへ保存するだけにした（実際、Xアプリ側の
+// oauth1権限設定の問題で自動投稿がエラーになり、保存自体がブロックされ、
+// ページに何も表示されない不具合も起きていた）。投稿は/gorokuページの
+// 「この語録をシェア」ボタン（Xのintent URLを開くだけで、本人がXの画面で最終的に
+// 投稿ボタンを押す）が担う。
 
 function todayJstDateString(): string {
   // JSTでの「今日」の日付（YYYY-MM-DD）。Vercelの実行環境はUTCのため、+9時間して
@@ -89,43 +93,21 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: message }, { status: 502 });
   }
 
-  const gorokuUrl = `${SITE_URL}/goroku`;
-  const reservedLen = 23 + 2 + HASHTAGS.length + 2;
-  const maxGorokuLen = MAX_TWEET_LENGTH - reservedLen;
-  let gorokuText = goroku;
-  if (gorokuText.length > maxGorokuLen) {
-    gorokuText = gorokuText.slice(0, maxGorokuLen - 1) + '…';
-  }
-  const tweetText = `${gorokuText}\n\n${HASHTAGS}\n${gorokuUrl}`;
-
-  // 投稿
-  let tweetId: string;
-  try {
-    const result = await postTweet(tweetText);
-    tweetId = result.id;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error('[post-goroku] postTweet failed:', message);
-    return NextResponse.json({ error: message }, { status: 500 });
-  }
-
-  // 保存（投稿自体は成功済みなので、保存に失敗してもエラーにはしない）
+  // 保存（Xへの投稿は行わない。本人が/gorokuページのシェアボタンから手動で行う）。
   const { error: insertError } = await supabase.from('goroku_posts').insert({
     text: goroku,
     slot,
     jst_date: today,
-    tweet_id: tweetId,
-    posted_to_x: new Date().toISOString(),
   });
 
   if (insertError) {
     console.error('[post-goroku] insert failed:', insertError.message);
+    return NextResponse.json({ error: insertError.message }, { status: 500 });
   }
 
   return NextResponse.json({
     ok: true,
     slot,
-    tweetId,
-    tweetText,
+    text: goroku,
   });
 }
