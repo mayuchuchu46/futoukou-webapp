@@ -13,7 +13,7 @@ import {
   setGohoubiTried,
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
-import { buildRakutenSearchAffiliateLink, buildRakutenProductAffiliateLink, findCuratedRakutenProduct } from '@/lib/rakutenAffiliate';
+import { buildRakutenSearchAffiliateLink, findCuratedRakutenProduct } from '@/lib/rakutenAffiliate';
 import { buildAmazonAffiliateLink, hasCuratedAmazonProduct } from '@/lib/amazonAffiliate';
 
 const EXAMPLES = [
@@ -230,7 +230,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
                     <div style={{ width: '100%' }}>
                       {rakutenProduct && (
                         <a
-                          href={buildRakutenProductAffiliateLink(rakutenProduct.itemUrl)}
+                          href={rakutenProduct.affiliateUrl}
                           target="_blank"
                           rel="noopener noreferrer sponsored"
                           style={{

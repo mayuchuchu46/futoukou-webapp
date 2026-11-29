@@ -36,18 +36,26 @@ export function buildRakutenSearchAffiliateLink(keyword: string): string {
   return buildRakutenAffiliateLink(buildRakutenSearchUrl(keyword));
 }
 
-// 画像・価格付きの「商品カード」表示用（2026-11-29追加）。
+// 画像・価格付きの「商品カード」表示用（2026-11-29追加、同日中に本家リンクへ更新）。
 // 楽天ウェブサービス商品検索API（openapi.rakuten.co.jp）は本来これを動的に取得できるが、
 // アプリ登録ページ（webservice.rakuten.co.jp/app/create）が現在アクセス不可のため、
-// 次善策としてlib/amazonAffiliate.tsと同じ考え方で、代表的なキーワードについて
-// 人手で選定した商品の画像URL・価格・商品ページURLを静的に登録する。
-// 画像URL・価格は楽天アフィリエイトの商品リンク作成画面（affiliate.rakuten.co.jp）で
-// 2026-11-29に確認したもの。価格は変動するため、表示は「参考価格」として扱う。
+// 次善策として代表的なキーワードについて人手で選定した商品を静的に登録する。
+//
+// リンク・画像は、futoko-dosuru.com名義で新たに開設した楽天アフィリエイト本体
+// （affiliate.rakuten.co.jp、もしもアフィリエイトとは別の直接提携）の「商品リンクを
+// 作成」ツールで、2026-11-29に実際に生成したHTMLソースからそのまま抜き出したもの。
+// affiliateUrlはhb.afl.rakuten.co.jp/ichiba/配下のクリックトラッキングリンク
+// （?pc=商品URL＆link_type=picttext＆ut=表示設定）、imageUrlはhbb.afl.rakuten.co.jp/hgb/
+// 配下の画像トラッキングリンク（元画像をme_id・item_id付きでプロキシしたもの、
+// 240x240にリサイズ）。どちらも商品ごとに発行される固有のトラッキングIDを含むため、
+// 検索結果からの量産はできず、1商品ずつこのツールで生成する必要がある
+// （buildRakutenSearchAffiliateLink的な汎用関数は作れない）。
+// 価格は変動するため、表示は「参考価格」として扱う。
 export type CuratedRakutenProduct = {
   name: string;
   imageUrl: string;
   price: string;
-  itemUrl: string;
+  affiliateUrl: string;
 };
 
 const CURATED_RAKUTEN_PRODUCTS: { keywords: string[]; product: CuratedRakutenProduct }[] = [
@@ -55,36 +63,44 @@ const CURATED_RAKUTEN_PRODUCTS: { keywords: string[]; product: CuratedRakutenPro
     keywords: ['入浴剤', 'バスソルト', 'お風呂グッズ', 'バスグッズ'],
     product: {
       name: '入浴剤 エプソムソルト(3kg)',
-      imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/libertylife/cabinet/sale/b_epsom_3kg_fr.jpg',
+      imageUrl:
+        'https://hbb.afl.rakuten.co.jp/hgb/5a211585.f5a224fe.5a211586.b39beabc/?me_id=1381763&item_id=10000488&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Flibertylife%2Fcabinet%2Fsale%2Fb_epsom_3kg_fr.jpg%3F_ex%3D240x240&s=240x240&t=picttext',
       price: '1,980円',
-      itemUrl: 'https://item.rakuten.co.jp/libertylife/201019-2/',
+      affiliateUrl:
+        'https://hb.afl.rakuten.co.jp/ichiba/5a211585.f5a224fe.5a211586.b39beabc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flibertylife%2F201019-2%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D',
     },
   },
   {
     keywords: ['コーヒー', 'ドリップコーヒー', 'ドリップパック'],
     product: {
       name: 'UCC 職人の珈琲 ワンドリップコーヒー リッチブレンド(7g×100袋)',
-      imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/soukaidrink/cabinet/449/4901201147449.jpg',
+      imageUrl:
+        'https://hbb.afl.rakuten.co.jp/hgb/5a212ae9.75faf6cb.5a212aea.b7fdcc83/?me_id=1306273&item_id=10011156&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fsoukaidrink%2Fcabinet%2F449%2F4901201147449.jpg%3F_ex%3D240x240&s=240x240&t=picttext',
       price: '3,996円',
-      itemUrl: 'https://item.rakuten.co.jp/soukaidrink/4901201147449/?variantId=4901201147449',
+      affiliateUrl:
+        'https://hb.afl.rakuten.co.jp/ichiba/5a212ae9.75faf6cb.5a212aea.b7fdcc83/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoukaidrink%2F4901201147449%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D',
     },
   },
   {
     keywords: ['お菓子', 'スイーツ', '洋菓子', 'ケーキ', 'チョコ'],
     product: {
       name: 'リンツ チョコレート リンドール テイスティングセット(16個入)',
-      imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/lindt-chocolate/cabinet/imgrc0124125393.jpg',
+      imageUrl:
+        'https://hbb.afl.rakuten.co.jp/hgb/5a212b23.f3ea10fe.5a212b25.9cef430a/?me_id=1331692&item_id=10001570&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Flindt-chocolate%2Fcabinet%2Fimgrc0124125393.jpg%3F_ex%3D240x240&s=240x240&t=picttext',
       price: '2,980円',
-      itemUrl: 'https://item.rakuten.co.jp/lindt-chocolate/9800606/',
+      affiliateUrl:
+        'https://hb.afl.rakuten.co.jp/ichiba/5a212b23.f3ea10fe.5a212b25.9cef430a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flindt-chocolate%2F9800606%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D',
     },
   },
   {
     keywords: ['文房具', '文具', 'ステーショナリー'],
     product: {
       name: 'ねこ型 ダブルクリップ(12個入り)',
-      imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/auc-prendre/cabinet/img16/pr-catclip-w.jpg',
+      imageUrl:
+        'https://hbb.afl.rakuten.co.jp/hgb/5a2129a3.82b3403f.5a2129a4.5fd305ec/?me_id=1313202&item_id=10008122&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fauc-prendre%2Fcabinet%2Fimg16%2Fpr-catclip-w.jpg%3F_ex%3D240x240&s=240x240&t=picttext',
       price: '698円',
-      itemUrl: 'https://item.rakuten.co.jp/auc-prendre/pr-catclip/?variantId=pr-catclip',
+      affiliateUrl:
+        'https://hb.afl.rakuten.co.jp/ichiba/5a2129a3.82b3403f.5a2129a4.5fd305ec/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-prendre%2Fpr-catclip%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D',
     },
   },
 ];
@@ -97,8 +113,4 @@ export function findCuratedRakutenProduct(keyword: string): CuratedRakutenProduc
     }
   }
   return null;
-}
-
-export function buildRakutenProductAffiliateLink(itemUrl: string): string {
-  return buildRakutenAffiliateLink(itemUrl);
 }
