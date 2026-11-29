@@ -18,6 +18,11 @@ import { SITE_URL, SITE_NAME } from '@/lib/site';
 // 一覧側のシェアボタンもその個別ページのURLをシェアする（一覧ページ自体のURLでは
 // なく、語録ごとに正しいOGP画像が出るようにするため）。
 //
+// [2026-11-29 追記] 「タイムラインのデザインも整えて」との指摘を受けて、「これまでの
+// 語録」をただのカード積み重ねから、縦線でつながる年表（タイムライン）風の一覧に
+// 変更。各行は日付・朝/夜（☀️/🌙）・丸ポイントのみの軽い見た目にし、語録本文は
+// GorokuTeaser.tsxと同じくイタリック体＋引用符で表示して統一感を出した。
+//
 // データベースの最新状態を毎回サーバー側で取得するページなので、/expertsと同様
 // ビルド時の静的化はせず、リクエストごとに生成する（閲覧者ごとの出し分けは無い）。
 export const instant = false;
@@ -97,8 +102,8 @@ export default async function GorokuPage() {
           {/* 「今日の語録」。朝・夜それぞれ投稿され次第ここに出る（まだ投稿されていない
               スロットは出ない。1日の途中は朝の分だけ、夜になると朝・夜の2件になる）。 */}
           {todaysPosts.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 4 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>今日の語録</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
+              <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--main)', letterSpacing: '0.02em' }}>今日の語録</div>
               {todaysPosts.map((post) => (
                 <div
                   key={post.id}
@@ -139,23 +144,44 @@ export default async function GorokuPage() {
           )}
 
           {pastPosts.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>これまでの語録</div>
-              {pastPosts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/goroku/${post.id}`}
-                  className="card"
-                  style={{ alignItems: 'flex-start', gap: 6, textDecoration: 'none', color: 'inherit' }}
-                >
-                  <div className="muted" style={{ fontSize: 12 }}>
-                    {formatDate(post.jst_date)}・{SLOT_LABEL[post.slot]}
-                  </div>
-                  <div className="answer-label" style={{ fontSize: 16, lineHeight: 1.6, fontWeight: 700 }}>
-                    {post.text}
-                  </div>
-                </Link>
-              ))}
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--main)', letterSpacing: '0.02em', marginBottom: 12 }}>
+                これまでの語録
+              </div>
+              <div className="goroku-timeline">
+                {pastPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/goroku/${post.id}`}
+                    style={{ position: 'relative', display: 'block', textDecoration: 'none', color: 'inherit' }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        left: -18,
+                        top: 6,
+                        width: 10,
+                        height: 10,
+                        borderRadius: '50%',
+                        background: 'var(--card)',
+                        border: '2px solid var(--main)',
+                      }}
+                    />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
+                      <span>{formatDate(post.jst_date)}</span>
+                      <span aria-hidden="true">{post.slot === 'morning' ? '☀️' : '🌙'}</span>
+                      <span style={{ fontWeight: 700, color: 'var(--main)' }}>{SLOT_LABEL[post.slot]}</span>
+                    </div>
+                    <div
+                      className="qtext-clamp-3"
+                      style={{ fontSize: 15.5, lineHeight: 1.7, fontWeight: 600, fontStyle: 'italic', color: 'var(--text)' }}
+                    >
+                      「{post.text}」
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 
