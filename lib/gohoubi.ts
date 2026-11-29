@@ -16,7 +16,9 @@ import Anthropic from '@anthropic-ai/sdk';
 // ついては is_product・shop_keywordを判定させ、GohoubiClient.tsx側で楽天市場
 // （lib/rakutenAffiliate.ts）とAmazon（lib/amazonAffiliate.ts、Amazonアソシエイト・
 // セントラルでfutoko-dosuru.com登録・トラッキングID dosuru0a-22発行済み）両方のリンクを
-// 添える。「お風呂にゆっくり浸かる」のような行動系の提案には出さない（無理に物販に
+// 添える（2026-11-30更新：行動・体験系の提案でも「お風呂にゆっくり浸かる」→入浴剤、
+// 「音楽を聴く」→イヤホン等、自然な関連グッズがある場合はそれをshop_keywordにして
+// 同様にリンクを添える。関連グッズが不自然な提案にだけ出さず、無理に物販に
 // 結びつけない）。
 //
 // Amazon側は本来「商品画像・価格付きのカード」を並べたいという要望だったが、
@@ -60,8 +62,13 @@ export const GOHOUBI_SYSTEM_PROMPT = `あなたは「どうする先生」の一
   文房具等）である場合は、「買って味わう」「一つ買う」のような動詞が付いていても
   is_product を true にし、楽天市場で検索するのに適した短いキーワード
   （shop_keyword、例：「入浴剤」「ドリップコーヒー」「スイーツ」）を付ける。
-  一方、「10分だけ一人になる」「お風呂にゆっくり浸かる」「音楽を聴く」「漫画を読む」
-  のように、特定の商品を指さない行動・体験の提案には is_product を true にしない
+  また、「お風呂にゆっくり浸かる」「好きな音楽を聴く」のように行動・体験の提案
+  であっても、それを少し豊かにする関連グッズが自然に思いつく場合
+  （例：お風呂にゆっくり浸かる→入浴剤、音楽を聴く→イヤホン／スピーカー、
+  読書する→ブックカバーやしおり）は is_product を true にし、その関連グッズの
+  楽天市場での検索に適した短いキーワードを shop_keyword に入れる。
+  一方、「子どもと話す時間を持つ」「10分だけ一人になる」のように、関連グッズが
+  不自然・こじつけになる行動・体験の提案には is_product を true にしない
   （無理に物販に結びつけない。該当なしで構わない）。
 - 提案全体とは別に、今日の頑張りをねぎらう一言（encouragement、1〜2文）を付ける。
   「よくやっている」と決めつけるのではなく、書かれた内容に即した労い方にする。
@@ -95,8 +102,8 @@ export const GOHOUBI_TOOL: Anthropic.Tool = {
             title: { type: 'string', description: 'ご褒美の短いタイトル（例：コンビニのちょっといいスイーツ）' },
             category: { type: 'string', description: 'タグ（例：ひとり時間／五感を癒す／頑張りを認める）' },
             reason: { type: 'string', description: '入力内容のどの部分を受けてこの提案になったかの説明（1〜2文）' },
-            is_product: { type: 'boolean', description: '購入可能な具体的な商品の提案である場合true（行動・体験の提案はfalse）' },
-            shop_keyword: { type: 'string', description: 'is_productがtrueの場合のみ：楽天市場で検索するのに適した短いキーワード' },
+            is_product: { type: 'boolean', description: '購入可能な具体的な商品の提案、または行動・体験の提案に自然な関連グッズがある場合true（関連グッズが不自然な行動・体験の提案はfalse）' },
+            shop_keyword: { type: 'string', description: 'is_productがtrueの場合のみ：商品または関連グッズを楽天市場で検索するのに適した短いキーワード' },
           },
           required: ['title', 'category', 'reason', 'is_product'],
         },
