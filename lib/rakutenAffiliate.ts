@@ -114,3 +114,13 @@ export function findCuratedRakutenProduct(keyword: string): CuratedRakutenProduc
   }
   return null;
 }
+
+// Xシェア文に添える、1本に絞ったアフィリエイトリンク（2026-11-30追加）。
+// 厳選商品があればその正式な楽天アフィリエイトリンク（画像カードと同じ本家リンク）、
+// なければ楽天市場の検索結果へのリンクにフォールバックする。
+// シェア文に載せる場合は、ステマ規制（景品表示法）対応として必ず「（PR）」等の
+// 広告表示を添えること（呼び出し側のGohoubiClient.tsxで対応）。
+export function getShareAffiliateLink(keyword: string): string {
+  const curated = findCuratedRakutenProduct(keyword);
+  return curated ? curated.affiliateUrl : buildRakutenSearchAffiliateLink(keyword);
+}

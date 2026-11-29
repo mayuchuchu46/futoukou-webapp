@@ -14,6 +14,7 @@ import {
   updateGohoubiTriedStatus,
 } from '@/lib/gohoubiTried';
 import GohoubiProductLinks from '@/components/GohoubiProductLinks';
+import { getShareAffiliateLink } from '@/lib/rakutenAffiliate';
 
 const EXAMPLES = [
   '子どもと長時間、進路の話をした',
@@ -244,19 +245,37 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
           )}
 
           <div className="share-btn-row" style={{ margin: '0 0 10px' }}>
-            <a
-              className="share-btn"
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `今日のご褒美は「${result.suggestions[0]?.title}」にしました。`,
-                url: `${SITE_URL}/gohoubi`,
-                hashtags: 'どうする先生,親のご褒美クラブ',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この結果をシェア
-            </a>
+            {(() => {
+              // シェアするのは「やってみる」を選んだ提案があればそれ、無ければ先頭の提案
+              // （従来通り）。is_productな提案の場合は、アフィリエイトリンクをシェア文に
+              // 添える（2026-11-30追加）。ステマ規制（景品表示法）対応として、
+              // リンクの前に必ず「（PR）」を付けて広告であることを明示する。
+              const sharedSuggestion =
+                (triedItem && result.suggestions.find((s) => s.title === triedItem.title)) ||
+                result.suggestions[0];
+              const shareAffiliateUrl =
+                sharedSuggestion?.is_product && sharedSuggestion.shop_keyword
+                  ? getShareAffiliateLink(sharedSuggestion.shop_keyword)
+                  : null;
+              const shareText = shareAffiliateUrl
+                ? `今日のご褒美は「${sharedSuggestion!.title}」にしました。\n気になった方はこちら（PR）→ ${shareAffiliateUrl}`
+                : `今日のご褒美は「${sharedSuggestion?.title}」にしました。`;
+              return (
+                <a
+                  className="share-btn"
+                  href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                    text: shareText,
+                    url: `${SITE_URL}/gohoubi`,
+                    hashtags: 'どうする先生,親のご褒美クラブ',
+                  })}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="share-btn-icon">𝕏</span>
+                  この結果をシェア
+                </a>
+              );
+            })()}
           </div>
 
           <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--main)', background: 'var(--sub)' }}>
