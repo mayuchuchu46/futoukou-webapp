@@ -33,6 +33,7 @@ import { findMentionedSchool } from '@/lib/schoolFacts';
 import { findMentionedFreeSchool, findMentionedCorrespondenceSchool, findMentionedOnlineFreeSchool } from '@/lib/facilityLinkMatch';
 import { stripSchoolAskBoilerplate } from '@/lib/schoolAskPrefill';
 import { shouldShowClinicSuggestion } from '@/lib/clinicSuggestion';
+import { findMentionedConsultBook } from '@/lib/consultBooks';
 
 // データベースの最新状態を毎回サーバー側で取得して表示するページなので、
 // ビルド時の静的化（prerender）はせず、リクエストごとに生成する。
@@ -507,6 +508,14 @@ export default async function ResultPage({
   // （2026-10-15、「各投稿ページの下に、関連ワードの辞典の記載があってもいいかもね」
   // との指摘を受けて）。専門家回答がロック中の場合は本文がまだ無いため、質問文だけで
   // テーマ語の一致を判定する（answerTextForJsonLdはロック中はnullになる）。
+  // AIの回答が、lib/consultBooks.tsの人手選定リストの本に触れている場合、その出典
+  // （著者・出版社）をさりげない注記として添える（2026-11-30追加。「相談内容に関しても
+  // 回答でおすすめの参考本とかアイテム紹介するのはどう？」との要望を受け、gohoubi機能の
+  // 商品カードのような目立つUIにはせず、mentionedSchoolの公式サイト注記と同じ、控えめな
+  // 1行の注記にとどめている）。回答文自体にすでに書名が『』付きで入っているため、
+  // ここでは著者・出版社の補足のみを添える。
+  const mentionedBook = findMentionedConsultBook([answerTextForJsonLd]);
+
   const dictionaryMatchSource = `${item.question} ${answerTextForJsonLd || ''}`;
   const relatedThemeWords = SEARCH_TAG_CANDIDATES.filter((w) => matchesThemeText(dictionaryMatchSource, w));
 
@@ -691,6 +700,11 @@ export default async function ResultPage({
                 '学校の公式サイト等'
               )}
               でご確認ください。
+            </div>
+          )}
+          {!isCrisis && mentionedBook && (
+            <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>
+              📖 {mentionedBook.author}『{mentionedBook.title}』（{mentionedBook.publisher}）
             </div>
           )}
         </div>

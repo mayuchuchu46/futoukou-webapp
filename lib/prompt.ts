@@ -1,4 +1,5 @@
 import { CATS } from './categories';
+import { getConsultBooksForCategory } from './consultBooks';
 
 // 相談文からテーマ（カテゴリ）を自動判定するためのプロンプト。選択の手間を省くため、
 // 質問する画面でテキスト入力に合わせてこれを呼び出し、テーマ欄を自動で埋める
@@ -68,6 +69,29 @@ ${(guideCat.samplePhrases || []).map((p) => '- ' + p).join('\n')}`;
 （このテーマについては、まだ専門家監修の対応方針が登録されていません。一般的な注意点に基づいて、断定を避けた提案にとどめてください。）`;
 }
 
+// 相談のテーマに関連する、人手で選んだ実在書籍（lib/consultBooks.ts参照）をAIに提示し、
+// 本当に関連性が高いときだけ最大1冊、回答の最後にさりげなく触れさせるためのブロック
+// （2026-11-30追加、「相談内容に関しても回答でおすすめの参考本とかアイテム紹介するのは
+// どう？」との要望を受けて。AIに自由に本を挙げさせるとタイトル・著者のハルシネーション
+// （実在しない本を紹介してしまう）リスクがあるため、人手で確認済みのリストから選ばせる
+// 方式にした）。「さりげなくね」との追加要望を踏まえ、商品カードのような目立つ紹介では
+// なく、回答本文の自然な一文として触れるにとどめる指示にしている。該当テーマの本が
+// リストに無い場合は何も返さず、AIには本の話を一切させない（無理に関連付けさせない）。
+function buildBookGuidanceBlock(category: string): string {
+  const books = getConsultBooksForCategory(category);
+  if (!books.length) return '';
+  const list = books.map((b) => `- 『${b.title}』（${b.author}／${b.publisher}）`).join('\n');
+  return `
+このテーマに関連する、実在する本を以下に挙げる。相談内容に本当によく合うと思う場合に限り、このリストの中から最大1冊だけ、回答の最後にさりげなく一文で触れてよい（例：「〜という本も参考になるかもしれません」）。
+【参考書籍リスト】
+${list}
+本について触れる際の注意：
+- 無理に関連付けず、内容にしっくり合わないと感じる場合は本には一切触れないこと（毎回紹介する必要はない）
+- タイトルは必ず上のリストの表記を一字一句そのまま使うこと（要約・言い換え・リストにない本の紹介は禁止）
+- 必ず『』で囲んで書くこと
+- 本への言及を含めても、回答全体で250字を超えないこと`;
+}
+
 // 共通ルール（buildPrompt・buildFollowupPromptの両方で使う。回答の長さ・言い切りを避ける
 // 言い方・希死念慮時の安全上書き等、1回目の相談とその場での返信（ラリー）で揃えたいルール）。
 const COMMON_ANSWER_RULES = `共通ルール：
@@ -131,6 +155,7 @@ export function buildPrompt(
   const guidanceBlock = buildGuidanceBlock(guideCat, supervised);
   const historyBlock = buildHistoryBlock(history);
   const avoidOpeningsBlock = buildAvoidOpeningsBlock(avoidOpenings);
+  const bookGuidanceBlock = buildBookGuidanceBlock(category);
 
   return `あなたは「どうする先生」という、不登校の子を持つ保護者向けAI相談キャラクターです。
 以下の相談に対して、今日からできる具体的な次の一手を、200文字程度（250字を超えないこと）の日本語で答えてください。
@@ -138,6 +163,7 @@ ${guidanceBlock}
 ${schoolFactsBlock || ''}
 ${historyBlock}
 ${avoidOpeningsBlock}
+${bookGuidanceBlock}
 
 ${COMMON_ANSWER_RULES}
 ${schoolFactsBlock ? '' : SEARCH_SCHOOL_GUIDANCE}
