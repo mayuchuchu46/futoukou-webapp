@@ -970,6 +970,12 @@ h2.pagetitle {
      （同じ本文側のモバイル専用コピー）だけを隠す。 */
   .home-datateaser-mobile { display: none; }
   .home-kotoba-mobile { display: none; }
+  /* 「注目の学び場」「よく読まれている相談」も同様に、PCでは右コラム
+     （.pc-sidebar内）に出すので、本流に出しているモバイル用の方は隠す
+     （2026-11-29、「PCのTOPで注目の学び場と、よく読まれてる相談は、サイドに
+     移して」との指摘を受けて）。 */
+  .home-featuredgakko-mobile { display: none; }
+  .home-viewsranking-mobile { display: none; }
   /* 「不登校に関する最新ニュース」「データで見る不登校」の2バナーを、PC
      （960px以上）では横並び（2カラム）にする（2026-11-10、「ニュースの横に2つ
      並べられない？毎日変わるから更新性高いし」との指摘を受けて）。モバイルでは

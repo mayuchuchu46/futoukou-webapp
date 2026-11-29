@@ -507,11 +507,26 @@ export default function HomeClient({
             {/* 「注目の学び場」ランキング（2026-10-29追加）。「よく読まれている相談」より
                 上、ホーム最上部のランキングとして置く（「トップに」との要望）。
                 中身がまだ無い（相談件数がまだ少ない）うちはコンポーネント内部でnullを
-                返すため、何も表示されない。 */}
-            {showExtras && <FeaturedGakkoRanking />}
+                返すため、何も表示されない。
+                2026-11-29、「PCのTOPで注目の学び場と、よく読まれてる相談は、サイドに
+                移して」との指摘を受けて、PC（960px以上）ではPcSidebar側
+                （isDesktop && <FeaturedGakkoRanking />）に同じコンポーネントを表示する
+                ようにし、本文側はモバイル専用（.home-featuredgakko-mobile、
+                app/globals.css）にした。 */}
+            {showExtras && (
+              <div className="home-featuredgakko-mobile">
+                <FeaturedGakkoRanking />
+              </div>
+            )}
 
+            {/* 2026-11-29、上と同じ指摘を受けて、PC（960px以上）ではPcSidebar側に
+                既にあった「よく読まれている相談」（タブ切り替えではなく/?sort=views
+                への通常リンク版）を表示するようにし（HomeClient呼び出し側の
+                PcSidebarからhideRankingを外した）、こちらの本文側（タブ切り替え版）は
+                モバイル専用（.home-viewsranking-mobile）にした。 */}
             {showExtras && rankingItems.length >= 3 && (
-              <div className="ranking home-ranking">
+              <div className="home-viewsranking-mobile">
+                <div className="ranking home-ranking">
                 {/* タイトル文字（緑字）自体も「もっと見る」と同じ操作で押せるように
                     （2026-10-29、「緑の字おしてもいけるといいかも」との指摘を受けて）。 */}
                 <button
@@ -563,6 +578,7 @@ export default function HomeClient({
                 >
                   もっと見る →
                 </button>
+                </div>
               </div>
             )}
 
@@ -893,7 +909,12 @@ export default function HomeClient({
               「専門家が回答した相談」は、絞り込みなし（showExtras）の時だけ出す
               元の挙動に合わせ、showExtrasの時だけexpertCountを渡す
               （2026-10-15、PCでは右コラムに配置するよう修正）。 */}
-          <PcSidebar hideRanking expertCount={showExtras ? expertCount : undefined} />
+          {/* 2026-11-29、「注目の学び場」「よく読まれてる相談」をPCサイドに移すのに
+              合わせて、以前は本文側に専用の「よく読まれている相談」（タブ切り替え版）
+              があったためhideRankingでPcSidebar内蔵のランキングを抑制していたが、
+              その抑制を外し、PcSidebar内蔵版（/?sort=viewsへの通常リンク版）を
+              表示するようにした。 */}
+          <PcSidebar expertCount={showExtras ? expertCount : undefined} />
         </div>
       </div>
 

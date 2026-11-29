@@ -9,6 +9,7 @@ import TagChips from './TagChips';
 import ExpertsTeaser, { ExpertProfile } from './ExpertsTeaser';
 import TodayQuestionTeaser from './TodayQuestionTeaser';
 import MimamoriShindanTeaser from './MimamoriShindanTeaser';
+import FeaturedGakkoRanking from './FeaturedGakkoRanking';
 import KotobaTeaser from './KotobaTeaser';
 import GohoubiTeaser from './GohoubiTeaser';
 import GorokuTeaser from './GorokuTeaser';
@@ -327,11 +328,21 @@ export default function PcSidebar({
         </a>
       )}
 
+      {/* 「注目の学び場」ランキング（2026-11-29追加）。以前はHomeClient.tsx本文側
+          （PC・モバイル共通）にのみ出していたが、「PCのTOPで注目の学び場と、よく
+          読まれてる相談は、サイドに移して」との指摘を受けてこちらに移動。本文側は
+          モバイル専用（.home-featuredgakko-mobile）にした。このコンポーネントは
+          自前でAPIから取得するため、スマホで裏取得させないようisDesktopでゲートする
+          （このファイル内の他のサイド専用コンポーネントと同じ方針）。 */}
+      {isDesktop && <FeaturedGakkoRanking />}
+
       {ranking.length >= 3 && (
         <div className="ranking home-ranking">
           {/* タイトル文字（緑字）自体も押せるように（2026-10-29、「緑の字おしても
               いけるといいかも」との指摘を受けて）。HomeClient.tsx側と違いこのコンポーネントは
-              ホーム以外のページにも出るため、タブ切り替えではなく通常のページ遷移にする。 */}
+              ホーム以外のページにも出るため、タブ切り替えではなく通常のページ遷移にする。
+              2026-11-29、ホームでもこのPcSidebar内蔵版を表示するようにした
+              （HomeClient.tsx側のhideRankingを撤去）。 */}
           <Link href="/?sort=views" className="ranking-title" style={{ display: 'block', textDecoration: 'none' }}>
             よく読まれている相談
           </Link>
