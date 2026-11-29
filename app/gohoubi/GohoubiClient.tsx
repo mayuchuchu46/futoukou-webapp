@@ -260,12 +260,20 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
               const shareText = shareAffiliateUrl
                 ? `今日のご褒美は「${sharedSuggestion!.title}」にしました。\n気になった方はこちら（PR）→ ${shareAffiliateUrl}`
                 : `今日のご褒美は「${sharedSuggestion?.title}」にしました。`;
+              // シェアするURLに提案内容を載せて、シェアカード画像
+              // （app/api/gohoubi-og/route.tsx）が共通バナーではなく内容を反映した
+              // 画像になるようにする（2026-11-30追加）。
+              const ogParams = new URLSearchParams({ st: sharedSuggestion?.title || '' });
+              if (sharedSuggestion?.is_product && sharedSuggestion.shop_keyword) {
+                ogParams.set('si', sharedSuggestion.shop_keyword);
+              }
+              const shareUrl = `${SITE_URL}/gohoubi?${ogParams.toString()}`;
               return (
                 <a
                   className="share-btn"
                   href={`https://twitter.com/intent/tweet?${new URLSearchParams({
                     text: shareText,
-                    url: `${SITE_URL}/gohoubi`,
+                    url: shareUrl,
                     hashtags: 'どうする先生,親のご褒美クラブ',
                   })}`}
                   target="_blank"

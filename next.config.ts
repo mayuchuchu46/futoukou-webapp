@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       { source: '/:path*/opengraph-image', headers: noindexHeader },
       { source: '/twitter-image', headers: noindexHeader },
       { source: '/:path*/twitter-image', headers: noindexHeader },
+      // /gohoubi（親のご褒美クラブ）のXシェア用に動的生成するOGP画像
+      // （app/api/gohoubi-og/route.tsx、2026-11-30追加）も同じ理由でnoindexにする。
+      { source: '/api/gohoubi-og', headers: noindexHeader },
     ];
   },
 };
