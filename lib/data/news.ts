@@ -90,6 +90,31 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'kanagawa-futoko-syochu-gensho-koko-zoka-2026-11',
+    date: '2026-11-26',
+    addedAt: '2026-11-30',
+    title: '神奈川県の不登校、公立小中学校は24234人とわずかに減少も、高校は4127人で277人増加',
+    summary:
+      '神奈川県教育委員会は2026年11月26日、令和7年度（2025年度）の「問題行動・不登校等調査」の結果を公表しました。公立小・中学校の不登校児童・生徒数は24,234人で、前年度の24,250人から16人減少しましたが、公立高等学校の不登校生徒数は4,127人で、前年度の3,850人から277人増加しました。公立特別支援学校の不登校児童・生徒数は今回の調査から新たに集計された項目として312人で、前年度との比較はありません。',
+    sourceName: '神奈川県教育委員会',
+    sourceUrl: 'https://www.pref.kanagawa.jp/docs/v3p/prs/r3252256.html',
+    category: 'research',
+    stats: [
+      { label: '令和6年度', value: 24250, unit: '人' },
+      { label: '令和7年度', value: 24234, unit: '人' },
+    ],
+    statsCaption: '神奈川県内公立小・中学校の不登校児童・生徒数の推移（神奈川県教育委員会調べ）',
+    stats2: [
+      { label: '令和6年度', value: 3850, unit: '人' },
+      { label: '令和7年度', value: 4127, unit: '人' },
+    ],
+    statsCaption2: '神奈川県内公立高等学校の不登校生徒数の推移（神奈川県教育委員会調べ）',
+    headline: {
+      value: '16人減',
+      label: '神奈川県の公立小・中学校の不登校児童・生徒数は、全国的な増加傾向の中で前年度から16人減少（令和7年度）',
+    },
+  },
+  {
     id: 'kitakyushu-futoko-2677nin-kashin-2026-11',
     date: '2026-11-27',
     addedAt: '2026-11-27',
