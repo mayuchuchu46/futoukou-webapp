@@ -1071,6 +1071,39 @@ export const FUTOUKOU_SUPPORT_CENTER_SCALE = {
   annualUsers: { total: 39351, fiscalYear: '令和6年度', facilities: 1664, responses: 1161 },
 } as const;
 
+// 2026-12-01追加。既存カードはすべて「不登校児童生徒数」そのものを扱っているが、
+// 不登校はそもそも「長期欠席者（年度間に30日以上欠席した児童生徒）」の一部でしかない。
+// このカードでは「長期欠席者数」全体を、学校が把握した欠席理由（不登校／病気／
+// 経済的理由／その他）で内訳を示す。出典・相互確認の経緯：
+// - 一次資料は文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に
+//   関する調査結果の概要」(https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf)
+//   の「小・中学校における長期欠席者数の推移」表、令和6年度列。
+// - PDFのテキスト抽出では学校種のラベル（小学校/中学校/計）と各行（病気・経済的理由・
+//   不登校・新型コロナウイルスの感染回避・その他・計）がずれやすいため、「計」行が
+//   各理由の合計と一致するかで整合性を検証した：
+//   小学校 61,114+7+137,704+31,840=230,665、中学校 48,321+21+216,266+11,697=276,305、
+//   小中計 109,435+28+353,970+43,537=506,970、かつ230,665+276,305=506,970で
+//   小・中の内訳の合計も一致。
+// - さらに、同じ公表に含まれる別資料「令和6年度…調査結果の概要（不登校抜粋版）」
+//   (https://www.mext.go.jp/content/20251106-mxt_jidou01-000045738_3.pdf) の
+//   「不登校児童生徒数」表（小学校137,704人・中学校216,266人・計353,970人＝
+//   既存のFUTOUKOU_LATEST.totalと同じ数値）と、このカードの「不登校」行が完全一致する
+//   ことを別文書で確認した。
+// - 「新型コロナウイルスの感染回避」の区分は原資料でR6が「***」（非公表）だったため、
+//   このカードでは使用しない（内訳の合計が「計」と一致することは上記の通り別途確認済み）。
+export const FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON = {
+  fiscalYear: '令和6年度',
+  elementary: { illness: 61114, economic: 7, futoukou: 137704, other: 31840, total: 230665 },
+  juniorHigh: { illness: 48321, economic: 21, futoukou: 216266, other: 11697, total: 276305 },
+  combined: { illness: 109435, economic: 28, futoukou: 353970, other: 43537, total: 506970 },
+  prevYearCombinedTotal: 493440,
+  // 不登校・病気・その他が長期欠席者数全体（小中計）に占める割合（%）。
+  // 比率×100で算出（例：futoukouSharePercent = combined.futoukou / combined.total * 100）。
+  futoukouSharePercent: 69.8,
+  illnessSharePercent: 21.6,
+  otherSharePercent: 8.6,
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',

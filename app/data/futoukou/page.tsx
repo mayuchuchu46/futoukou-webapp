@@ -34,6 +34,7 @@ import {
   FUTOUKOU_SUPPORT_NEEDS,
   FUTOUKOU_POST_JUNIOR_HIGH_EXPERIENCE,
   FUTOUKOU_SUPPORT_CENTER_SCALE,
+  FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -176,6 +177,26 @@ export default function FutoukouDataPage() {
             <YearTrendChart data={over90TrendData} unit="%" />
             <Link href="/data/futoukou/chouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-01追加。「不登校」は、そもそも「長期欠席者（年度間に30日以上
+              欠席した児童生徒）」全体の一部でしかないことを見せるカード（出典・
+              相互確認の経緯はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>「長期欠席」のうち不登校は7割、残りは病気など</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              {FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.fiscalYear}、年度間に30日以上欠席した「長期欠席者」は小・中学校計{FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.combined.total.toLocaleString()}人。このうち不登校が理由なのは{FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent}%で、残りは病気{FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent}%、その他{FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent}%など。「不登校」の数字は、長期間学校に通えていない子ども全体の一部を指しています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '不登校', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent, unit: '%' },
+                { label: '病気', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent, unit: '%' },
+                { label: 'その他', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/choukiriyuu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
             </Link>
           </div>
 
