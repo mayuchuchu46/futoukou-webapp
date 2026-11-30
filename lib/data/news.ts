@@ -384,6 +384,20 @@ export const NEWS_ITEMS: NewsItem[] = [
     relatedThemeWord: 'オルタナティブスクール',
   },
   {
+    id: 'will-gakuen-katei-houmongata-openschool-2026-11',
+    date: '2026-11-25',
+    addedAt: '2026-12-01',
+    title:
+      '学研WILL学園、不登校や行き渋りの中学3年生・高校生向けに家庭訪問型の無料オープンスクールを開始',
+    summary:
+      '2000年の設立以来、不登校や発達障害の傾向がある児童生徒への支援を続けてきた学研WILL学園（学研エル・スタッフィング運営）は、学校に行けない・行き渋りが続いているなどの理由で学校見学が難しい中学3年生・高校生とその保護者を対象に、自宅へ担当教員が訪問する無料の「家庭訪問型オープンスクール」を始めると発表しました。対象は関東・東海・関西・九州にある同学園のキャンパス周辺で、2026年12月1日から予約を受け付け、12月2日以降順次訪問するとしています。',
+    sourceName: 'リセマム',
+    sourceUrl: 'https://resemom.jp/article/2026/11/25/88422.html',
+    category: 'other',
+    // 発表内容に「行き渋り」と明記されているため設定（2026-12-01）。
+    relatedThemeWord: '行き渋り',
+  },
+  {
     id: 'lanbile-cocokara-nagano-dainino-gakko-2026-11',
     date: '2026-11-24',
     addedAt: '2026-11-24',
