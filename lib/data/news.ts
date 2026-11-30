@@ -90,6 +90,19 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'mutsu-futoko-kyoikushienta-hidamari-kaisho-2026-11',
+    date: '2026-11-30',
+    addedAt: '2026-11-30',
+    title: '青森県むつ市、不登校の子ども支援の拠点「教育支援センターひだまり」を開所',
+    summary:
+      'NHKの報道によると、青森県むつ市で、学校に通えない子どもを支援するための教育支援センター「ひだまり」が市の中心部に新たに設けられ、2026年11月30日に開所式が行われました。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261130de83870',
+    category: 'local',
+    // 本文に「教育支援センター」と明記されているため設定（2026-11-30）。
+    relatedThemeWord: '教育支援センター',
+  },
+  {
     id: 'kanagawa-futoko-syochu-gensho-koko-zoka-2026-11',
     date: '2026-11-26',
     addedAt: '2026-11-30',
