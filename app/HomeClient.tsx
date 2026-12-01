@@ -505,61 +505,21 @@ export default function HomeClient({
                 の直後に同じ内容を別途置いている（2026-11-07）。 */}
 
             {/* 「注目の学び場」ランキング・「よく読まれている相談」・「見守り力タイプ診断」
-                バナー・「専門家一覧」は、以前はここ（ヒーロー画像の直後、最上部）に
-                置いていたが、2026-12-02、「スマホのトップなんだけど、注目の学びばと
-                閲覧の多いランキングの表示のところ、したのほうにうつしてもいいかも」
-                「あなたの見守り力診断も」「専門家と経験者のところも」との指摘を受けて、
-                検索・カテゴリ絞り込み・学び場マッチング等の下、一覧（viewtabs-card）の
-                直前にまとめて移動した。目印として下記4つを検索
-                （home-featuredgakko-mobile／home-viewsranking-mobile／
-                home-mimamori-mobile／home-experts-mobile）。 */}
-
-            {/* 「不登校に関する最新ニュース」「データで見る不登校」の2つの誘導バナー
-                （ニュースは2026-10-29追加、データは2026-11-08追加）。ランキングの
-                直下、カテゴリ・テーマ用のチップ列より上に置く。
-                2026-11-10、「PCの場合、ニュースの横に2つ並べられない？毎日変わるから
-                更新性高いし」との指摘を受けて、PC（960px以上）ではこの2つを
-                .home-news-data-rowで横並び（2カラム）表示にした
-                （どちらも更新性の高いコンテンツという共通点があるため）。
-                モバイルでは引き続き縦積み（.home-news-data-rowがブロック要素のまま
-                流れるため、特別なCSSなしで単純に縦に並ぶ）。
-                ニュースが1件もないうちはNewsTeaser内部でnullを返し、何も表示されない。
-                データ側（.home-datateaser-pc）はPC専用の表示で、モバイルでは
-                下の.home-datateaser-mobile側のみ表示する（CSSで出し分け）。 */}
-            {showExtras && (
-              <div className="home-news-data-row">
-                <NewsTeaser />
-                <div className="home-datateaser-pc">
-                  <FutoukouDataTeaser />
-                </div>
-              </div>
-            )}
-
-            {/* 「データで見る不登校」誘導バナーのモバイル版。PC（960px以上）では
-                上の.home-news-data-row内（.home-datateaser-pc）に出すため、
-                モバイル専用にしてある（他の見守り力診断・自分の地域登録等と同じ
-                PC／モバイル出し分けパターン）。 */}
-            {showExtras && (
-              <div className="home-datateaser-mobile">
-                <FutoukouDataTeaser />
-              </div>
-            )}
-
-            {/* 「自分の地域登録」カード（2026-11-01追加、「自分の自治体を登録すると、
-                その自治体の情報が優先的に表示されるようにしたい」との要望を受けて）。
-                最初はヒーロー画像の直下（ページ最上部）に置いていたが、「この位置
-                じゃなくていいかも」との指摘を受けて移動した（2026-11-02）。注目の
-                学び場ランキング・ニュース・専門家一覧など、初回訪問者にまず見せたい
-                コンテンツより下、タグ絞り込みの上に配置。絞り込み中（showExtrasが
-                falseの時）でも地域登録・確認はできた方がよいため、showExtrasの
-                ゲートに関わらず常に表示する。未登録時は登録を促す小さなカード、
-                登録済みならその地域の学びの場をここに優先表示する
-                （components/MyRegionCard.tsx参照。ログイン不要・localStorageのみ）。
-                PC（960px以上）では右コラム（PcSidebar内、.home-myregion-side）に
-                同じものを出すので、ここはモバイル専用にした（2026-11-03、「PCの場合
-                右サイドでよくない？」との指摘を受けて、他の専門家一覧・見守り力診断
-                等と同じモバイル／PC出し分けパターンに合わせた）。 */}
-            <MyRegionCard className="home-myregion-mobile" />
+                バナー・「専門家一覧」、および「不登校に関する最新ニュース」「データで見る
+                不登校」「自分の地域登録」「子どもの本音翻訳」「親のご褒美クラブ」
+                「どうする先生語録」の各誘導バナーは、以前はここ（ヒーロー画像の直後、
+                最上部）周辺にまとめて置いていたが、2026-12-02、「スマホのトップ、注目の
+                学びばと閲覧の多いランキングの表示のところ、したのほうにうつしてもいいかも」
+                「あなたの見守り力診断も」「専門家と経験者のところも」、続けて
+                「みんなの投稿がもっと上に来た方がいい」「それ以外の並び順に関しても
+                今一度見直せる？」との指摘を受けて、検索・カテゴリ絞り込み・学び場
+                マッチングのような「今すぐ使う機能」を上に残し、各種誘導バナー類は
+                相談一覧（viewtabs-card、＝みんなの投稿）より下にまとめて移動した。
+                目印として下記を検索（home-news-data-row／home-datateaser-mobile／
+                home-myregion-mobile／home-kotoba-mobile／home-gohoubi-mobile／
+                home-goroku-mobile／home-featuredgakko-mobile／
+                home-viewsranking-mobile／home-mimamori-mobile／
+                home-experts-mobile）。 */}
 
             {/* PCではサイド側に同じものを出すので、ここはモバイル専用（960px以上では非表示）。
                 見出しテキスト「気になるテーマから探す」は、スマホでは無くても
@@ -644,58 +604,6 @@ export default function HomeClient({
                 </div>
               </div>
             ) : null}
-
-            {/* 「子供の言葉、ほんとはこう」への入口バナー（2026-11-06追加）。入力の心理的
-                障壁が低い（状況説明不要、子の一言をそのまま入れるだけ）ため、学び場
-                マッチングと並ぶ主要な入口として、同じ見た目で学び場マッチングの直下に置く。
-                相談フォーム（/ask）への自然なブリッジとしても機能させる狙い。
-                2026-11-07、class名を学び場マッチングと同じ「home-gakko-link」にしていた
-                ため、PC（960px以上）ではapp/globals.cssの
-                「.home-main-col .home-gakko-link { display: none !important; }」
-                （学び場マッチングはPCヘッダー・サイドに重複導線があるためPCで隠す
-                ルール）に巻き込まれ、このバナーごとPCで非表示になっていた
-                （「PCからだと入り口がどこにある？」との指摘を受けて発覚）。kotobaには
-                PC側に代わりの導線が無いため、別クラス名にしてPCでも表示されるようにした。
-                2026-11-07、「デザインをもうちょっとよくして、幅とりすぎるかも」との指摘を
-                受けて再調整。.cardのflex-direction: columnが上書きされておらず、中の
-                テキストとチェバロンが縦積みになって不必要に背が高くなっていたのが主因
-                だったため、flexDirectionを明示的にrow指定。合わせてアイコンを添えて
-                視認性を上げつつ、paddingと説明文を短くして全体の占有を抑えた。
-                同日、「誘導のテキストがわかりにくい」との指摘を受けて機能名
-                「子どもの本音翻訳」を導入し、タイトルをそれに差し替えた。さらに
-                「もっとそのネーミングが目立つように」との指摘を受け、名称部分だけ
-                色文字から塗りつぶしバッジ（var(--main)背景＋白文字）に変え、他の
-                テキストより一段強いコントラストを持たせた。
-                2026-11-09、見た目・文言はそのままcomponents/KotobaTeaser.tsxへ
-                切り出した。「PCはこの２つはサイドにおくのでいいかも」との指摘を
-                受けて、PC（960px以上）ではPcSidebar側（.home-kotoba-side）に
-                移動したため、こちらはモバイル専用にした（FutoukouDataTeaserと
-                同じ出し分けパターン）。 */}
-            {showExtras && (
-              <div className="home-kotoba-mobile">
-                <KotobaTeaser />
-              </div>
-            )}
-
-            {/* 「親のご褒美クラブ」（/gohoubi）への入口バナー（2026-11-10追加）。保護者への
-                ねぎらい・自己開示のハードルが低いミニツールとして、子どもの本音翻訳の
-                直下に同じ見た目で置く。PC（960px以上）ではPcSidebar側
-                （.home-gohoubi-side）に出すため、こちらはモバイル専用にする
-                （FutoukouDataTeaser・KotobaTeaserと同じ出し分けパターン）。 */}
-            {showExtras && (
-              <div className="home-gohoubi-mobile">
-                <GohoubiTeaser />
-              </div>
-            )}
-
-            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。子どもの
-                本音翻訳・親のご褒美クラブと同じ見た目で直下に置く。PC（960px以上）では
-                PcSidebar側（.home-goroku-side）に出すため、こちらはモバイル専用。 */}
-            {showExtras && (
-              <div className="home-goroku-mobile">
-                <GorokuTeaser />
-              </div>
-            )}
 
             {/* 一覧の並び替え・「専門家回答のみ」絞り込み（2026-10-15追加）。
                 「参考になった順」は各カードの「参考になった◯人」と同じlikesで並べている。
@@ -801,6 +709,74 @@ export default function HomeClient({
               )}
             </div>
             </div>{/* /viewtabs-card */}
+
+            {/* 以下、各種誘導バナー類。検索・絞り込み・学び場マッチングは「今すぐ使う
+                機能」として上に残し、こちらは相談一覧（viewtabs-card、＝みんなの投稿）
+                より下にまとめた（2026-12-02）。 */}
+
+            {/* 「不登校に関する最新ニュース」「データで見る不登校」の2つの誘導バナー
+                （ニュースは2026-10-29追加、データは2026-11-08追加）。
+                2026-11-10、「PCの場合、ニュースの横に2つ並べられない？毎日変わるから
+                更新性高いし」との指摘を受けて、PC（960px以上）ではこの2つを
+                .home-news-data-rowで横並び（2カラム）表示にした
+                （どちらも更新性の高いコンテンツという共通点があるため）。
+                モバイルでは引き続き縦積み（.home-news-data-rowがブロック要素のまま
+                流れるため、特別なCSSなしで単純に縦に並ぶ）。
+                ニュースが1件もないうちはNewsTeaser内部でnullを返し、何も表示されない。
+                データ側（.home-datateaser-pc）はPC専用の表示で、モバイルでは
+                下の.home-datateaser-mobile側のみ表示する（CSSで出し分け）。 */}
+            {showExtras && (
+              <div className="home-news-data-row">
+                <NewsTeaser />
+                <div className="home-datateaser-pc">
+                  <FutoukouDataTeaser />
+                </div>
+              </div>
+            )}
+
+            {/* 「データで見る不登校」誘導バナーのモバイル版。PC（960px以上）では
+                上の.home-news-data-row内（.home-datateaser-pc）に出すため、
+                モバイル専用にしてある。 */}
+            {showExtras && (
+              <div className="home-datateaser-mobile">
+                <FutoukouDataTeaser />
+              </div>
+            )}
+
+            {/* 「自分の地域登録」カード（2026-11-01追加）。登録済みならその地域の
+                学びの場をここに優先表示する（components/MyRegionCard.tsx参照。
+                ログイン不要・localStorageのみ）。絞り込み中（showExtrasがfalseの時）
+                でも地域登録・確認はできた方がよいため、showExtrasのゲートに関わらず
+                常に表示する。PC（960px以上）では右コラム（PcSidebar内、
+                .home-myregion-side）に同じものを出すので、ここはモバイル専用にした。 */}
+            <MyRegionCard className="home-myregion-mobile" />
+
+            {/* 「子供の言葉、ほんとはこう」（子どもの本音翻訳）への入口バナー
+                （2026-11-06追加）。PC（960px以上）ではPcSidebar側
+                （.home-kotoba-side）に同じものを出すため、ここはモバイル専用。 */}
+            {showExtras && (
+              <div className="home-kotoba-mobile">
+                <KotobaTeaser />
+              </div>
+            )}
+
+            {/* 「親のご褒美クラブ」（/gohoubi）への入口バナー（2026-11-10追加）。
+                PC（960px以上）ではPcSidebar側（.home-gohoubi-side）に出すため、
+                こちらはモバイル専用。 */}
+            {showExtras && (
+              <div className="home-gohoubi-mobile">
+                <GohoubiTeaser />
+              </div>
+            )}
+
+            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。
+                PC（960px以上）ではPcSidebar側（.home-goroku-side）に出すため、
+                こちらはモバイル専用。 */}
+            {showExtras && (
+              <div className="home-goroku-mobile">
+                <GorokuTeaser />
+              </div>
+            )}
 
             {/* 「注目の学び場」ランキング・「よく読まれている相談」・「見守り力タイプ診断」
                 バナー・「専門家一覧」。2026-12-02、「みんなの投稿がもっと上に来た方が
