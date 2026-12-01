@@ -504,83 +504,15 @@ export default function HomeClient({
                 モバイル用は上の showExtras && <HomeHeroCarousel slides={HERO_SLIDES} />
                 の直後に同じ内容を別途置いている（2026-11-07）。 */}
 
-            {/* 「注目の学び場」ランキング（2026-10-29追加）。「よく読まれている相談」より
-                上、ホーム最上部のランキングとして置く（「トップに」との要望）。
-                中身がまだ無い（相談件数がまだ少ない）うちはコンポーネント内部でnullを
-                返すため、何も表示されない。
-                2026-11-29、「PCのTOPで注目の学び場と、よく読まれてる相談は、サイドに
-                移して」との指摘を受けて、PC（960px以上）ではPcSidebar側
-                （isDesktop && <FeaturedGakkoRanking />）に同じコンポーネントを表示する
-                ようにし、本文側はモバイル専用（.home-featuredgakko-mobile、
-                app/globals.css）にした。 */}
-            {showExtras && (
-              <div className="home-featuredgakko-mobile">
-                <FeaturedGakkoRanking />
-              </div>
-            )}
-
-            {/* 2026-11-29、上と同じ指摘を受けて、PC（960px以上）ではPcSidebar側に
-                既にあった「よく読まれている相談」（タブ切り替えではなく/?sort=views
-                への通常リンク版）を表示するようにし（HomeClient呼び出し側の
-                PcSidebarからhideRankingを外した）、こちらの本文側（タブ切り替え版）は
-                モバイル専用（.home-viewsranking-mobile）にした。 */}
-            {showExtras && rankingItems.length >= 3 && (
-              <div className="home-viewsranking-mobile">
-                <div className="ranking home-ranking">
-                {/* タイトル文字（緑字）自体も「もっと見る」と同じ操作で押せるように
-                    （2026-10-29、「緑の字おしてもいけるといいかも」との指摘を受けて）。 */}
-                <button
-                  type="button"
-                  className="ranking-title"
-                  style={{ background: 'none', border: 'none', padding: 0, margin: '0 0 4px', cursor: 'pointer', textAlign: 'left', display: 'block', width: '100%' }}
-                  onClick={() => {
-                    setViewTab('views');
-                    viewTabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                >
-                  よく読まれている相談
-                </button>
-                <div className="rank-list">
-                  {ranking.map((item, i) => (
-                    <div key={item.id} className="rank-item" role="button" tabIndex={0} onClick={() => router.push(`/result/${item.id}`)}>
-                      <span className="rank-num">{i + 1}</span>
-                      <span className="rank-q">{item.question.slice(0, 42)}{item.question.length > 42 ? '…' : ''}</span>
-                      <span className="rank-views"><EyeIcon /> {item.views || 0}</span>
-                    </div>
-                  ))}
-                </div>
-                {/* 「もっと見る」リンク（2026-10-29追加、「よく読まれてる相談のところも、
-                    リンクはれるといいなぁ」との指摘を受けて）。注目の学び場ランキングと
-                    違い専用ページは作らず、既にある「閲覧数順」タブにそのまま繋ぐ
-                    （下の一覧が全件の閲覧数順リストになる）。同じページ内のタブ切り替え
-                    なので、通常の<Link>（同一URLへの遷移は再マウントされずtabが
-                    切り替わらない）ではなくタブ自体を直接切り替える。
-                    タブ切り替えだけだと一覧（viewtabsのすぐ下）が画面下の方にあり、
-                    押しても何も起きていないように見えるとの指摘（2026-10-29）を受けて、
-                    クリック時にviewtabsまでスムーズスクロールするようにした。 */}
-                <button
-                  type="button"
-                  className="muted"
-                  style={{
-                    fontSize: 12,
-                    textDecoration: 'underline',
-                    display: 'inline-block',
-                    marginTop: 8,
-                    background: 'none',
-                    border: 'none',
-                    padding: 0,
-                    cursor: 'pointer',
-                  }}
-                  onClick={() => {
-                    setViewTab('views');
-                    viewTabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                >
-                  もっと見る →
-                </button>
-                </div>
-              </div>
-            )}
+            {/* 「注目の学び場」ランキング・「よく読まれている相談」・「見守り力タイプ診断」
+                バナー・「専門家一覧」は、以前はここ（ヒーロー画像の直後、最上部）に
+                置いていたが、2026-12-02、「スマホのトップなんだけど、注目の学びばと
+                閲覧の多いランキングの表示のところ、したのほうにうつしてもいいかも」
+                「あなたの見守り力診断も」「専門家と経験者のところも」との指摘を受けて、
+                検索・カテゴリ絞り込み・学び場マッチング等の下、一覧（viewtabs-card）の
+                直前にまとめて移動した。目印として下記4つを検索
+                （home-featuredgakko-mobile／home-viewsranking-mobile／
+                home-mimamori-mobile／home-experts-mobile）。 */}
 
             {/* 「不登校に関する最新ニュース」「データで見る不登校」の2つの誘導バナー
                 （ニュースは2026-10-29追加、データは2026-11-08追加）。ランキングの
@@ -611,38 +543,6 @@ export default function HomeClient({
               <div className="home-datateaser-mobile">
                 <FutoukouDataTeaser />
               </div>
-            )}
-
-            {/* 拡散をメインに置いた「見守り力タイプ診断」への誘導バナー（2026-11-01追加）。
-                ニュースバナーの直下、専門家一覧の上に置く。
-                2026-11-01、PC（960px以上）ではPcSidebar側（.home-mimamori-side）に
-                移動したため、こちらはモバイル専用にした（「PCはサイドバナーに置いて」
-                との指摘を受けて対応）。 */}
-            {showExtras && (
-              <div className="home-mimamori-mobile">
-                <MimamoriShindanTeaser />
-              </div>
-            )}
-
-            {/* 「専門家一覧」。PC（960px以上）では右コラム（PcSidebar内）に同じものが
-                出るため、ここはモバイル専用（2026-10-18、home-experts-mobileをCSS側で
-                960px以上は非表示にしている）。「専門家の紹介カードをTOPにも出したい」
-                との依頼を受けて追加。専門家がまだ0人の間はExpertsTeaser内の空状態
-                （「現在、専門家を募集中です」）がそのまま出る＝実在しない専門家を
-                でっち上げて見せることはしない。
-                以前はTodayQuestionTeaserの直後（ページ上部）に置いていたが、
-                「もうちょい下の方にのせておいてもいいかも、もうちょいコンパクトで」
-                との指摘を受け、ニュース誘導の下・タグ絞り込みの上に移動し、
-                compactバリアント（ExpertsTeaser側・CSS側のhome-experts--compact）に
-                変更した（2026-10-31）。 */}
-            {showExtras && (
-              <ExpertsTeaser
-                experts={initialExperts}
-                senpai={initialSenpai}
-                title="専門家があなたの相談を見てくれます"
-                className="home-experts-mobile home-experts--compact"
-                compact
-              />
             )}
 
             {/* 「自分の地域登録」カード（2026-11-01追加、「自分の自治体を登録すると、
@@ -901,6 +801,79 @@ export default function HomeClient({
               )}
             </div>
             </div>{/* /viewtabs-card */}
+
+            {/* 「注目の学び場」ランキング・「よく読まれている相談」・「見守り力タイプ診断」
+                バナー・「専門家一覧」。2026-12-02、「みんなの投稿がもっと上に来た方が
+                いい」との指摘を受けて、相談一覧（viewtabs-card、＝みんなの投稿）の
+                直後・最下部に配置（相談一覧より上にはしない）。 */}
+            {showExtras && (
+              <div className="home-featuredgakko-mobile">
+                <FeaturedGakkoRanking />
+              </div>
+            )}
+
+            {showExtras && rankingItems.length >= 3 && (
+              <div className="home-viewsranking-mobile">
+                <div className="ranking home-ranking">
+                <button
+                  type="button"
+                  className="ranking-title"
+                  style={{ background: 'none', border: 'none', padding: 0, margin: '0 0 4px', cursor: 'pointer', textAlign: 'left', display: 'block', width: '100%' }}
+                  onClick={() => {
+                    setViewTab('views');
+                    viewTabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  よく読まれている相談
+                </button>
+                <div className="rank-list">
+                  {ranking.map((item, i) => (
+                    <div key={item.id} className="rank-item" role="button" tabIndex={0} onClick={() => router.push(`/result/${item.id}`)}>
+                      <span className="rank-num">{i + 1}</span>
+                      <span className="rank-q">{item.question.slice(0, 42)}{item.question.length > 42 ? '…' : ''}</span>
+                      <span className="rank-views"><EyeIcon /> {item.views || 0}</span>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="muted"
+                  style={{
+                    fontSize: 12,
+                    textDecoration: 'underline',
+                    display: 'inline-block',
+                    marginTop: 8,
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => {
+                    setViewTab('views');
+                    viewTabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  もっと見る →
+                </button>
+                </div>
+              </div>
+            )}
+
+            {showExtras && (
+              <div className="home-mimamori-mobile">
+                <MimamoriShindanTeaser />
+              </div>
+            )}
+
+            {showExtras && (
+              <ExpertsTeaser
+                experts={initialExperts}
+                senpai={initialSenpai}
+                title="専門家があなたの相談を見てくれます"
+                className="home-experts-mobile home-experts--compact"
+                compact
+              />
+            )}
           </div>
 
           {/* PCではサイド（右カラム）に表示。中身はPcSidebar側で自前取得する
