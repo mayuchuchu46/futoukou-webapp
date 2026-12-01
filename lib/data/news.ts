@@ -90,6 +90,21 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'tokushima-futoko-1782nin-9nenburi-gensho-2026-12',
+    date: '2026-12-01',
+    addedAt: '2026-12-02',
+    title: '徳島県内の小中学生の不登校、1782人で9年ぶりに減少',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、徳島県内で不登校だった小中学生の数が1782人となり、9年ぶりに減少に転じたことが分かりました。前年度からの具体的な増減人数は、この報道からは確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261201de84436',
+    category: 'research',
+    headline: {
+      value: '1782人',
+      label: '徳島県内の小中学生の不登校者数は1782人で9年ぶりに減少（令和7年度）',
+    },
+  },
+  {
     id: 'mutsu-futoko-kyoikushienta-hidamari-kaisho-2026-11',
     date: '2026-11-30',
     addedAt: '2026-11-30',
