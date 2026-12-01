@@ -521,6 +521,40 @@ export default function HomeClient({
                 home-viewsranking-mobile／home-mimamori-mobile／
                 home-experts-mobile）。 */}
 
+            {/* 「不登校に関する最新ニュース」「データで見る不登校」の2つの誘導バナー
+                （ニュースは2026-10-29追加、データは2026-11-08追加）。
+                2026-12-02、一度は他の誘導バナーと一緒に一覧（viewtabs-card）より
+                下へ移したが、「ニュースとデータのは更新性たかいから上でもいいかな」
+                との指摘を受けて、この2つだけヒーロー画像の直後・検索の上に戻した
+                （毎日中身が変わるため、他の固定コンテンツの誘導バナーとは性質が
+                違うという判断）。
+                2026-11-10、「PCの場合、ニュースの横に2つ並べられない？毎日変わるから
+                更新性高いし」との指摘を受けて、PC（960px以上）ではこの2つを
+                .home-news-data-rowで横並び（2カラム）表示にした
+                （どちらも更新性の高いコンテンツという共通点があるため）。
+                モバイルでは引き続き縦積み（.home-news-data-rowがブロック要素のまま
+                流れるため、特別なCSSなしで単純に縦に並ぶ）。
+                ニュースが1件もないうちはNewsTeaser内部でnullを返し、何も表示されない。
+                データ側（.home-datateaser-pc）はPC専用の表示で、モバイルでは
+                下の.home-datateaser-mobile側のみ表示する（CSSで出し分け）。 */}
+            {showExtras && (
+              <div className="home-news-data-row">
+                <NewsTeaser />
+                <div className="home-datateaser-pc">
+                  <FutoukouDataTeaser />
+                </div>
+              </div>
+            )}
+
+            {/* 「データで見る不登校」誘導バナーのモバイル版。PC（960px以上）では
+                上の.home-news-data-row内（.home-datateaser-pc）に出すため、
+                モバイル専用にしてある。 */}
+            {showExtras && (
+              <div className="home-datateaser-mobile">
+                <FutoukouDataTeaser />
+              </div>
+            )}
+
             {/* PCではサイド側に同じものを出すので、ここはモバイル専用（960px以上では非表示）。
                 見出しテキスト「気になるテーマから探す」は、スマホでは無くても
                 チップ列だけで用途がわかるとのことで省略した（2026-10-15）。 */}
@@ -712,36 +746,9 @@ export default function HomeClient({
 
             {/* 以下、各種誘導バナー類。検索・絞り込み・学び場マッチングは「今すぐ使う
                 機能」として上に残し、こちらは相談一覧（viewtabs-card、＝みんなの投稿）
-                より下にまとめた（2026-12-02）。 */}
-
-            {/* 「不登校に関する最新ニュース」「データで見る不登校」の2つの誘導バナー
-                （ニュースは2026-10-29追加、データは2026-11-08追加）。
-                2026-11-10、「PCの場合、ニュースの横に2つ並べられない？毎日変わるから
-                更新性高いし」との指摘を受けて、PC（960px以上）ではこの2つを
-                .home-news-data-rowで横並び（2カラム）表示にした
-                （どちらも更新性の高いコンテンツという共通点があるため）。
-                モバイルでは引き続き縦積み（.home-news-data-rowがブロック要素のまま
-                流れるため、特別なCSSなしで単純に縦に並ぶ）。
-                ニュースが1件もないうちはNewsTeaser内部でnullを返し、何も表示されない。
-                データ側（.home-datateaser-pc）はPC専用の表示で、モバイルでは
-                下の.home-datateaser-mobile側のみ表示する（CSSで出し分け）。 */}
-            {showExtras && (
-              <div className="home-news-data-row">
-                <NewsTeaser />
-                <div className="home-datateaser-pc">
-                  <FutoukouDataTeaser />
-                </div>
-              </div>
-            )}
-
-            {/* 「データで見る不登校」誘導バナーのモバイル版。PC（960px以上）では
-                上の.home-news-data-row内（.home-datateaser-pc）に出すため、
-                モバイル専用にしてある。 */}
-            {showExtras && (
-              <div className="home-datateaser-mobile">
-                <FutoukouDataTeaser />
-              </div>
-            )}
+                より下にまとめた（2026-12-02）。ニュース・データ（下記参照）だけは
+                「更新性が高いから上でもいいかも」との指摘を受けて、このタイミングで
+                ヒーロー画像の直後（検索・絞り込みより上）に戻した。 */}
 
             {/* 「自分の地域登録」カード（2026-11-01追加）。登録済みならその地域の
                 学びの場をここに優先表示する（components/MyRegionCard.tsx参照。
