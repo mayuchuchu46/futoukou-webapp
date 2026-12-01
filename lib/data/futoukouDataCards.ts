@@ -41,6 +41,7 @@ import {
   FUTOUKOU_NATIONAL_AVG_PER_1000_R7,
   FUTOUKOU_SUPPORT_CENTER_SCALE,
   FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON,
+  FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -733,6 +734,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '不登校', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent, unit: '%' },
         { label: '病気', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent, unit: '%' },
         { label: 'その他', value: FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent, unit: '%' },
+      ],
+    },
+  },
+  {
+    // 2026-12-02追加。choukiriyuuカード（小・中学校計の長期欠席者のうち不登校が占める割合
+    // ＝7割）の高校版。高校では「長期欠席者」のうち不登校が占める割合は65.4%と、小・中学校
+    // （69.8%）よりやや低く、病気の割合（25.6%）が小・中学校（21.6%）より高いという対比を
+    // 見せる（出典・計算根拠はfutoukouStats.tsのコメント参照）。
+    slug: 'koukouchouki',
+    addedAt: '2026-12-02',
+    title: '高校の「長期欠席」、不登校は65%・病気は26%',
+    headlineValue: `${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent}%`,
+    headlineLabel: `年度間に30日以上欠席した高校生の「長期欠席者」のうち、不登校が占める割合（${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.fiscalYear}）`,
+    description: `${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.fiscalYear}、年度間に30日以上欠席した高校生の「長期欠席者」は${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.total.toLocaleString()}人（前年度${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.prevYearTotal.toLocaleString()}人）。このうち不登校を理由とするのは${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukou.toLocaleString()}人（${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent}%）で、残りは病気${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illness.toLocaleString()}人（${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent}%）、経済的理由${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.economic.toLocaleString()}人（全国でごくわずか）、その他${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.other.toLocaleString()}人（${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent}%）でした。小・中学校計（69.8%）と比べると不登校の割合はやや低く、病気を理由とする長期欠席の割合が高めなのが高校の特徴です。`,
+    tweetText: `高校生の「長期欠席者」（${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.total.toLocaleString()}人）のうち、不登校が理由なのは${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent}%。病気${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent}%・その他${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent}%など（文部科学省、${FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.fiscalYear}）。`,
+    chart: {
+      type: 'bars',
+      caption: '30日以上欠席した高校生の「長期欠席者」に占める理由別の割合。',
+      stats: [
+        { label: '不登校', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent, unit: '%' },
+        { label: '病気', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent, unit: '%' },
+        { label: 'その他', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent, unit: '%' },
       ],
     },
   },

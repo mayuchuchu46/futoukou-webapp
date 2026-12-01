@@ -35,6 +35,7 @@ import {
   FUTOUKOU_POST_JUNIOR_HIGH_EXPERIENCE,
   FUTOUKOU_SUPPORT_CENTER_SCALE,
   FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON,
+  FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -196,6 +197,26 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/choukiriyuu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-02追加。choukiriyuuカード（小・中学校計）の高校版。高校では
+              「長期欠席者」のうち不登校が占める割合がやや低く、病気の割合が高めという
+              対比を見せるカード（出典・計算根拠はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>高校の「長期欠席」、不登校は65%・病気は26%</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              {FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.fiscalYear}、年度間に30日以上欠席した高校生の「長期欠席者」は{FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.total.toLocaleString()}人。このうち不登校が理由なのは{FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent}%で、残りは病気{FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent}%、その他{FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent}%など。小・中学校計（69.8%）より不登校の割合はやや低く、病気を理由とする長期欠席が多いのが高校の特徴です。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '不登校', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.futoukouSharePercent, unit: '%' },
+                { label: '病気', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent, unit: '%' },
+                { label: 'その他', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/koukouchouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

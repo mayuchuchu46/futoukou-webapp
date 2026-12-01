@@ -1104,6 +1104,30 @@ export const FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON = {
   otherSharePercent: 8.6,
 } as const;
 
+// 高等学校における長期欠席者数の理由別内訳（令和6年度）。choukiriyuuカード（小・中学校計）の
+// 高校版。出典：文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する
+// 調査結果の概要」の「高等学校における長期欠席者数の推移」表（33ページ）。
+// https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf
+// 「新型コロナウイルスの感染回避」区分はPDF上で「***」（非公表）のため未使用。
+// 4区分（病気・経済的理由・不登校・その他）の合計が計の数値と一致することを確認済み
+// （26,488+313+67,782+9,025=103,608）。
+export const FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON = {
+  fiscalYear: '令和6年度',
+  illness: 26488,
+  economic: 313,
+  futoukou: 67782,
+  other: 9025,
+  total: 103608,
+  prevYearTotal: 104814,
+  prevYearFutoukou: 68770,
+  // 理由別の構成比（%）。比率×100で算出（例：futoukouSharePercent = futoukou / total * 100）。
+  // 67782/103608*100=65.42168…→65.4、26488/103608*100=25.5656…→25.6、
+  // 9025/103608*100=8.7108…→8.7。4区分の合計（65.4+25.6+8.7+0.3≈100.0）で検算済み。
+  futoukouSharePercent: 65.4,
+  illnessSharePercent: 25.6,
+  otherSharePercent: 8.7,
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',
