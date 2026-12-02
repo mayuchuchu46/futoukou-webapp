@@ -90,6 +90,21 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'kumamoto-futoko-5900ninamari-kashin-2026-12',
+    date: '2026-12-02',
+    addedAt: '2026-12-02',
+    title: '熊本県内の不登校の小中学生、5900人余りで過去最多に',
+    summary:
+      'NHKの報道によると、国の「問題行動・不登校等調査」の結果、熊本県内の不登校の小中学生は2025年度に5900人余りとなり、過去最多となったことが2026年12月2日に分かりました。正確な総数や前年度からの増減数、内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261202de84814',
+    category: 'research',
+    headline: {
+      value: '5900人余り',
+      label: '熊本県内の不登校の小中学生は5900人余りで過去最多に（2025年度）',
+    },
+  },
+  {
     id: 'tokushima-futoko-1782nin-9nenburi-gensho-2026-12',
     date: '2026-12-01',
     addedAt: '2026-12-02',
@@ -102,6 +117,21 @@ export const NEWS_ITEMS: NewsItem[] = [
     headline: {
       value: '1782人',
       label: '徳島県内の小中学生の不登校者数は1782人で9年ぶりに減少（令和7年度）',
+    },
+  },
+  {
+    id: 'kagoshima-futoko-5831nin-8nenrenzoku-2026-12',
+    date: '2026-12-01',
+    addedAt: '2026-12-02',
+    title: '鹿児島県内の不登校、公立学校で5831人と8年連続の過去最多に',
+    summary:
+      'NHKの報道によると、鹿児島県内の公立学校で不登校の状態にあった児童・生徒は2025年度に5831人となり、8年連続で過去最多を更新したことが2026年12月1日までに分かりました。鹿児島県教育委員会は、関係機関と連携しながら一人ひとりの状況に応じた支援に取り組むとコメントしています。学校種別の内訳や前年度からの増減数は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261201de84183',
+    category: 'research',
+    headline: {
+      value: '5831人',
+      label: '鹿児島県内の公立学校の不登校児童・生徒は5831人で、8年連続の過去最多に（2025年度）',
     },
   },
   {
