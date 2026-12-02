@@ -1128,6 +1128,53 @@ export const FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON = {
   otherSharePercent: 8.7,
 } as const;
 
+// ---- 学校外の機関等での「出席扱い」人数の推移（R1〜R6、小学校・中学校別） ----
+// 2026-12-03追加。既存の'shusseki'カード（FUTOUKOU_LATEST.attendanceCountedOutsideSchool=
+// 42,978人）は最新年度（R6）と前年度（R5）の2点だけを使っていたが、このデータは同じ
+// 指標（学校外の機関等で専門的な相談・指導等を受け、指導要録上出席扱いとした児童生徒数）
+// の、令和元年度（R1）から令和6年度（R6）までの6年分の推移を見せるもの。
+//
+// 出典：文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する
+// 調査結果の概要（不登校抜粋版）」
+// https://www.mext.go.jp/content/20251106-mxt_jidou01-000045738_3.pdf
+// （「学校外の機関等で専門的な相談・指導等を受け、指導要録上出席扱いとした児童生徒数」の
+// 棒グラフ、R1〜R6・小学校/中学校別）
+//
+// 相互確認済み：このPDFを2回、別のプロンプトで独立して読み取り、どちらも同じ数値を
+// 確認した。グラフのテキスト抽出順が年度順になっていないため、以下の手順で年度・
+// 小中区分を特定した：①本文に明記された最新年度（R6）の合計値「42,978人」と、
+// 抽出された合計値の並び（25,866／24,260／27,997／32,623／38,632／42,978）の末尾が
+// 一致することから、この並びをR1→R6の順の合計値と確定。②小学校・中学校それぞれの
+// 年度別候補値を、各年度で「小学校値＋中学校値＝その年度の合計値」になる組み合わせで
+// 特定（全6年度すべてで過不足なく一致する組み合わせは1通りのみ）。
+// 検算：6,212+19,654=25,866／6,243+18,017=24,260／7,237+20,760=27,997／
+// 9,493+23,130=32,623／12,535+26,097=38,632／14,462+28,516=42,978（すべて一致）。
+// 増加率（％）は「（R6値−R1値）÷R1値×100」で算出（2026-11-10の予算カードでの
+// 「×100し忘れ」インシデントを踏まえ、この式であることをここに明記する）。
+// 合計：(42,978−25,866)÷25,866×100≈66.16→66.2%／小学校：(14,462−6,212)÷6,212×100
+// ≈132.81→132.8%／中学校：(28,516−19,654)÷19,654×100≈45.09→45.1%。
+export type AttendanceCountedOutsideSchoolByYear = {
+  year: string;
+  elementary: number;
+  juniorHigh: number;
+  total: number;
+};
+
+export const FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND: AttendanceCountedOutsideSchoolByYear[] = [
+  { year: 'R1', elementary: 6212, juniorHigh: 19654, total: 25866 },
+  { year: 'R2', elementary: 6243, juniorHigh: 18017, total: 24260 },
+  { year: 'R3', elementary: 7237, juniorHigh: 20760, total: 27997 },
+  { year: 'R4', elementary: 9493, juniorHigh: 23130, total: 32623 },
+  { year: 'R5', elementary: 12535, juniorHigh: 26097, total: 38632 },
+  { year: 'R6', elementary: 14462, juniorHigh: 28516, total: 42978 },
+];
+
+export const FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE = {
+  totalIncreasePercent: 66.2,
+  elementaryIncreasePercent: 132.8,
+  juniorHighIncreasePercent: 45.1,
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',

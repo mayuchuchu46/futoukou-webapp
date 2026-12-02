@@ -36,6 +36,8 @@ import {
   FUTOUKOU_SUPPORT_CENTER_SCALE,
   FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
+  FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
+  FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -91,6 +93,9 @@ export default function FutoukouDataPage() {
   const noSupportLatest = FUTOUKOU_NO_SUPPORT_TREND[FUTOUKOU_NO_SUPPORT_TREND.length - 1];
   const over90TrendData = FUTOUKOU_ABSENCE_OVER_90DAYS.map((d) => ({ label: d.year, value: d.percent }));
   const over90Latest = FUTOUKOU_ABSENCE_OVER_90DAYS[FUTOUKOU_ABSENCE_OVER_90DAYS.length - 1];
+  const attendanceCountedOutsideTrendData = FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.map((d) => ({ label: d.year, value: d.total }));
+  const attendanceCountedOutsideFirst = FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0];
+  const attendanceCountedOutsideLatest = FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1];
   const over90Prev = FUTOUKOU_ABSENCE_OVER_90DAYS[FUTOUKOU_ABSENCE_OVER_90DAYS.length - 2];
 
   const url = `${SITE_URL}/data/futoukou`;
@@ -323,6 +328,21 @@ export default function FutoukouDataPage() {
             </div>
             <Link href="/data/futoukou/shusseki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-03追加。上の「出席扱い制度」カードは最新・前年度の2点だけだったが、
+              同じ指標（学校外の機関等での相談・指導が「出席扱い」とされた人数）を
+              令和元年度からの6年間の推移として見せ、増加の勢いを伝えるカード（出典・
+              検証経緯はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>学校外での「出席扱い」、6年で66%増加</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              学校外の機関等で相談・指導を受け「指導要録上出席扱い」とされた不登校児童生徒数は、令和元年度の{attendanceCountedOutsideFirst.total.toLocaleString()}人から令和6年度には{attendanceCountedOutsideLatest.total.toLocaleString()}人まで、6年間で約{FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.totalIncreasePercent}%増えました。内訳では、小学校が{attendanceCountedOutsideFirst.elementary.toLocaleString()}人→{attendanceCountedOutsideLatest.elementary.toLocaleString()}人（約{FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.elementaryIncreasePercent}%増）と、中学校の{attendanceCountedOutsideFirst.juniorHigh.toLocaleString()}人→{attendanceCountedOutsideLatest.juniorHigh.toLocaleString()}人（約{FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.juniorHighIncreasePercent}%増）より大きく伸びています。
+            </div>
+            <YearTrendChart data={attendanceCountedOutsideTrendData} unit="人" />
+            <Link href="/data/futoukou/shussekisuii" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
             </Link>
           </div>
 

@@ -42,6 +42,8 @@ import {
   FUTOUKOU_SUPPORT_CENTER_SCALE,
   FUTOUKOU_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
+  FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
+  FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -757,6 +759,24 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '病気', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.illnessSharePercent, unit: '%' },
         { label: 'その他', value: FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON.otherSharePercent, unit: '%' },
       ],
+    },
+  },
+  {
+    // 2026-12-03追加。既存の'shusseki'カードは最新年度（R6）と前年度（R5）の2点だけ
+    // だったが、同じ指標（学校外の機関等での相談・指導が「出席扱い」とされた人数）を
+    // 令和元年度（R1）からの6年間の推移として見せ、増加の勢いを伝えるカード
+    // （出典・検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'shussekisuii',
+    addedAt: '2026-12-03',
+    title: '学校外での「出席扱い」、6年で66%増加',
+    headlineValue: `約${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.totalIncreasePercent}%増`,
+    headlineLabel: `学校外の機関等での相談・指導が「指導要録上出席扱い」とされた児童生徒数の、令和元年度から令和6年度までの増加率`,
+    description: `学校外の機関等（教育支援センターやフリースクール等）で専門的な相談・指導等を受け、指導要録上「出席扱い」とされた不登校児童生徒数は、令和元年度の${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0].total.toLocaleString()}人から令和6年度には${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1].total.toLocaleString()}人まで、6年間で約${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.totalIncreasePercent}%増えました。内訳を見ると、小学校は${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0].elementary.toLocaleString()}人→${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1].elementary.toLocaleString()}人（約${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.elementaryIncreasePercent}%増）と、中学校の${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0].juniorHigh.toLocaleString()}人→${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1].juniorHigh.toLocaleString()}人（約${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.juniorHighIncreasePercent}%増）より、小学校の伸びの方が大きくなっています。`,
+    tweetText: `学校外の機関等で相談・指導を受け「出席扱い」とされた不登校児童生徒数は、令和元年度の${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0].total.toLocaleString()}人から令和6年度には${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1].total.toLocaleString()}人へ、6年で約${FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE.totalIncreasePercent}%増加しました。`,
+    chart: {
+      type: 'trend',
+      unit: '人',
+      data: FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.map((d) => ({ label: d.year, value: d.total })),
     },
   },
 ];
