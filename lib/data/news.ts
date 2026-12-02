@@ -105,6 +105,21 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'hokkaido-futoko-14431nin-kashin-2026-12',
+    date: '2026-12-02',
+    addedAt: '2026-12-03',
+    title: '北海道内の不登校の小中学生、1万4431人で過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省の毎年の調査結果が公表され、北海道内の不登校の小中学生は1万4431人となり、過去最多を更新したことが2026年12月2日に分かりました。全国でも不登校は13年連続で増加し、過去最多となっています。前年度からの具体的な増減数や、小学校・中学校別の内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261202de85287',
+    category: 'research',
+    headline: {
+      value: '1万4431人',
+      label: '北海道内の不登校の小中学生は1万4431人で過去最多を更新（2025年度）',
+    },
+  },
+  {
     id: 'tokushima-futoko-1782nin-9nenburi-gensho-2026-12',
     date: '2026-12-01',
     addedAt: '2026-12-02',
