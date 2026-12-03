@@ -44,6 +44,7 @@ export async function getConsultationsList({
   expertAnswered,
   senpaiAnswered,
   expertId,
+  expertViewerId,
   memberActive = false,
   memberId,
   childId,
@@ -62,6 +63,12 @@ export async function getConsultationsList({
   // 専門家個別ページ（/experts/[id]）で「この専門家が回答した相談」だけに絞るための条件。
   // expertAnswered（専門家回答全体）とは別に、回答した専門家本人のidで絞り込む（2026-10-12追加）。
   expertId?: string | null;
+  // ログイン中の専門家・経験者本人（Cookie dsk_expert_id）のexperts.id。
+  // 自分が回答した相談については、会員登録していなくても・質問者本人でなくても
+  // ロックを外して読めるようにするために使う（2026-12-04追加。「経験者回答したけど
+  // 自分がみれない」との報告を受けて、isOwnerの判定が質問者（author_id）だけを見ていて
+  // 回答した専門家・経験者自身を見ていなかった不具合を修正）。
+  expertViewerId?: string | null;
   memberActive?: boolean;
   memberId?: string | null;
   // 子どもプロフィール（2026-10-16追加）：マイページで「この子の相談だけ見る」絞り込みに使う。
@@ -182,7 +189,10 @@ export async function getConsultationsList({
     const base = { ...item, experts };
     const isExpertAnswered = item.request_type === 'expert' && item.expert_status === 'answered';
     const isOwner = viewerId && item.author_id === viewerId;
-    if (isExpertAnswered && !isOwner && !memberActive) {
+    // 回答した本人（専門家・経験者）がログイン中なら、質問者でも読み放題会員でなくても
+    // 自分の回答は読める（lib/expertAuth.tsのCookieベースのセッションから渡される）。
+    const isAnsweringExpert = Boolean(expertViewerId) && item.expert_id === expertViewerId;
+    if (isExpertAnswered && !isOwner && !isAnsweringExpert && !memberActive) {
       // 本文は見せないが、「続きが気になる」導線として最初の1行だけはそのまま見せる
       // （2026-10-31、「ボカシは最初の1行だけみせるのどう？」との提案を受けて追加）。
       // 2026-11-01、専門家への質問をAI回答つきの相談に統合したのに伴い、answer列は

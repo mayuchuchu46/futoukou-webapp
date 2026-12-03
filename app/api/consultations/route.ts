@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ConsultationSort, getConsultationsList } from '@/lib/consultations';
 import { getCurrentMember } from '@/lib/memberAuth';
 import { isSubscriptionActive } from '@/lib/membership';
+import { getCurrentExpert } from '@/lib/expertAuth';
 
 // この route はクライアント側からの fetch 経由でのみ呼ばれる動的な Route Handler
 // （ページのSSRシェルとして共有キャッシュに乗ることはない）ため、ここでログイン中の
@@ -21,6 +22,9 @@ export async function GET(req: NextRequest) {
 
   const member = await getCurrentMember();
   const memberActive = isSubscriptionActive(member);
+  // ログイン中の専門家・経験者本人なら、自分の回答のロックを外すために渡す
+  // （2026-12-04追加。「経験者回答したけど自分がみれない」との報告を受けた修正）。
+  const expert = await getCurrentExpert();
 
   const consultations = await getConsultationsList({
     category,
@@ -29,6 +33,7 @@ export async function GET(req: NextRequest) {
     authorId,
     expertAnswered,
     senpaiAnswered,
+    expertViewerId: expert?.id || null,
     memberActive,
     memberId: member?.id || null,
     childId,
