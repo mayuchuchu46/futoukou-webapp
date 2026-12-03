@@ -46,6 +46,7 @@ async function AdminPageContent() {
     recentExpertAnswersRawResult,
     pendingFacilityInfoResult,
     approvedFacilityInfoResult,
+    pendingExpertAnswersRawResult,
   ] = await Promise.all([
     // 運営の確認完了から一定期間が過ぎた登録証（本人確認書類）を自動削除する。
     // 専用のスケジューラは設けず、運営がこの管理画面を開いたタイミングで実行する。
@@ -175,6 +176,16 @@ async function AdminPageContent() {
       .eq('status', 'approved')
       .order('reviewed_at', { ascending: false })
       .limit(100),
+
+    // 本人確認待ちの専門家・経験者が、公開側の結果ページから「その場で回答→登録」
+    // 導線（PublicAnswerInvite／/api/expert/public-answer）で書いた回答の下書き。
+    // 「どういう流れで登録したのか知りたい」との要望を受けて追加（2026-12-04）。
+    // 承認済みの行はapprove時に削除される（app/api/admin/experts/verify/route.ts参照）
+    // ため、このテーブルに残っているのは常に未確認の相手の分のみ。
+    supabase
+      .from('expert_pending_answers')
+      .select('id, expert_id, consultation_id, answer, created_at, consultations(question)')
+      .order('created_at', { ascending: true }),
   ]);
   void licenseDocsResult;
 
@@ -211,6 +222,7 @@ async function AdminPageContent() {
   const { data: recentExpertAnswersRaw } = recentExpertAnswersRawResult;
   const { data: pendingFacilityInfo } = pendingFacilityInfoResult;
   const { data: approvedFacilityInfo } = approvedFacilityInfoResult;
+  const { data: pendingExpertAnswersRaw } = pendingExpertAnswersRawResult;
 
   // supabase-jsはこの形のjoinを配列型として推論するため、1件のオブジェクト（またはnull）に正規化する。
   const recentExpertAnswers = (recentExpertAnswersRaw || []).map((row) => ({
@@ -218,9 +230,27 @@ async function AdminPageContent() {
     experts: Array.isArray(row.experts) ? row.experts[0] || null : row.experts,
   }));
 
+  // expert_id別にグルーピングして、本人確認待ち一覧の各カードに紐づけられるようにする。
+  const pendingExpertAnswersByExpertId = new Map<string, { id: string; question: string; answer: string; created_at: string }[]>();
+  for (const row of pendingExpertAnswersRaw || []) {
+    const consultation = Array.isArray(row.consultations) ? row.consultations[0] : row.consultations;
+    const list = pendingExpertAnswersByExpertId.get(row.expert_id) || [];
+    list.push({
+      id: row.id,
+      question: consultation?.question || '（相談本文が見つかりませんでした）',
+      answer: row.answer,
+      created_at: row.created_at,
+    });
+    pendingExpertAnswersByExpertId.set(row.expert_id, list);
+  }
+  const unverifiedExpertsWithPendingAnswers = (unverifiedExperts || []).map((e) => ({
+    ...e,
+    pending_answers: pendingExpertAnswersByExpertId.get(e.id) || [],
+  }));
+
   return (
     <AdminClient
-      unverifiedExperts={unverifiedExperts || []}
+      unverifiedExperts={unverifiedExpertsWithPendingAnswers}
       verifiedExperts={verifiedExperts || []}
       recentConsultations={recentConsultations || []}
       reportedConsultations={reportedConsultations || []}

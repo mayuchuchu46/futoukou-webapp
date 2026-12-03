@@ -22,6 +22,9 @@ type UnverifiedExpert = {
   review_status?: string; // 'pending' | 'needs_fix'（一覧に残るのはこの2つ。rejectedは一覧から除外済み）
   review_note?: string | null;
   created_at: string;
+  // 2026-12-04追加。公開側の結果ページ（PublicAnswerInvite）から「その場で回答→登録」
+  // した場合に、どの相談にどんな回答を書いて登録に至ったかが分かるようにする。
+  pending_answers?: { id: string; question: string; answer: string; created_at: string }[];
 };
 
 type VerifiedExpert = {
@@ -818,6 +821,23 @@ export default function AdminClient({
             {!!e.bio && (
               <div className="muted" style={{ whiteSpace: 'pre-wrap' }}>
                 自己紹介文：{e.bio}
+              </div>
+            )}
+            {!!e.pending_answers?.length && (
+              <div style={{ marginTop: 4 }}>
+                <div className="muted" style={{ fontWeight: 700 }}>
+                  この相談を読んで回答を書き、その場で登録した可能性があります（公開は承認後）：
+                </div>
+                {e.pending_answers.map((pa) => (
+                  <div
+                    key={pa.id}
+                    className="muted"
+                    style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '8px 10px', marginTop: 4 }}
+                  >
+                    <div style={{ fontWeight: 700 }}>質問：{pa.question}</div>
+                    <div style={{ whiteSpace: 'pre-wrap', marginTop: 4 }}>回答：{pa.answer}</div>
+                  </div>
+                ))}
               </div>
             )}
             {e.review_status === 'needs_fix' && (
