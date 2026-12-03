@@ -38,6 +38,7 @@ import {
   FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
+  FUTOUKOU_TSUSHINSEI_ENTRANTS,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -386,6 +387,29 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/riyoukibo" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-04追加。ここまでのカードは在学中の不登校そのもの（問題行動・
+              不登校等調査）が中心だったが、「進路」側のデータとして、文部科学省の別調査
+              「令和7年度通信制高等学校実態調査」から、通信制高校の新入生のうち中学3年
+              時点で不登校だった生徒の割合を見せるカード（出典・検証経緯はlib/data/
+              futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>通信制高校の新入生、57%が中学3年時点で不登校だった</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省が通信制高校323校を対象に行った実態調査（{FUTOUKOU_TSUSHINSEI_ENTRANTS.publishedAt}公表、{FUTOUKOU_TSUSHINSEI_ENTRANTS.surveyDate}）によると、{FUTOUKOU_TSUSHINSEI_ENTRANTS.fiscalYear}の入学者{FUTOUKOU_TSUSHINSEI_ENTRANTS.entrants.total.toLocaleString()}人のうち、{FUTOUKOU_TSUSHINSEI_ENTRANTS.wasFutoukouInJunior3rdGrade.total.toLocaleString()}人（{FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total}%）が中学3年生のときに不登校だったと回答しています。通信制高校は、中学時代に不登校を経験した子どもたちにとって重要な進路の一つになっていることがわかります（設置形態別の割合はどうする先生独自の試算）。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '公立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.public, unit: '%' },
+                { label: '私立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.private, unit: '%' },
+                { label: '株式会社立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.corporate, unit: '%' },
+                { label: '全体', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/tsushinsei" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

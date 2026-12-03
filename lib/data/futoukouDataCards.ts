@@ -44,6 +44,7 @@ import {
   FUTOUKOU_HIGH_SCHOOL_LONG_TERM_ABSENCE_BY_REASON,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
+  FUTOUKOU_TSUSHINSEI_ENTRANTS,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -777,6 +778,30 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       type: 'trend',
       unit: '人',
       data: FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.map((d) => ({ label: d.year, value: d.total })),
+    },
+  },
+  {
+    // 2026-12-04追加。これまでのカードは在学中の不登校そのもの（問題行動・不登校等
+    // 調査）が中心だったが、今回は「進路」側のデータとして、文部科学省の別調査
+    // 「令和7年度通信制高等学校実態調査」から、通信制高校の新入生のうち中学3年時点で
+    // 不登校だった生徒の割合を見せるカード（出典・検証経緯はfutoukouStats.tsの
+    // コメント参照）。
+    slug: 'tsushinsei',
+    addedAt: '2026-12-04',
+    title: '通信制高校の新入生、57%が中学3年時点で不登校だった',
+    headlineValue: `${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total}%`,
+    headlineLabel: `通信制高校の${FUTOUKOU_TSUSHINSEI_ENTRANTS.fiscalYear}入学者のうち、中学3年生のときに不登校だった生徒の割合`,
+    description: `文部科学省が通信制高校323校を対象に行った実態調査（${FUTOUKOU_TSUSHINSEI_ENTRANTS.publishedAt}公表、${FUTOUKOU_TSUSHINSEI_ENTRANTS.surveyDate}）によると、${FUTOUKOU_TSUSHINSEI_ENTRANTS.fiscalYear}の入学者${FUTOUKOU_TSUSHINSEI_ENTRANTS.entrants.total.toLocaleString()}人のうち、${FUTOUKOU_TSUSHINSEI_ENTRANTS.wasFutoukouInJunior3rdGrade.total.toLocaleString()}人（${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total}%）が中学3年生のときに不登校だったと回答しています。設置形態別に見ると、公立（${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.public}%）や私立（${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.private}%）より、株式会社立（${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.corporate}%）でその割合が高い傾向でした（割合はどうする先生独自の試算）。通信制高校は、中学時代に不登校を経験した子どもたちにとって重要な進路の一つになっていることがわかります。`,
+    tweetText: `通信制高校の${FUTOUKOU_TSUSHINSEI_ENTRANTS.fiscalYear}入学者${FUTOUKOU_TSUSHINSEI_ENTRANTS.entrants.total.toLocaleString()}人のうち、${FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total}%が中学3年時点で不登校だったと回答（文部科学省「通信制高等学校実態調査」）。通信制高校は不登校経験者の重要な進路の一つです。`,
+    chart: {
+      type: 'bars',
+      caption: `設置形態別に見た、${FUTOUKOU_TSUSHINSEI_ENTRANTS.fiscalYear}入学者のうち中学3年時点で不登校だった生徒の割合（どうする先生独自試算）。`,
+      stats: [
+        { label: '公立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.public, unit: '%' },
+        { label: '私立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.private, unit: '%' },
+        { label: '株式会社立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.corporate, unit: '%' },
+        { label: '全体', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total, unit: '%' },
+      ],
     },
   },
 ];
