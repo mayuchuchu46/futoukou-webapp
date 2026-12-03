@@ -58,6 +58,14 @@ function AskPageContent() {
   // 学校名のテキスト入ってる状態が良くない？」との指摘を受けて追加）。
   // 下書き（getAskDraft）に既に文章がある場合は上書きしない。
   const prefillParam = searchParams.get('prefill');
+  // AskSimilarBlock（相談詳細ページの「自分の状況で相談してみる」）から来た場合の、
+  // 元の相談の質問文（2026-12-04追加）。以前はprefillと同じ仕組みでtextareaに
+  // そのまま流し込んでいたが、「自分の状況で、と言いつつ他人の質問文が最初から
+  // 入っている」のが分かりにくい（送信ボタンを押すたびに誰かのために書いたはずの
+  // 内容を上書きしている感覚になる、本当は自分では何も書いていないのにそのまま
+  // 送られてしまうリスクもある）との報告を受けて、textareaには入れず「参考」として
+  // 欄外に表示するだけにした。
+  const refQuestionParam = searchParams.get('refQuestion');
   // 「うちの子に合うか確かめる」等のボタンから来た場合の目印（2026-10-28追加）。
   // 以前はprefillのテキスト自体に「子どもの特徴：（性格・好き嫌い・困りごとなど、
   // 思いつくまま書いてください）」という案内文を混ぜ込んでいたが、これだと編集可能な
@@ -470,6 +478,24 @@ function AskPageContent() {
           </span>
           <span style={{ flex: '0 0 auto', color: 'var(--main)', fontWeight: 700 }}>›</span>
         </Link>
+        {refQuestionParam && (
+          <div
+            className="muted"
+            style={{
+              fontSize: 12,
+              background: 'var(--sub)',
+              border: '1px solid var(--border)',
+              borderRadius: 10,
+              padding: '8px 10px',
+              marginBottom: 6,
+              whiteSpace: 'pre-wrap',
+            }}
+          >
+            参考：似たお悩みの相談文
+            <br />
+            「{refQuestionParam}」
+          </div>
+        )}
         <textarea
           className="input"
           rows={8}
