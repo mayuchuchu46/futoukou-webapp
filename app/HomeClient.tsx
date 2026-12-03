@@ -750,6 +750,24 @@ export default function HomeClient({
                 「更新性が高いから上でもいいかも」との指摘を受けて、このタイミングで
                 ヒーロー画像の直後（検索・絞り込みより上）に戻した。 */}
 
+            {/* 2026-12-02、「デザインの仕方工夫で、もっと工夫する見せ方できる？」との
+                指摘を受けて見直した。同じ横長カードがそのまま8個縦積みになっていて
+                単調な「おまけの山」に見えていたため、(1) このブロック全体に見出しを
+                付けて「意図したセクション」だと分かるようにし、(2) 見た目が同じ
+                デザイン（アイコン＋バッジ＋1行説明文のCTA型、KotobaTeaser.tsx側の
+                コメント参照）の子どもの本音翻訳・親のご褒美クラブの2つだけを
+                2カラムグリッドにまとめて縦の占有を抑えた。語録（引用カード風の
+                別デザイン）・地域登録（フォーム操作がある）・各ランキング／
+                見守り力診断／専門家一覧（それぞれ既に独自の見た目を持つ）は
+                グリッド化すると窮屈になるため、従来通り単独の横長カードのまま
+                残している。 */}
+            <h2
+              className="home-extras-heading"
+              style={{ fontSize: 14, fontWeight: 800, color: 'var(--muted)', margin: '18px 0 10px' }}
+            >
+              もっと知る・使ってみる
+            </h2>
+
             {/* 「自分の地域登録」カード（2026-11-01追加）。登録済みならその地域の
                 学びの場をここに優先表示する（components/MyRegionCard.tsx参照。
                 ログイン不要・localStorageのみ）。絞り込み中（showExtrasがfalseの時）
@@ -758,27 +776,29 @@ export default function HomeClient({
                 .home-myregion-side）に同じものを出すので、ここはモバイル専用にした。 */}
             <MyRegionCard className="home-myregion-mobile" />
 
-            {/* 「子供の言葉、ほんとはこう」（子どもの本音翻訳）への入口バナー
-                （2026-11-06追加）。PC（960px以上）ではPcSidebar側
-                （.home-kotoba-side）に同じものを出すため、ここはモバイル専用。 */}
+            {/* 子どもの本音翻訳・親のご褒美クラブ（どちらも「入力すると提案が返ってくる
+                ミニツール」で見た目も共通のCTA型カード、KotobaTeaser.tsx参照）を
+                2カラムグリッドに並べ、縦の占有を半分程度に圧縮した（2026-12-02）。
+                各カード内部（KotobaTeaser・GohoubiTeaser）には手を入れていないため、
+                PC側（PcSidebar内、別のラッパーdiv）の見た目には影響しない。 */}
             {showExtras && (
-              <div className="home-kotoba-mobile">
-                <KotobaTeaser />
-              </div>
-            )}
-
-            {/* 「親のご褒美クラブ」（/gohoubi）への入口バナー（2026-11-10追加）。
-                PC（960px以上）ではPcSidebar側（.home-gohoubi-side）に出すため、
-                こちらはモバイル専用。 */}
-            {showExtras && (
-              <div className="home-gohoubi-mobile">
-                <GohoubiTeaser />
+              <div
+                className="home-minitools-mobile"
+                style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}
+              >
+                <div className="home-kotoba-mobile">
+                  <KotobaTeaser />
+                </div>
+                <div className="home-gohoubi-mobile">
+                  <GohoubiTeaser />
+                </div>
               </div>
             )}
 
             {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。
-                PC（960px以上）ではPcSidebar側（.home-goroku-side）に出すため、
-                こちらはモバイル専用。 */}
+                引用カード風の独自デザインのため、グリッド化はせず単独の横長カードの
+                まま残している。PC（960px以上）ではPcSidebar側（.home-goroku-side）に
+                出すため、こちらはモバイル専用。 */}
             {showExtras && (
               <div className="home-goroku-mobile">
                 <GorokuTeaser />
