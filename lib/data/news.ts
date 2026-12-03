@@ -430,6 +430,27 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'gunma-futoko-4746nin-13nenrenzoku-2026-11',
+    date: '2026-11-26',
+    addedAt: '2026-12-03',
+    title: '群馬県内の不登校、小中学生4746人で小学校は13年連続の増加に――高校は241人減少',
+    summary:
+      '群馬県教育委員会は2026年11月26日、令和7年度の「児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」の結果を公表しました。県内公立小中学校の不登校児童生徒数は4746人（前年度比15人増、在籍比3.64%）で、小学校では13年連続、中学校では2年ぶりに増加しました。一方、高校の不登校生徒数は855人（前年度比241人減、同2.43%）で減少しています。',
+    sourceName: '群馬県教育委員会',
+    sourceUrl: 'https://www.pref.gunma.jp/site/houdou/784035.html',
+    category: 'research',
+    stats: [
+      { label: '小中学校の不登校児童生徒数', value: 4746, unit: '人' },
+      { label: '高校の不登校生徒数', value: 855, unit: '人' },
+    ],
+    statsCaption:
+      '群馬県内の不登校の児童生徒数（令和7年度、県教育委員会調べ）。小中学校は前年度比15人増、高校は同241人減。',
+    headline: {
+      value: '4746人',
+      label: '群馬県内の公立小中学校の不登校児童生徒数は4746人で、小学校は13年連続の増加に（令和7年度）',
+    },
+  },
+  {
     id: 'nijin-osaka-ibaraki-soujiji-alternative-school-2026-11',
     date: '2026-11-25',
     addedAt: '2026-11-26',
