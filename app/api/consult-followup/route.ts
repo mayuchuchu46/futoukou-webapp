@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { buildFollowupPrompt } from '@/lib/prompt';
-import { generateConsultAnswer } from '@/lib/aiAnswer';
+import { generateConsultAnswer, wantsNewSchoolSearch } from '@/lib/aiAnswer';
 import { findMentionedSchool, buildSchoolFactsBlock } from '@/lib/schoolFacts';
 import { findMentionedInstitutions, buildInstitutionFactsBlock } from '@/lib/institutionFacts';
 import {
@@ -94,9 +94,23 @@ export async function POST(req: NextRequest) {
   // 分からないケースがあるため）。
   const mentionedInstitutions = findMentionedInstitutions([parent.question, parent.answer, text]);
   const institutionFactsBlock = buildInstitutionFactsBlock(mentionedInstitutions);
-  const factsBlock = [schoolFactsBlock, correspondenceSchoolFactsBlock, freeSchoolFactsBlock, onlineFreeSchoolFactsBlock, buildAlternativeFactsBlockFor([parent.question, text]), buildTeijiFactsBlockFor([parent.question, text]), institutionFactsBlock]
+  // app/api/consult/route.tsと同じく、個別学校の確認済み情報と制度の一般論を分けて持つ
+  // （2026-12-04追加、理由はlib/prompt.tsのbuildPromptのコメント参照）。
+  const specificSchoolFactsBlock = [
+    schoolFactsBlock,
+    correspondenceSchoolFactsBlock,
+    freeSchoolFactsBlock,
+    onlineFreeSchoolFactsBlock,
+    buildAlternativeFactsBlockFor([parent.question, text]),
+    buildTeijiFactsBlockFor([parent.question, text]),
+  ]
     .filter(Boolean)
     .join('\n');
+  const factsBlock = [specificSchoolFactsBlock, institutionFactsBlock].filter(Boolean).join('\n');
+
+  // app/api/consult/route.tsと同じ判定（2026-12-04追加）。返信（ラリー）でも最初の相談文
+  // 込みで「新設校を尋ねている」かどうかを見る。
+  const allowWebSearch = !specificSchoolFactsBlock && wantsNewSchoolSearch([parent.question, text]);
 
   const prompt = buildFollowupPrompt(
     parent.category,
@@ -107,7 +121,8 @@ export async function POST(req: NextRequest) {
     parent.grade,
     parent.gender,
     !!guidelines?.supervised,
-    factsBlock || undefined
+    factsBlock || undefined,
+    allowWebSearch
   );
 
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -115,8 +130,9 @@ export async function POST(req: NextRequest) {
   let answer: string;
   try {
     // app/api/consult/route.tsと同じlib/aiAnswer.tsを使う（検索結果にトークン予算を
-    // 奪われて回答本文が尻切れになる不具合への対策を含む、2026-10-24）。
-    answer = await generateConsultAnswer(anthropic, prompt);
+    // 奪われて回答本文が尻切れになる不具合への対策を含む、2026-10-24。web_searchの
+    // 限定復活については2026-12-04、lib/aiAnswer.tsのコメント参照）。
+    answer = await generateConsultAnswer(anthropic, prompt, { enableWebSearch: allowWebSearch });
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'unknown error';
     return NextResponse.json({ error: 'AI回答の生成に失敗しました: ' + message }, { status: 502 });

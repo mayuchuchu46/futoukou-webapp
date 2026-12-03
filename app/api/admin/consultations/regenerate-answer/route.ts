@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { isAdmin } from '@/lib/adminAuth';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { buildPrompt, buildFollowupPrompt } from '@/lib/prompt';
-import { generateConsultAnswer } from '@/lib/aiAnswer';
+import { generateConsultAnswer, wantsNewSchoolSearch } from '@/lib/aiAnswer';
 import { findMentionedSchool, buildSchoolFactsBlock } from '@/lib/schoolFacts';
 import { findMentionedInstitutions, buildInstitutionFactsBlock } from '@/lib/institutionFacts';
 import {
@@ -59,6 +59,8 @@ export async function POST(req: NextRequest) {
   // 「教育支援センター」との比較に化けてしまった事例で発覚）。
   // parent_idがあれば親を取得し、buildFollowupPromptで会話の続きとして再生成する。
   let prompt: string;
+  // 2026-12-04追加。両分岐（返信/新規）でそれぞれ設定し、generateConsultAnswer呼び出し時に使う。
+  let allowWebSearch = false;
   if (row.parent_id) {
     const { data: parent, error: parentErr } = await supabase
       .from('consultations')
@@ -82,9 +84,21 @@ export async function POST(req: NextRequest) {
       : undefined;
     const mentionedInstitutions = findMentionedInstitutions([parent.question, parent.answer, row.question]);
     const institutionFactsBlock = buildInstitutionFactsBlock(mentionedInstitutions);
-    const factsBlock = [schoolFactsBlock, correspondenceSchoolFactsBlock, freeSchoolFactsBlock, onlineFreeSchoolFactsBlock, buildAlternativeFactsBlockFor([parent.question, row.question]), buildTeijiFactsBlockFor([parent.question, row.question]), institutionFactsBlock]
+    // 個別学校の確認済み情報と制度の一般論を分けて持つ（2026-12-04追加、理由は
+    // lib/prompt.tsのbuildPromptのコメント参照）。
+    const specificSchoolFactsBlock = [
+      schoolFactsBlock,
+      correspondenceSchoolFactsBlock,
+      freeSchoolFactsBlock,
+      onlineFreeSchoolFactsBlock,
+      buildAlternativeFactsBlockFor([parent.question, row.question]),
+      buildTeijiFactsBlockFor([parent.question, row.question]),
+    ]
       .filter(Boolean)
       .join('\n');
+    const factsBlock = [specificSchoolFactsBlock, institutionFactsBlock].filter(Boolean).join('\n');
+    // 2026-12-04追加（他2ルートと同じ判定、lib/aiAnswer.tsのコメント参照）。
+    allowWebSearch = !specificSchoolFactsBlock && wantsNewSchoolSearch([parent.question, row.question]);
     prompt = buildFollowupPrompt(
       row.category,
       parent.question,
@@ -94,7 +108,8 @@ export async function POST(req: NextRequest) {
       row.grade || null,
       row.gender || null,
       !!guidelines?.supervised,
-      factsBlock || undefined
+      factsBlock || undefined,
+      allowWebSearch
     );
   } else {
     // 既存の相談文に学校名が含まれていれば、再生成時もサイト側の確認済み情報を渡す
@@ -114,9 +129,18 @@ export async function POST(req: NextRequest) {
       : undefined;
     const mentionedInstitutions = findMentionedInstitutions([row.question]);
     const institutionFactsBlock = buildInstitutionFactsBlock(mentionedInstitutions);
-    const factsBlock = [schoolFactsBlock, correspondenceSchoolFactsBlock, freeSchoolFactsBlock, onlineFreeSchoolFactsBlock, buildAlternativeFactsBlockFor([row.question]), buildTeijiFactsBlockFor([row.question]), institutionFactsBlock]
+    const specificSchoolFactsBlock = [
+      schoolFactsBlock,
+      correspondenceSchoolFactsBlock,
+      freeSchoolFactsBlock,
+      onlineFreeSchoolFactsBlock,
+      buildAlternativeFactsBlockFor([row.question]),
+      buildTeijiFactsBlockFor([row.question]),
+    ]
       .filter(Boolean)
       .join('\n');
+    const factsBlock = [specificSchoolFactsBlock, institutionFactsBlock].filter(Boolean).join('\n');
+    allowWebSearch = !specificSchoolFactsBlock && wantsNewSchoolSearch([row.question]);
     prompt = buildPrompt(
       row.category,
       row.question,
@@ -126,7 +150,8 @@ export async function POST(req: NextRequest) {
       !!guidelines?.supervised,
       undefined,
       undefined,
-      factsBlock || undefined
+      factsBlock || undefined,
+      allowWebSearch
     );
   }
 
@@ -135,8 +160,9 @@ export async function POST(req: NextRequest) {
   let answer: string;
   try {
     // app/api/consult/route.tsと同じlib/aiAnswer.tsを使う（検索結果にトークン予算を
-    // 奪われて回答本文が尻切れになる不具合への対策を含む、2026-10-24）。
-    answer = await generateConsultAnswer(anthropic, prompt);
+    // 奪われて回答本文が尻切れになる不具合への対策を含む、2026-10-24。web_searchの
+    // 限定復活については2026-12-04、lib/aiAnswer.tsのコメント参照）。
+    answer = await generateConsultAnswer(anthropic, prompt, { enableWebSearch: allowWebSearch });
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'unknown error';
     return NextResponse.json({ error: 'AI回答の生成に失敗しました: ' + message }, { status: 502 });

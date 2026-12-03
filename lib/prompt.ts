@@ -136,6 +136,21 @@ const SEARCH_SCHOOL_GUIDANCE = `
 - その代わり、まずその学校固有の事実は答えられないことを一言で正直に伝え、次に学びの多様化学校・フリースクール・通信制高校等を比較・見学する際に一般的に有効な着眼点（例：少人数かどうか、出欠の扱い方、本人のペースに合わせてもらえるか、オンライン対応の有無など）を相談文の内容に即して1〜2つ具体的に挙げ、相談文に書かれているお子さんの特徴と結びつけて「△△の点は、見学や公式サイトで確認するとよいです」のように答えること
 - 学校の公式サイトや、設置者（学校法人・教育委員会等）への確認・見学を案内すること。存在しない情報をあるかのように断定しないこと`;
 
+// 「新しくできる学校」「新設予定の学校」等、当サイトの確認済みデータにまだ載っていない
+// （開校したばかり・開校予定で、そもそも静的データに載りようがない）学校についての質問
+// 専用のガイダンス（2026-12-04追加）。web_searchツールをこの種の質問にだけ限定して
+// 有効化する際に使う（lib/aiAnswer.tsのwantsNewSchoolSearch参照）。
+// 経緯：2026-10-21にweb_searchを全相談で有効化したところ、検索結果が入力トークンとして
+// 課金されコストが急増したため10-28に全面撤去。「トップからのニュース」とは別件で、
+// 「新しくできる学びの多様化学校の情報知りたい」という相談にSEARCH_SCHOOL_GUIDANCE
+// （調べずに一般論で逃げる指示）のまま答えてしまい「調べられないの？」との指摘を受け、
+// 2026-12-04、コストを抑えるため「新設校を尋ねている」と判定できた質問に限定して
+// web_searchを復活させた。
+const SEARCH_NEW_SCHOOL_WITH_WEB_SEARCH_GUIDANCE = `
+- 相談文は、当サイトの確認済みデータにまだ載っていない可能性がある「新しくできる／新設予定・開校したばかりの学校」について尋ねている。web_searchツールが使えるので、まず1〜2回、学校名や地域・設置時期などの手がかりをもとに検索し、実在する具体的な学校（名称・設置主体・所在地・特色など）が見つかるか確認すること
+- 検索で具体的な学校が見つかった場合は、その事実（名称・開校時期・設置主体・特色など、検索結果に実際に書かれていたことに限る）を踏まえて具体的に答えること。検索結果にない情報を推測で付け足さないこと
+- 検索しても該当する情報が見つからなかった場合は、見つからなかったことを正直に伝えたうえで、次の指示（一般的な着眼点の提示、公式サイト・設置者への確認案内）に従って答えること`;
+
 export function buildPrompt(
   category: string,
   text: string,
@@ -149,13 +164,28 @@ export function buildPrompt(
   // 含まれている場合の「確認済みの学校情報」ブロック（lib/schoolFacts.ts参照、
   // 2026-10-18追加）。呼び出し側（app/api/consult/route.ts等）で該当校が見つかった
   // 場合のみ渡される。
-  schoolFactsBlock?: string
+  schoolFactsBlock?: string,
+  // 「新しくできる学校」等を尋ねる質問と判定され、web_searchツールを有効化する場合にtrue
+  // （lib/aiAnswer.tsのwantsNewSchoolSearch・2026-12-04追加）。呼び出し側では、個別の
+  // 学校そのものの確認済み情報（schoolFactsBlockのうち学校単体分）が無い場合のみtrueに
+  // している。schoolFactsBlockには学びの多様化学校等の「制度の一般論」
+  // （lib/institutionFacts.ts分）が含まれることがあり、それだけではtrueのまま渡される
+  // 設計なので、下のsearchGuidance判定はallowWebSearchを最優先する
+  // （そうしないと、制度の一般論はヒットするが個別学校はヒットしない質問で、
+  // web_searchツール自体は有効化されているのにプロンプト側の指示が
+  // 出ないままになる不具合になる。2026-12-04、「調べられないの？」との指摘で発覚）。
+  allowWebSearch?: boolean
 ) {
   const catLabel = CATS[category]?.label || category;
   const guidanceBlock = buildGuidanceBlock(guideCat, supervised);
   const historyBlock = buildHistoryBlock(history);
   const avoidOpeningsBlock = buildAvoidOpeningsBlock(avoidOpenings);
   const bookGuidanceBlock = buildBookGuidanceBlock(category);
+  const searchGuidance = allowWebSearch
+    ? SEARCH_NEW_SCHOOL_WITH_WEB_SEARCH_GUIDANCE + '\n' + SEARCH_SCHOOL_GUIDANCE
+    : schoolFactsBlock
+      ? ''
+      : SEARCH_SCHOOL_GUIDANCE;
 
   return `あなたは「どうする先生」という、不登校の子を持つ保護者向けAI相談キャラクターです。
 以下の相談に対して、今日からできる具体的な次の一手を、200文字程度（250字を超えないこと）の日本語で答えてください。
@@ -166,7 +196,7 @@ ${avoidOpeningsBlock}
 ${bookGuidanceBlock}
 
 ${COMMON_ANSWER_RULES}
-${schoolFactsBlock ? '' : SEARCH_SCHOOL_GUIDANCE}
+${searchGuidance}
 - 「そのお気持ち、よくわかります」「〜、大変ですね」のような、状況を受け止める一言を毎回同じ言い回しで始めない。受け止め方の表現は相談内容に応じて変える
 - 相談文にお子さんの具体的な特徴（性格・好き嫌い・困りごとなど）がほとんど書かれていない場合は、回答の末尾に「お子さんの特徴（好き嫌い・困りごと・最近の様子など）を教えてもらえると、より具体的なアドバイスができます」という趣旨の一文を自然な流れで付け加えること。すでに具体的な特徴が書かれている場合はこの一文は不要
 
@@ -221,10 +251,19 @@ export function buildFollowupPrompt(
   // 今回のメッセージ自体に学校名が出てこないことも多いため（例：最初の相談で学校名を出し、
   // 返信では「いつ開校した？」のように聞くだけ）、呼び出し側は最初の相談文も含めて
   // 学校名を検索した結果をここに渡す。
-  schoolFactsBlock?: string
+  schoolFactsBlock?: string,
+  // buildPromptと同じ（2026-12-04追加）。
+  allowWebSearch?: boolean
 ) {
   const catLabel = CATS[category]?.label || category;
   const guidanceBlock = buildGuidanceBlock(guideCat, supervised);
+  // buildPromptと同じ理由でallowWebSearchを最優先する（2026-12-04、同ファイル内の
+  // buildPromptのコメント参照）。
+  const searchGuidance = allowWebSearch
+    ? SEARCH_NEW_SCHOOL_WITH_WEB_SEARCH_GUIDANCE + '\n' + SEARCH_SCHOOL_GUIDANCE
+    : schoolFactsBlock
+      ? ''
+      : SEARCH_SCHOOL_GUIDANCE;
 
   return `あなたは「どうする先生」という、不登校の子を持つ保護者向けAI相談キャラクターです。
 以下は、保護者とのやりとりの続きです。すでに一度相談があり、それに対してあなたが回答済みです。
@@ -244,7 +283,7 @@ ${originalAnswer}
 ${followupText}
 
 ${COMMON_ANSWER_RULES}
-${schoolFactsBlock ? '' : SEARCH_SCHOOL_GUIDANCE}
+${searchGuidance}
 
 テーマ：${catLabel}
 ${grade ? 'お子さんの学年：' + grade + '\n' : ''}${gender && gender !== '回答しない' ? '性別：' + gender + '\n' : ''}`;

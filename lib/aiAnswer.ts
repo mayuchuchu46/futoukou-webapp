@@ -27,6 +27,21 @@ import Anthropic from '@anthropic-ai/sdk';
 const MODEL = 'claude-sonnet-5';
 const MAX_TOKENS = 900;
 
+// 「新しくできる学校」「新設予定の学校」等、当サイトの確認済みデータに載りようがない
+// （開校前・開校したばかり）学校について尋ねている相談かどうかを判定する
+// （2026-12-04追加。lib/prompt.tsのコメント参照）。
+// web_searchは2026-10-21に全相談で有効化→コスト急増のため10-28に全面撤去した経緯が
+// あるため、再度有効化する範囲は「新設校を尋ねている」ことがキーワードから読み取れる
+// 質問に限定し、コストを抑える。呼び出し側で、静的データに該当校が見つからなかった
+// （factsBlockが空の）場合にのみこの判定を使うこと。
+const NEW_SCHOOL_PATTERN =
+  /新しく(でき|出来)|新設|新規開校|開校予定|新しい(学校|フリースクール|スクール|学びの場|教育支援センター)|最近(でき|出来)た(学校|フリースクール|スクール)|今年(でき|出来)た(学校|フリースクール|スクール)|開校(したばかり|して間もない)/;
+
+export function wantsNewSchoolSearch(texts: (string | null | undefined)[]): boolean {
+  const joined = texts.filter(Boolean).join(' ');
+  return NEW_SCHOOL_PATTERN.test(joined);
+}
+
 function extractText(content: Anthropic.Messages.ContentBlock[]): string {
   return content
     .filter((b): b is Extract<typeof b, { type: 'text' }> => b.type === 'text')
@@ -47,7 +62,12 @@ function trimToLastSentence(text: string): string {
 
 export async function generateConsultAnswer(
   anthropic: Anthropic,
-  prompt: string
+  prompt: string,
+  // 2026-12-04追加。trueの場合のみweb_searchツールを有効化する（wantsNewSchoolSearchで
+  // 判定した「新設校を尋ねている」質問限定。コスト対策でmax_usesは2に抑える。
+  // $10/1000検索＋検索結果分のトークン課金が発生するため、全相談には絶対に広げないこと
+  // —— 2026-10-21に全相談で有効化して月$15〜20規模までコストが跳ね上がった前例がある）。
+  opts?: { enableWebSearch?: boolean }
 ): Promise<string> {
   const msg = await anthropic.messages.create({
     model: MODEL,
@@ -60,6 +80,9 @@ export async function generateConsultAnswer(
     thinking: { type: 'disabled' },
     max_tokens: MAX_TOKENS,
     messages: [{ role: 'user', content: prompt }],
+    ...(opts?.enableWebSearch
+      ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }] }
+      : {}),
   });
 
   let answer = extractText(msg.content);

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { buildPrompt, PastConsultation } from '@/lib/prompt';
-import { generateConsultAnswer } from '@/lib/aiAnswer';
+import { generateConsultAnswer, wantsNewSchoolSearch } from '@/lib/aiAnswer';
 import { findMentionedSchool, buildSchoolFactsBlock } from '@/lib/schoolFacts';
 import { findMentionedInstitutions, buildInstitutionFactsBlock } from '@/lib/institutionFacts';
 import {
@@ -123,7 +123,9 @@ export async function POST(req: NextRequest) {
   // 忘れており、分割後の対象校（きのくに子どもの村小中学校・本校／南アルプス校／
   // かつやま校等）について相談しても確認済み情報が一切AIに渡らなくなっていた
   // （「せっかくきのくにの情報をページに色々追加したのに」との指摘を受けて発覚）。
-  const factsBlock = [
+  // 個別の学校そのものについての確認済み情報（institutionFactsBlockは制度・施設種別の
+  // 一般論であり、特定の学校の情報ではないため分けて持つ。2026-12-04追加）。
+  const specificSchoolFactsBlock = [
     schoolFactsBlock,
     correspondenceSchoolFactsBlock,
     freeSchoolFactsBlock,
@@ -131,10 +133,19 @@ export async function POST(req: NextRequest) {
     buildAlternativeFactsBlockFor([text]),
     buildInnovativeFactsBlockFor([text]),
     buildTeijiFactsBlockFor([text]),
-    institutionFactsBlock,
   ]
     .filter(Boolean)
     .join('\n');
+  const factsBlock = [specificSchoolFactsBlock, institutionFactsBlock].filter(Boolean).join('\n');
+
+  // 「新しくできる学校」等、静的データに載りようがない学校を尋ねている質問かどうか
+  // （2026-12-04追加）。institutionFactsBlock（制度の一般論）が付いていても、個別の
+  // 学校そのものの確認済み情報（specificSchoolFactsBlock）が無ければ対象にする。
+  // そうしないと、「新しくできる学びの多様化学校の情報知りたい」のような質問は
+  // 「学びの多様化学校」という制度名にinstitutionFactsBlockがマッチしてしまい、
+  // 肝心の個別学校探しにweb_searchが一切使われない不具合になる
+  // （「調べられないの？」との指摘を受けて判明、lib/aiAnswer.tsのコメント参照）。
+  const allowWebSearch = !specificSchoolFactsBlock && wantsNewSchoolSearch([text]);
 
   const prompt = buildPrompt(
     category,
@@ -145,7 +156,8 @@ export async function POST(req: NextRequest) {
     !!guidelines?.supervised,
     history,
     undefined,
-    factsBlock || undefined
+    factsBlock || undefined,
+    allowWebSearch
   );
 
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -153,10 +165,9 @@ export async function POST(req: NextRequest) {
   let answer: string;
   try {
     // 回答生成の共通処理はlib/aiAnswer.tsに集約している。2026-10-21に追加したweb_search
-    // ツールはコスト対策で2026-10-28に撤去済み（検索結果が入力トークンとして課金され
-    // コストが増加したため）。それに伴い発生していた「検索に予算を取られて回答本文が
-    // 尻切れになる」不具合も解消済みで、以前あった検索なし再試行ロジックは不要になった。
-    answer = await generateConsultAnswer(anthropic, prompt);
+    // ツールはコスト対策で2026-10-28に一旦全面撤去したが、2026-12-04、「新設校を尋ねて
+    // いる」と判定できた質問に限定して復活させた（allowWebSearch参照）。
+    answer = await generateConsultAnswer(anthropic, prompt, { enableWebSearch: allowWebSearch });
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'unknown error';
     return NextResponse.json({ error: 'AI回答の生成に失敗しました: ' + message }, { status: 502 });
