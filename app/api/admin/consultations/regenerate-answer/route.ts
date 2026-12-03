@@ -168,7 +168,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'AI回答の生成に失敗しました: ' + message }, { status: 502 });
   }
 
-  const { error: updateErr } = await supabase.from('consultations').update({ answer }).eq('id', id);
+  // one_liner（Xシェア用の一言カード、app/api/consultations/[id]/one-liner/route.ts参照）は
+  // 古いanswerから生成されキャッシュされたままだと、answerを作り直しても反映されず
+  // 古い要約のまま残ってしまう（2026-12-04追加。「回答は詳しくなったのにシェアすると
+  // 古い当たり障りのない一言のまま」との指摘で発覚）。answerの作り直し時はnullに戻し、
+  // 次に「シェア画像を作る」が押されたタイミングで新しいanswerから生成し直させる。
+  const { error: updateErr } = await supabase
+    .from('consultations')
+    .update({ answer, one_liner: null })
+    .eq('id', id);
   if (updateErr) return NextResponse.json({ error: updateErr.message }, { status: 500 });
 
   return NextResponse.json({ ok: true, answer });
