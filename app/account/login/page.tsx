@@ -21,6 +21,9 @@ function LoginForm() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // パスワード欄の表示・非表示の切り替え（2026-12-04、「パスワードが見える選択も
+  // 欲しい」との指摘を受けて追加。/account/register側に既にあったのと同じ仕組み）。
+  const [showPassword, setShowPassword] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -69,14 +72,37 @@ function LoginForm() {
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
-        <input
-          className="input"
-          type="password"
-          placeholder="パスワード"
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          required
-        />
+        <div style={{ position: 'relative' }}>
+          <input
+            className="input"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="パスワード"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            required
+            style={{ width: '100%', paddingRight: 56 }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            style={{
+              position: 'absolute',
+              right: 10,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              background: 'none',
+              border: 'none',
+              color: 'var(--muted)',
+              fontSize: 12,
+              fontWeight: 700,
+              cursor: 'pointer',
+              padding: 4,
+            }}
+            aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
+          >
+            {showPassword ? '隠す' : '表示'}
+          </button>
+        </div>
         {error && <div style={{ color: '#C0392B', fontSize: 13 }}>{error}</div>}
         <button className="btn-primary" type="submit" disabled={loading}>
           {loading ? 'ログイン中…' : 'ログインする'}
