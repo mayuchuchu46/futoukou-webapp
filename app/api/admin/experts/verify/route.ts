@@ -57,6 +57,19 @@ export async function POST(req: NextRequest) {
     // 行を書き換えるだけで済み、expert_pending_answersのような削除・コピーは不要。
     await supabase.from('school_reviews').update({ published: true }).eq('expert_id', expert_id).eq('published', false);
 
+    // 承認完了・回答公開を本人にも知らせる（2026-12-04追加。「連絡あったほうが
+    // いいよね」との指摘を受けて。以前は相談者への通知のみで、承認された本人は
+    // アカウントページを自分から見に行かないと気づけなかった）。
+    const { data: approvedExpert } = await supabase
+      .from('experts')
+      .select('email, name, display_name, credential')
+      .eq('id', expert_id)
+      .single();
+
+    // approve時にその場で公開された回答（質問文つき）を集めて、本人への
+    // お知らせメールに列挙する。
+    const publishedAnswers: { question: string; consultationId: string }[] = [];
+
     const { data: pendingAnswers } = await supabase
       .from('expert_pending_answers')
       .select('id, consultation_id, answer')
@@ -91,20 +104,19 @@ export async function POST(req: NextRequest) {
         .eq('id', pending.consultation_id);
 
       await supabase.from('expert_pending_answers').delete().eq('id', pending.id);
+      publishedAnswers.push({ question: consultation.question, consultationId: consultation.id });
 
       // 質問者への回答通知メール（/api/expert/answerと同じ内容）。送信に失敗しても
       // 承認処理自体は完了済みなので、ここでは結果を待たない。
       if (consultation.member_id) {
         const { data: member } = await supabase.from('members').select('email').eq('id', consultation.member_id).single();
-        if (member?.email) {
-          const { data: expert } = await supabase.from('experts').select('name, display_name, credential').eq('id', expert_id).single();
-          if (expert) {
-            const role = answererName(expert.credential);
-            const name = expertDisplayName(expert);
-            sendEmail({
-              to: member.email,
-              subject: `【${SITE_NAME}】あなたの相談に${role}から回答が届きました`,
-              text: `${SITE_NAME}に投稿いただいた相談に、${name}さん（${role}）から回答が届きました。
+        if (member?.email && approvedExpert) {
+          const role = answererName(approvedExpert.credential);
+          const name = expertDisplayName(approvedExpert);
+          sendEmail({
+            to: member.email,
+            subject: `【${SITE_NAME}】あなたの相談に${role}から回答が届きました`,
+            text: `${SITE_NAME}に投稿いただいた相談に、${name}さん（${role}）から回答が届きました。
 
 相談内容：
 ${consultation.question.length > 60 ? `${consultation.question.slice(0, 60)}…` : consultation.question}
@@ -114,10 +126,37 @@ ${SITE_URL}/result/${consultation.id}
 
 ${SITE_NAME}
 ${SITE_URL}`,
-            }).catch(() => {});
-          }
+          }).catch(() => {});
         }
       }
+    }
+
+    // approve完了・回答公開を本人へ通知。送信に失敗しても承認処理自体は
+    // 完了済みなので、ここでは結果を待たない。
+    if (approvedExpert?.email) {
+      const answersBlock =
+        publishedAnswers.length > 0
+          ? `\n\n登録時に書いていただいた以下の回答も、あわせて公開されました：\n${publishedAnswers
+              .map(
+                (a) =>
+                  `・${a.question.length > 60 ? `${a.question.slice(0, 60)}…` : a.question}\n  ${SITE_URL}/result/${a.consultationId}`
+              )
+              .join('\n')}`
+          : '';
+      const name = expertDisplayName(approvedExpert);
+      sendEmail({
+        to: approvedExpert.email,
+        subject: `【${SITE_NAME}】本人確認が完了しました`,
+        text: `${name}さん
+
+${SITE_NAME}への${approvedExpert.credential}としてのご登録、本人確認が完了しました。これから相談への回答ができます。${answersBlock}
+
+マイページ：
+${SITE_URL}/account
+
+${SITE_NAME}
+${SITE_URL}`,
+      }).catch(() => {});
     }
   }
 
