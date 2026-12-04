@@ -370,6 +370,22 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     <p style="font-size:12px;color:var(--mute);margin-top:6px">※画像を横にスクロールすると他のコラムもご覧いただけます。リンク先が確認できた「不登校編」以外は未リンクです。</p>
   </section>
 
+  <!-- FOUNDER -->
+  <section id="founder" style="padding:72px 24px;max-width:760px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:28px">
+      <img src="/images/oyako-program/mayumin-profile.jpg" alt="まゆみん（運営者）" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜「どうする先生」運営者</h3>
+      <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">教育起業系フリーランスとして、約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。教育情報メディア「manapri」も運営しながら、不登校の子育てを経験した一人の保護者として、同じ悩みを持つ家庭に向けた情報発信を続けている。</p>
+      <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">「どうする先生」は、不登校の子育てを経験した運営者が立ち上げたサービスです。今どうすればいいかわからないまま一人で不安を抱え込んだり、よかれと思った対応がかえって拗らせてしまい、自分を責めてしまったり。そうしたことを、家庭・保護者だけで抱え込んでしまう状況をどうにかしたいと思ったのが始まりです。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">相談したいと思っても、病院や行政の窓口は数ヶ月待ちということも珍しくありません。今、解決したい問題を身近に相談できる場をつくりたい。そして、多くの事例を知る専門家の知識を学ぶことで、親が一人で抱え込まず、冷静に子どもと向き合い対応できるスキルとノウハウを持てることが、安心につながると考えました。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのために、このプログラムにはいつでもつながれる安心感、いざという時に支え合えるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしています。毎回のワークショップには課題があり、学んだことを次のクラスまでの間、ご家庭で実践できる仕組みにしているのも、知識だけで終わらせず、日々の関わり方として実践に落とし込めるようにしたいと思ったからです。親が安心して子どもと関われるようになることで、親子関係も少しずつ良くなっていき、子どもも親も、心穏やかに過ごせる時間が増えていったらいいなと思っています。</p>
+      <p style="font-size:14px;color:var(--mute);text-align:right;margin:4px 0 0">X: <a href="https://x.com/manapri1" target="_blank" style="color:var(--coral)">@manapri1</a></p>
+    </div>
+  </section>
+
   <!-- DIFFERENTIATION -->
   <section style="padding:72px 24px;max-width:960px;margin:0 auto">
     <div style="text-align:center;display:flex;flex-direction:column;gap:12px;margin-bottom:36px">
