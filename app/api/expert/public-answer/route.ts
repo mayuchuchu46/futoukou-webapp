@@ -41,9 +41,12 @@ export async function POST(req: NextRequest) {
   if (row.crisis_detected) {
     return NextResponse.json({ error: 'この相談には回答できません' }, { status: 400 });
   }
-  if (row.request_type === 'expert' && row.expert_status === 'answered') {
-    return NextResponse.json({ error: 'この相談には既に回答済みです' }, { status: 409 });
-  }
+  // 2026-12-04、「相談は何件でも掲載でいいよ」との指示を受けて、1相談1回答の
+  // 制約を撤廃した（以前はここで既に回答済みの相談への新規投稿を409で拒否して
+  // いたが、これが原因で「ijdさんの回答が承認時に黙って消える」不具合が起きて
+  // いた）。既に主回答がある相談への新しい投稿は、下の各分岐で主回答を上書き
+  // せず追加回答（consultation_extra_answers）として保存する。
+  const alreadyAnswered = row.request_type === 'expert' && row.expert_status === 'answered';
 
   // 通常のAI相談（まだ専門家・経験者への送信フラグが立っていない）に書き込まれた
   // 場合は、ここで一緒にフラグを立てる。以前は相談者自身が「専門家・経験者にこの
@@ -68,8 +71,18 @@ export async function POST(req: NextRequest) {
   const expert = await getCurrentExpert();
 
   // すでに本人確認済みの専門家・経験者としてログイン中 → そのまま公開する
-  // （/api/expert/answerと同じ更新内容）。
+  // （/api/expert/answerと同じ更新内容）。ただしすでに主回答がある相談の場合は
+  // 主回答を上書きせず、追加回答（consultation_extra_answers）として保存する
+  // （2026-12-04、「相談は何件でも掲載でいいよ」対応。表示のみ対応のため、
+  // 報酬計算（expert_payout_jpy）はこの追加回答には発生しない）。
   if (expert && expert.verified) {
+    if (alreadyAnswered) {
+      const { error } = await supabase
+        .from('consultation_extra_answers')
+        .insert({ consultation_id, expert_id: expert.id, answer });
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ ok: true, published: true });
+    }
     const payout = row.expert_funding === 'volunteer' ? 0 : expertPayout(row.price_jpy || 0);
     const { error } = await supabase
       .from('consultations')

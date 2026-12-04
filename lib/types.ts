@@ -53,6 +53,22 @@ export type Consultation = {
   // 「子供の言葉、ほんとはこう」（/kotoba）由来の投稿にだけ入る構造化解釈データ
   // （2026-11-07追加）。あれば結果ページ・一覧でタグ付きカード表示に切り替える。
   kotoba_interpretations?: KotobaInterpretation[] | null;
+  // 主回答（expert_answer）とは別に追加で載る、専門家・経験者の回答（表示のみ対応、
+  // 2026-12-04追加）。consultation_extra_answersテーブルから取得。主回答と同じ
+  // ロック判定（本人・回答者本人・読み放題会員以外には本文を伏せる）を個別に適用する。
+  extra_answers?: ConsultationExtraAnswer[];
+};
+
+// consultation_extra_answersの1件（2026-12-04追加、「相談は何件でも掲載でいいよ」
+// との指示を受けて導入）。詳しい経緯はsupabase_schema.sqlのコメント参照。
+export type ConsultationExtraAnswer = {
+  id: string;
+  expert_id: string;
+  answer: string | null;
+  created_at: string;
+  experts: { id?: string; name: string; credential: string; experienced_school_names?: string[]; online_consult_url?: string | null; photo_url?: string | null; bio?: string | null } | null;
+  locked?: boolean;
+  answer_snippet?: string | null;
 };
 
 // 子どもプロフィール（2026-10-16追加）。「兄弟で不登校のパターンが多い」ため、

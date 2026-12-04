@@ -1294,4 +1294,26 @@ create table if not exists goroku_posts (
   unique (jst_date, slot)
 );
 alter table goroku_posts enable row level security;
+
+-- 1つの相談に対して、専門家・経験者の回答を複数件（表示のみ）載せられるようにする
+-- 追加テーブル（2026-12-04追加）。「相談は何件でも掲載でいいよ」との指示を受けて導入。
+-- これまでconsultations.expert_answer（1件のみ）が「主回答」で、既に主回答が
+-- ついた相談に別の専門家・経験者が回答した場合、承認処理（app/api/admin/experts/
+-- verify/route.ts）が黙ってその回答を削除していた（ijdさんの回答が消えた不具合）。
+-- 今後は主回答が既についている相談への新しい回答はこちらのテーブルへ保存し、
+-- 相談詳細ページ（/result/[id]）で主回答の下に追加で表示する。
+-- 今回は「表示だけ複数対応」（推奨案）のスコープのため、報酬計算（expert_payout_jpy）・
+-- 振込集計（/api/admin/payout/run）・参考になった評価（expert_answer_helpful）・
+-- 「稼働状況」の主集計は、引き続きconsultations側の主回答のみを対象とする
+-- （このテーブルの行は対象外）。
+create table if not exists consultation_extra_answers (
+  id uuid primary key default gen_random_uuid(),
+  consultation_id uuid not null references consultations(id) on delete cascade,
+  expert_id uuid not null references experts(id) on delete cascade,
+  answer text not null,
+  created_at timestamptz not null default now()
+);
+alter table consultation_extra_answers enable row level security;
+create index if not exists consultation_extra_answers_consultation_id_idx on consultation_extra_answers (consultation_id);
+create index if not exists consultation_extra_answers_expert_id_idx on consultation_extra_answers (expert_id);
 create index if not exists goroku_posts_created_at_idx on goroku_posts (created_at desc);

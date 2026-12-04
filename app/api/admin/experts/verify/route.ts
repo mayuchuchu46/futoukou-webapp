@@ -84,16 +84,35 @@ export async function POST(req: NextRequest) {
         .eq('id', pending.consultation_id)
         .single();
 
-      if (!consultation || consultation.hidden || consultation.expert_status === 'answered') {
-        // 公開できない状態になっていた場合も、キューには残さず削除する（本人の
+      if (!consultation || consultation.hidden) {
+        // 相談自体が非表示化されていた場合は、キューには残さず削除する（本人の
         // ダッシュボードに「公開できませんでした」と出し続けるより、単に消える
         // 方がシンプルなため。該当のケースは稀と想定）。
         await supabase.from('expert_pending_answers').delete().eq('id', pending.id);
         continue;
       }
 
+      // 承認を待つ間に、別の専門家・経験者が先にこの相談へ回答済みになっていた
+      // 場合、以前はここで本人の回答を黙って削除していた（2026-12-04、ijdさんの
+      // 回答が理由も分からず消えていた不具合）。「相談は何件でも掲載でいいよ」
+      // との指示を受けて、主回答を上書きせず追加回答（consultation_extra_answers）
+      // として公開するよう変更した。
+      if (consultation.expert_status === 'answered') {
+        const { error: extraErr } = await supabase
+          .from('consultation_extra_answers')
+          .insert({ consultation_id: consultation.id, expert_id, answer: pending.answer });
+        if (extraErr) {
+          // 保存に失敗した場合は、キューに残したまま次回の承認操作で再試行できる
+          // ようにする（黙って消さない）。
+          continue;
+        }
+        await supabase.from('expert_pending_answers').delete().eq('id', pending.id);
+        publishedAnswers.push({ question: consultation.question, consultationId: consultation.id });
+        continue;
+      }
+
       const payout = consultation.expert_funding === 'volunteer' ? 0 : expertPayout(consultation.price_jpy || 0);
-      await supabase
+      const { error: updateErr } = await supabase
         .from('consultations')
         .update({
           expert_answer: pending.answer,
@@ -103,6 +122,11 @@ export async function POST(req: NextRequest) {
           expert_payout_jpy: payout,
         })
         .eq('id', pending.consultation_id);
+      if (updateErr) {
+        // 保存に失敗した場合は、キューに残したまま次回の承認操作で再試行できる
+        // ようにする（黙って消さない。以前はここのエラーを確認していなかった）。
+        continue;
+      }
 
       await supabase.from('expert_pending_answers').delete().eq('id', pending.id);
       publishedAnswers.push({ question: consultation.question, consultationId: consultation.id });

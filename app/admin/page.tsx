@@ -48,6 +48,8 @@ async function AdminPageContent() {
     approvedFacilityInfoResult,
     pendingExpertAnswersRawResult,
     expertAnswerStatsRawResult,
+    recentExtraAnswersRawResult,
+    extraAnswerStatsRawResult,
   ] = await Promise.all([
     // 運営の確認完了から一定期間が過ぎた登録証（本人確認書類）を自動削除する。
     // 専用のスケジューラは設けず、運営がこの管理画面を開いたタイミングで実行する。
@@ -202,6 +204,17 @@ async function AdminPageContent() {
       .select('expert_id, created_at')
       .eq('expert_status', 'answered')
       .not('expert_id', 'is', null),
+
+    // 主回答とは別に追加でついた回答（consultation_extra_answers、2026-12-04追加）。
+    // 「事後チェック用」の直近回答一覧・活動状況の集計の両方に、主回答と合わせて
+    // 含める（表示のみ対応のため、報酬・振込集計はここには含めない）。
+    supabase
+      .from('consultation_extra_answers')
+      .select('id, answer, created_at, expert_id, consultations(question), experts(name, credential)')
+      .order('created_at', { ascending: false })
+      .limit(30),
+
+    supabase.from('consultation_extra_answers').select('expert_id, created_at'),
   ]);
   void licenseDocsResult;
 
@@ -240,12 +253,33 @@ async function AdminPageContent() {
   const { data: approvedFacilityInfo } = approvedFacilityInfoResult;
   const { data: pendingExpertAnswersRaw } = pendingExpertAnswersRawResult;
   const { data: expertAnswerStatsRaw } = expertAnswerStatsRawResult;
+  const { data: recentExtraAnswersRaw } = recentExtraAnswersRawResult;
+  const { data: extraAnswerStatsRaw } = extraAnswerStatsRawResult;
 
   // supabase-jsはこの形のjoinを配列型として推論するため、1件のオブジェクト（またはnull）に正規化する。
-  const recentExpertAnswers = (recentExpertAnswersRaw || []).map((row) => ({
-    ...row,
-    experts: Array.isArray(row.experts) ? row.experts[0] || null : row.experts,
-  }));
+  // 追加回答（consultation_extra_answers、2026-12-04追加）も主回答と同じ並びで
+  // 混ぜ込み、作成日時の新しい順に並べ直す。フィードバック（expert_answer_helpful）
+  // は主回答にしかない機能なので、追加回答側は常にnull（未評価扱い）で表示する。
+  const recentExpertAnswers = [
+    ...(recentExpertAnswersRaw || []).map((row) => ({
+      ...row,
+      experts: Array.isArray(row.experts) ? row.experts[0] || null : row.experts,
+    })),
+    ...(recentExtraAnswersRaw || []).map((row) => {
+      const consultation = Array.isArray(row.consultations) ? row.consultations[0] : row.consultations;
+      return {
+        id: row.id,
+        question: consultation?.question || '（相談本文が見つかりませんでした）',
+        expert_answer: row.answer,
+        expert_answer_helpful: null,
+        created_at: row.created_at,
+        experts: Array.isArray(row.experts) ? row.experts[0] || null : row.experts,
+        is_extra: true,
+      };
+    }),
+  ]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, 30);
 
   // expert_id別にグルーピングして、本人確認待ち一覧の各カードに紐づけられるようにする。
   const pendingExpertAnswersByExpertId = new Map<string, { id: string; question: string; answer: string; created_at: string }[]>();
@@ -266,8 +300,11 @@ async function AdminPageContent() {
   }));
 
   // expert_idごとに回答数・最終回答日を集計し、確認済み一覧の各行にマージする。
+  // 追加回答（consultation_extra_answers）も合わせて数える（2026-12-04追加。
+  // 「回答0件」のまま表示されていたijdさんのケースのように、主回答が無くても
+  // 追加回答だけはある状態を「未回答」のまま見せないため）。
   const answerStatsByExpertId = new Map<string, { count: number; lastAt: string }>();
-  for (const row of expertAnswerStatsRaw || []) {
+  for (const row of [...(expertAnswerStatsRaw || []), ...(extraAnswerStatsRaw || [])]) {
     if (!row.expert_id) continue;
     const prev = answerStatsByExpertId.get(row.expert_id);
     if (!prev) {

@@ -1,9 +1,76 @@
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { Consultation } from '@/lib/types';
+import { Consultation, ConsultationExtraAnswer } from '@/lib/types';
 import { expertDisplayName, answerFirstLineSnippet } from '@/lib/expertDisplay';
 import { SEARCH_TAG_CANDIDATES, buildThemeOrFilter } from '@/lib/searchTags';
 import { CATS } from '@/lib/categories';
 import { SENPAI_CREDENTIAL } from '@/lib/config';
+
+// 主回答（expert_answer）とは別に追加で載る回答（consultation_extra_answers、
+// 2026-12-04追加）を、対象の相談id群についてまとめて取得し、consultation_idごとに
+// グルーピングして返す。ロック判定（本人・回答者本人・読み放題会員以外には本文を
+// 伏せる）は主回答と同じ考え方だが、判定対象は「追加回答を書いた経験者・専門家
+// 本人かどうか」なので、追加回答1件ごとに expert_id で個別に判定する。
+export async function fetchExtraAnswersByConsultationId(
+  consultationIds: string[],
+  {
+    viewerId,
+    expertViewerId,
+    memberActive,
+  }: { viewerId?: string | null; expertViewerId?: string | null; memberActive: boolean },
+  authorIdByConsultationId: Map<string, string>
+): Promise<Map<string, ConsultationExtraAnswer[]>> {
+  const result = new Map<string, ConsultationExtraAnswer[]>();
+  if (consultationIds.length === 0) return result;
+
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
+    .from('consultation_extra_answers')
+    .select('id, consultation_id, expert_id, answer, created_at, experts(id, name, display_name, credential, experienced_school_names, online_consult_url, photo_url, bio)')
+    .in('consultation_id', consultationIds)
+    .order('created_at', { ascending: true });
+  if (error || !data) return result;
+
+  for (const row of data) {
+    const expertsRaw = Array.isArray(row.experts) ? row.experts[0] || null : row.experts;
+    const experts = expertsRaw
+      ? {
+          id: expertsRaw.id,
+          name: expertDisplayName(expertsRaw),
+          credential: expertsRaw.credential,
+          experienced_school_names: expertsRaw.experienced_school_names || [],
+          online_consult_url: expertsRaw.online_consult_url || null,
+          photo_url: expertsRaw.photo_url || null,
+          bio: expertsRaw.bio || null,
+        }
+      : null;
+
+    const isOwner = Boolean(viewerId) && authorIdByConsultationId.get(row.consultation_id) === viewerId;
+    const isAnsweringExpert = Boolean(expertViewerId) && row.expert_id === expertViewerId;
+    const list = result.get(row.consultation_id) || [];
+    if (!isOwner && !isAnsweringExpert && !memberActive) {
+      list.push({
+        id: row.id,
+        expert_id: row.expert_id,
+        answer: null,
+        created_at: row.created_at,
+        experts,
+        locked: true,
+        answer_snippet: row.answer ? answerFirstLineSnippet(row.answer) : null,
+      });
+    } else {
+      list.push({
+        id: row.id,
+        expert_id: row.expert_id,
+        answer: row.answer,
+        created_at: row.created_at,
+        experts,
+        locked: false,
+      });
+    }
+    result.set(row.consultation_id, list);
+  }
+  return result;
+}
 
 // 検索語（q）をquestion/answerに対するPostgRESTの.or()フィルター文字列に変換する。
 // getConsultationsList（一覧取得）とgetConsultationCounts（カテゴリ別件数）の両方で
@@ -180,7 +247,7 @@ export async function getConsultationsList({
       ? data.filter((item) => item.experts?.credential === SENPAI_CREDENTIAL)
       : data;
 
-  return filtered.map((item) => {
+  const mapped = filtered.map((item) => {
     // 専門家の本名（experts.name）は本人確認用のため、相談者には表示名のみを渡す
     // （2026-10-13、本名と表示名を分離）。
     const experts = item.experts
@@ -212,10 +279,29 @@ export async function getConsultationsList({
       // ''にしていたが、それだと専門家回答待ちの相談のAI回答までロック扱いで消えて
       // しまっていた。
       const snippet = item.expert_answer ? answerFirstLineSnippet(item.expert_answer) : null;
-      return { ...base, expert_answer: null, expert_answer_snippet: snippet, locked: true };
+      return { ...base, expert_answer: null, expert_answer_snippet: snippet, locked: true } as Consultation;
     }
-    return { ...base, locked: false };
-  }) as Consultation[];
+    return { ...base, locked: false } as Consultation;
+  });
+
+  // 主回答がすでについている相談だけ、追加回答（consultation_extra_answers）の
+  // 有無を確認する（2026-12-04追加）。該当しない相談についてまで毎回問い合わせる
+  // 必要はないため、対象を絞ってからまとめて1クエリで取得する。
+  const answeredIds = mapped.filter((item) => item.expert_status === 'answered').map((item) => item.id);
+  if (answeredIds.length > 0) {
+    const authorIdByConsultationId = new Map(mapped.map((item) => [item.id, item.author_id]));
+    const extraAnswersMap = await fetchExtraAnswersByConsultationId(
+      answeredIds,
+      { viewerId, expertViewerId, memberActive },
+      authorIdByConsultationId
+    );
+    return mapped.map((item) => {
+      const extras = extraAnswersMap.get(item.id);
+      return extras && extras.length > 0 ? { ...item, extra_answers: extras } : item;
+    });
+  }
+
+  return mapped;
 }
 
 // カテゴリ別の件数（ホーム画面のチップ「身体面（19）」等）を取得する。

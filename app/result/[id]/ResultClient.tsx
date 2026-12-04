@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Consultation } from '@/lib/types';
+import { Consultation, ConsultationExtraAnswer } from '@/lib/types';
 import { getUid } from '@/lib/uid';
 import { schoolAwareAnswerSectionLabel } from '@/lib/expertDisplay';
 import { EXPERT_VOLUNTEER_MODE, SENPAI_CREDENTIAL } from '@/lib/config';
@@ -111,6 +111,76 @@ function ConsultRequestButton({ expertId, consultationId, onlineConsultUrl }: { 
   );
 }
 
+// 主回答（expert_answer）とは別に追加でついた回答（consultation_extra_answers、
+// 2026-12-04追加）を表示するカード。「相談は何件でも掲載でいいよ」との指示を
+// 受けて導入。見た目・ロック判定は主回答（上の各表示ブロック）と揃えてあるが、
+// フィードバックボタン（参考になった／あまり）は主回答のみの機能（表示のみ対応の
+// スコープ）のため、ここには出さない。
+function ExtraAnswerCard({ item, extra }: { item: Consultation; extra: ConsultationExtraAnswer }) {
+  if (extra.locked) {
+    return (
+      <div className="card" style={{ marginTop: 10 }}>
+        <div className="answer-label">
+          <Image src="/assets/icon_bulb.png" alt="" width={20} height={20} />
+          {extra.experts
+            ? `${extra.experts.credential === SENPAI_CREDENTIAL ? '経験者' : extra.experts.credential}・${extra.experts.name}さんの回答`
+            : '専門家の回答'}
+        </div>
+        {extra.answer_snippet && (
+          <div className="qtext" style={{ whiteSpace: 'pre-wrap' }}>
+            {extra.answer_snippet}
+          </div>
+        )}
+        <div className="blur-lines">
+          <div />
+          <div />
+          <div />
+        </div>
+        <Link href={`/account/register?next=${encodeURIComponent(`/result/${item.id}`)}&membership=1`} className="btn-primary">
+          この回答を読む →
+        </Link>
+        {EXPERT_VOLUNTEER_MODE ? (
+          <div className="muted" style={{ fontSize: 12 }}>
+            読むには無料の会員登録が必要です。
+          </div>
+        ) : (
+          <div className="muted" style={{ fontSize: 12 }}>
+            読むには読み放題会員の登録が必要です。
+          </div>
+        )}
+        {extra.experts && <AnswererMiniProfile experts={extra.experts} />}
+      </div>
+    );
+  }
+
+  return (
+    <div className="card" style={{ marginTop: 10 }}>
+      <div className="answer-label">
+        <Image src="/assets/icon_bulb.png" alt="" width={20} height={20} />
+        {extra.experts
+          ? `${extra.experts.credential === SENPAI_CREDENTIAL ? '経験者' : extra.experts.credential}・${extra.experts.name}さんの回答`
+          : '専門家の回答'}
+      </div>
+      <div className="qtext" style={{ whiteSpace: 'pre-wrap' }}>
+        {extra.answer}
+      </div>
+      {extra.experts && <AnswererMiniProfile experts={extra.experts} />}
+      {extra.experts?.id && (
+        <ConsultRequestButton
+          expertId={extra.experts.id}
+          consultationId={item.id}
+          onlineConsultUrl={extra.experts.online_consult_url}
+        />
+      )}
+      {extra.experts?.credential === SENPAI_CREDENTIAL && (
+        <div className="muted" style={{ fontSize: 12 }}>
+          ※ あくまでこの方個人の経験・感想です。
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ResultClient({ id, initialItem }: { id: string; initialItem: Consultation }) {
   const [item, setItem] = useState<Consultation>(initialItem);
   const [feedbackSending, setFeedbackSending] = useState(false);
@@ -139,6 +209,7 @@ export default function ResultClient({ id, initialItem }: { id: string; initialI
   }, [id]);
 
   return (
+    <Fragment>
     <div className="card">
       {item.refunded && (
         <div className="muted">
@@ -269,5 +340,11 @@ export default function ResultClient({ id, initialItem }: { id: string; initialI
         </>
       )}
     </div>
+    {/* 主回答に加えて追加でついた回答（2026-12-04追加）。主回答と同じカード形式で
+        下に続けて表示する。 */}
+    {(item.extra_answers || []).map((extra) => (
+      <ExtraAnswerCard key={extra.id} item={item} extra={extra} />
+    ))}
+    </Fragment>
   );
 }

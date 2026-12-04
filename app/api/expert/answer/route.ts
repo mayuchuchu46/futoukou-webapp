@@ -30,8 +30,18 @@ export async function POST(req: NextRequest) {
   if (!row || row.request_type !== 'expert' || !row.paid) {
     return NextResponse.json({ error: 'この相談には回答できません' }, { status: 400 });
   }
+
+  // 2026-12-04、「相談は何件でも掲載でいいよ」との指示を受けて、1相談1回答の
+  // 制約を撤廃した（詳しい経緯はapp/api/expert/public-answer/route.ts参照）。
+  // 既に主回答がある相談の場合は、主回答を上書きせず追加回答
+  // （consultation_extra_answers）として保存する。表示のみ対応のスコープのため、
+  // 報酬（expert_payout_jpy）・質問者への通知メールは主回答にだけ発生する。
   if (row.expert_status === 'answered') {
-    return NextResponse.json({ error: 'この相談には既に回答済みです' }, { status: 409 });
+    const { error } = await supabase
+      .from('consultation_extra_answers')
+      .insert({ consultation_id, expert_id: expert.id, answer: answer.trim() });
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ ok: true });
   }
 
   // ボランティア期間中（expert_funding: 'volunteer'）の相談は金銭のやり取りが

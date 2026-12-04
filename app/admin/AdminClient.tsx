@@ -162,6 +162,9 @@ type RecentExpertAnswer = {
   expert_answer_helpful: boolean | null;
   created_at: string;
   experts: { name: string; credential: string } | null;
+  // 主回答とは別に追加でついた回答（consultation_extra_answers）かどうか
+  // （2026-12-04追加）。追加回答には利用者フィードバック機能が無い。
+  is_extra?: boolean;
 };
 
 export default function AdminClient({
@@ -981,6 +984,14 @@ export default function AdminClient({
             <div className="row">
               <span style={{ fontWeight: 700 }}>
                 {a.experts ? `${a.experts.credential}・${a.experts.name}` : '（専門家情報なし）'}
+                {a.is_extra && (
+                  <span
+                    className="muted"
+                    style={{ fontSize: 11, fontWeight: 700, border: '1px solid var(--border)', borderRadius: 999, padding: '1px 8px', marginLeft: 6 }}
+                  >
+                    追加回答
+                  </span>
+                )}
               </span>
               <span className="muted">{new Date(a.created_at).toLocaleDateString('ja-JP')}</span>
             </div>
@@ -988,12 +999,14 @@ export default function AdminClient({
             <div className="qtext" style={{ whiteSpace: 'pre-wrap', background: 'var(--bg)', borderRadius: 8, padding: '8px 10px' }}>
               {a.expert_answer}
             </div>
-            <div className="muted" style={{ fontSize: 12 }}>
-              利用者フィードバック：
-              {a.expert_answer_helpful === true && '👍 参考になった'}
-              {a.expert_answer_helpful === false && '👎 あまり'}
-              {a.expert_answer_helpful === null && '（未評価）'}
-            </div>
+            {!a.is_extra && (
+              <div className="muted" style={{ fontSize: 12 }}>
+                利用者フィードバック：
+                {a.expert_answer_helpful === true && '👍 参考になった'}
+                {a.expert_answer_helpful === false && '👎 あまり'}
+                {a.expert_answer_helpful === null && '（未評価）'}
+              </div>
+            )}
           </div>
         ))}
 

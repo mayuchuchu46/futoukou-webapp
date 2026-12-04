@@ -10,7 +10,7 @@ import PcSidebar from '@/components/PcSidebar';
 import { CATS } from '@/lib/categories';
 import { Consultation, metaLabel } from '@/lib/types';
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { getConsultationsList } from '@/lib/consultations';
+import { getConsultationsList, fetchExtraAnswersByConsultationId } from '@/lib/consultations';
 import { expertDisplayName, schoolAwareAnswererName, answerFirstLineSnippet } from '@/lib/expertDisplay';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
 import { SENPAI_CREDENTIAL } from '@/lib/config';
@@ -109,7 +109,20 @@ async function getConsultation(id: string): Promise<Consultation | null> {
     // 2026-11-01、専門家への質問をAI回答つきの相談に統合したのに伴い、answerは
     // 常にAIの回答として残す（ロックの対象はexpert_answerだけ）。
     const snippet = data.expert_answer ? answerFirstLineSnippet(data.expert_answer) : null;
-    return { ...base, expert_answer: null, expert_answer_snippet: snippet, locked: true } as Consultation;
+    // 主回答に加えて追加の回答（consultation_extra_answers、2026-12-04追加）が
+    // あれば一緒に取得する。ここは「会員ではない匿名の訪問者」として扱うSSR用
+    // （上のコメント参照）なので、viewerId・expertViewerId・memberActiveは渡さず、
+    // 追加回答も常にロック状態（本文非表示）で返る。実際のロック解除判定は
+    // クライアント側の再取得（ResultClient→/api/consultations）で行う。
+    const extraAnswersMap = await fetchExtraAnswersByConsultationId([id], { memberActive: false }, new Map());
+    const extraAnswers = extraAnswersMap.get(id);
+    return {
+      ...base,
+      expert_answer: null,
+      expert_answer_snippet: snippet,
+      locked: true,
+      ...(extraAnswers && extraAnswers.length > 0 ? { extra_answers: extraAnswers } : {}),
+    } as Consultation;
   }
   return { ...base, locked: false } as Consultation;
 }
@@ -722,9 +735,12 @@ export default async function ResultPage({
             場合のみ出る回答待ち・ロック中・公開済みの表示）とは独立しており、
             どの相談ページにも出す（「回答まちというか、各質問ページね」との
             指摘を受けて、request_type==='expert'限定にはしていない）。
-            すでに専門家・経験者の回答が公開済みの相談は、1相談につき回答欄が
-            1つしかない現在のデータ構造上、追加の回答を載せられないため出さない。 */}
-        {!isCrisis && !expertHasAnswered && <PublicAnswerInvite consultationId={item.id} />}
+            2026-12-04、「相談は何件でも掲載でいいよ」との指示を受けて複数回答に
+            対応したのに伴い、すでに公開済みの相談でも出すようにした（以前は
+            1相談1回答の制約のため出していなかった）。公開済みの相談への新しい
+            回答は主回答を上書きせず、追加回答（consultation_extra_answers）として
+            保存される（app/api/expert/public-answer/route.ts参照）。 */}
+        {!isCrisis && <PublicAnswerInvite consultationId={item.id} />}
 
         {!isCrisis && (
           <FollowupThread parentId={item.id} authorId={item.author_id} initialFollowups={followups} />
