@@ -90,6 +90,32 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'tottori-futoko-2093nin-11nenrenzoku-2026-12',
+    date: '2026-12-04',
+    addedAt: '2026-12-04',
+    title: '鳥取県内の不登校、2093人で11年連続の過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省が公表した2025年度の調査結果で、鳥取県内で学校を30日以上休んだ不登校の児童・生徒数は2093人となり、11年連続で過去最多を更新したことが2026年12月4日に分かりました。学校種別の内訳や前年度からの増減数は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261204de86347',
+    category: 'research',
+    headline: {
+      value: '2093人',
+      label: '鳥取県内の不登校の児童・生徒は2093人で、11年連続の過去最多に（2025年度）',
+    },
+  },
+  {
+    id: 'fukushima-futoko-shogakusei-zoka-zentai-kashin-2026-12',
+    date: '2026-12-04',
+    addedAt: '2026-12-04',
+    title: '福島県内の不登校、小学生で増加し小中学校全体で過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省の2025年度調査の結果、福島県内の小中学校で不登校となった児童・生徒の数が、小中学校全体で過去最多となったことが2026年12月4日に分かりました。特に小学生の不登校が増加したと報じられていますが、具体的な人数や前年度からの増減数は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261204de86123',
+    category: 'research',
+  },
+  {
     id: 'kumamoto-futoko-5900ninamari-kashin-2026-12',
     date: '2026-12-02',
     addedAt: '2026-12-02',
