@@ -380,7 +380,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
       <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">「どうする先生」は、不登校の子育てを経験した運営者が立ち上げたサービスです。今どうすればいいかわからず不安を抱え込んだり、よかれと思った対応がかえって拗らせ、自分を責めてしまったり。相談したくても病院や行政の窓口は数ヶ月待ちということも珍しくなく、そうした状況を家庭だけで抱え込まずに済む場をつくりたいと思ったのが始まりです。多くの事例を知る専門家の知識を学べば、親も冷静に子どもと向き合えるようになる、それが安心につながると考えました。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」は、不登校の子育てを経験した運営者が立ち上げたサービスです。今どうすればいいかわからず不安を抱え込んだり、よかれと思った対応がかえって拗らせ、自分を責めてしまったり。相談したくても病院や行政の窓口は数ヶ月待ちということも珍しくなく、そうした状況を家庭だけで抱え込まずに済む場をつくりたいと思ったのが始まりです。多くの事例を知る専門家の知識を学べば、親も冷静に子どもと向き合えるようになる、それが安心につながると考えました。</p>
       <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのため、いつでもつながれるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしました。毎回のワークショップには課題があり、学んだことを次のクラスまでにご家庭で実践できる仕組みにしているのも、知識だけで終わらせたくなかったからです。親が安心して子どもと関われることで、親子関係が良くなり、子どもも親も心穏やかに過ごせる時間が増えたらいいなと思っています。</p>
       <p style="font-size:14px;color:var(--mute);text-align:right;margin:4px 0 0">X: <a href="https://x.com/manapri1" target="_blank" style="color:var(--coral)">@manapri1</a></p>
     </div>
