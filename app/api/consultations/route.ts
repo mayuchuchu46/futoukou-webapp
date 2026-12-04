@@ -33,6 +33,10 @@ export async function GET(req: NextRequest) {
   // ログイン中の専門家・経験者本人なら、自分の回答のロックを外すために渡す
   // （2026-12-04追加。「経験者回答したけど自分がみれない」との報告を受けた修正）。
   const expert = await getCurrentExpert();
+  // 本人確認済み（verified）の専門家・経験者なら、読み放題会員でなくても他の
+  // 専門家・経験者の回答も読めるようにする（2026-12-04追加。「経験者として登録済み
+  // なのに、他の経験者の回答読めない」との報告を受けた修正）。
+  const expertActive = Boolean(expert?.verified);
 
   const consultations = await getConsultationsList({
     category,
@@ -43,6 +47,7 @@ export async function GET(req: NextRequest) {
     senpaiAnswered,
     answeredAny,
     expertViewerId: expert?.id || null,
+    expertActive,
     memberActive,
     memberId: member?.id || null,
     childId,

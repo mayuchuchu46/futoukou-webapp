@@ -7,16 +7,18 @@ import { SENPAI_CREDENTIAL } from '@/lib/config';
 
 // 主回答（expert_answer）とは別に追加で載る回答（consultation_extra_answers、
 // 2026-12-04追加）を、対象の相談id群についてまとめて取得し、consultation_idごとに
-// グルーピングして返す。ロック判定（本人・回答者本人・読み放題会員以外には本文を
-// 伏せる）は主回答と同じ考え方だが、判定対象は「追加回答を書いた経験者・専門家
-// 本人かどうか」なので、追加回答1件ごとに expert_id で個別に判定する。
+// グルーピングして返す。ロック判定（本人・回答者本人・読み放題会員・本人確認済みの
+// 専門家/経験者以外には本文を伏せる）は主回答と同じ考え方だが、判定対象は
+// 「追加回答を書いた経験者・専門家本人かどうか」なので、追加回答1件ごとに
+// expert_id で個別に判定する。
 export async function fetchExtraAnswersByConsultationId(
   consultationIds: string[],
   {
     viewerId,
     expertViewerId,
     memberActive,
-  }: { viewerId?: string | null; expertViewerId?: string | null; memberActive: boolean },
+    expertActive,
+  }: { viewerId?: string | null; expertViewerId?: string | null; memberActive: boolean; expertActive?: boolean },
   authorIdByConsultationId: Map<string, string>
 ): Promise<Map<string, ConsultationExtraAnswer[]>> {
   const result = new Map<string, ConsultationExtraAnswer[]>();
@@ -47,7 +49,7 @@ export async function fetchExtraAnswersByConsultationId(
     const isOwner = Boolean(viewerId) && authorIdByConsultationId.get(row.consultation_id) === viewerId;
     const isAnsweringExpert = Boolean(expertViewerId) && row.expert_id === expertViewerId;
     const list = result.get(row.consultation_id) || [];
-    if (!isOwner && !isAnsweringExpert && !memberActive) {
+    if (!isOwner && !isAnsweringExpert && !memberActive && !expertActive) {
       list.push({
         id: row.id,
         expert_id: row.expert_id,
@@ -113,6 +115,7 @@ export async function getConsultationsList({
   answeredAny,
   expertId,
   expertViewerId,
+  expertActive = false,
   memberActive = false,
   memberId,
   childId,
@@ -142,6 +145,12 @@ export async function getConsultationsList({
   // 自分がみれない」との報告を受けて、isOwnerの判定が質問者（author_id）だけを見ていて
   // 回答した専門家・経験者自身を見ていなかった不具合を修正）。
   expertViewerId?: string | null;
+  // ログイン中の専門家・経験者本人が「本人確認済み（experts.verified）」なら、
+  // 読み放題会員でなくても他の専門家・経験者の回答も読めるようにする
+  // （2026-12-04追加。「経験者として登録済みなのに、他の経験者の回答読めない」
+  // との報告を受けて。isAnsweringExpertは自分が回答した相談だけを対象にする判定で、
+  // こちらは「本人確認済みの専門家・経験者である」こと自体で全体のロックを外す判定）。
+  expertActive?: boolean;
   memberActive?: boolean;
   memberId?: string | null;
   // 子どもプロフィール（2026-10-16追加）：マイページで「この子の相談だけ見る」絞り込みに使う。
@@ -271,7 +280,7 @@ export async function getConsultationsList({
     // 回答した本人（専門家・経験者）がログイン中なら、質問者でも読み放題会員でなくても
     // 自分の回答は読める（lib/expertAuth.tsのCookieベースのセッションから渡される）。
     const isAnsweringExpert = Boolean(expertViewerId) && item.expert_id === expertViewerId;
-    if (isExpertAnswered && !isOwner && !isAnsweringExpert && !memberActive) {
+    if (isExpertAnswered && !isOwner && !isAnsweringExpert && !memberActive && !expertActive) {
       // 本文は見せないが、「続きが気になる」導線として最初の1行だけはそのまま見せる
       // （2026-10-31、「ボカシは最初の1行だけみせるのどう？」との提案を受けて追加）。
       // 2026-11-01、専門家への質問をAI回答つきの相談に統合したのに伴い、answer列は
@@ -292,7 +301,7 @@ export async function getConsultationsList({
     const authorIdByConsultationId = new Map(mapped.map((item) => [item.id, item.author_id]));
     const extraAnswersMap = await fetchExtraAnswersByConsultationId(
       answeredIds,
-      { viewerId, expertViewerId, memberActive },
+      { viewerId, expertViewerId, memberActive, expertActive },
       authorIdByConsultationId
     );
     return mapped.map((item) => {
