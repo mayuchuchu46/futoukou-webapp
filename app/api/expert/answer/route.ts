@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
     .update({
       expert_answer: answer.trim(),
       expert_status: 'answered',
+      expert_answered_at: new Date().toISOString(),
       expert_id: expert.id,
       expert_payout_jpy: payout,
     })

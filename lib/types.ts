@@ -27,6 +27,10 @@ export type Consultation = {
   requested_expert_id?: string | null;
   expert_status: 'pending' | 'answered' | null;
   expert_answer: string | null;
+  // expert_statusが'answered'になった時刻（2026-12-04追加）。「最新の回答」フィードの
+  // 並び替えに使う。導入前に回答済みだった行はnullなので、使う側でcreated_atに
+  // フォールバックすること。
+  expert_answered_at?: string | null;
   refunded: boolean;
   expert_answer_helpful?: boolean | null;
   experts?: { id?: string; name: string; credential: string; experienced_school_names?: string[]; online_consult_url?: string | null; photo_url?: string | null; bio?: string | null } | null;

@@ -98,6 +98,7 @@ export async function POST(req: NextRequest) {
         .update({
           expert_answer: pending.answer,
           expert_status: 'answered',
+          expert_answered_at: new Date().toISOString(),
           expert_id,
           expert_payout_jpy: payout,
         })

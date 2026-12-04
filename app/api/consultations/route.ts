@@ -15,10 +15,18 @@ export async function GET(req: NextRequest) {
   const expertAnswered = req.nextUrl.searchParams.get('expert_answered') === '1';
   // /senpailist用（2026-11-02追加）。expert_answeredの経験者版。
   const senpaiAnswered = req.nextUrl.searchParams.get('senpai_answered') === '1';
+  // TOPページ「最新の専門家・経験者の回答」フィード用（2026-12-04追加）。
+  // expert_answered・senpai_answeredと違い資格で絞らず、両方まとめて返す。
+  const answeredAny = req.nextUrl.searchParams.get('answered_any') === '1';
   const childId = req.nextUrl.searchParams.get('child_id');
   // 並び替え（2026-10-15追加）。不正な値が来た場合は既定の新着順にフォールバックする。
   const sortParam = req.nextUrl.searchParams.get('sort');
   const sort: ConsultationSort = sortParam === 'views' || sortParam === 'likes' ? sortParam : 'new';
+  // 任意の件数上限（2026-12-04追加、フィードのような少数だけ欲しい呼び出し向け）。
+  // 不正値・未指定時はgetConsultationsList側の既定値（50）に任せる。
+  const limitParam = req.nextUrl.searchParams.get('limit');
+  const parsedLimit = limitParam ? parseInt(limitParam, 10) : NaN;
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 50) : undefined;
 
   const member = await getCurrentMember();
   const memberActive = isSubscriptionActive(member);
@@ -33,11 +41,13 @@ export async function GET(req: NextRequest) {
     authorId,
     expertAnswered,
     senpaiAnswered,
+    answeredAny,
     expertViewerId: expert?.id || null,
     memberActive,
     memberId: member?.id || null,
     childId,
     sort,
+    ...(limit ? { limit } : {}),
   });
 
   return NextResponse.json({ consultations });

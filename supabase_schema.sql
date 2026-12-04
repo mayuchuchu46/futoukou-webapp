@@ -628,6 +628,15 @@ create table if not exists consultations (
   requested_expert_id uuid references experts(id), -- 利用者が専門家一覧から指名した相談先（未指名ならnull＝誰でも回答可）
   expert_status text check (expert_status in ('pending','answered')),
   expert_answer text,
+  -- expert_statusが'answered'になった時刻（2026-12-04追加）。TOPページの「最新の
+  -- 専門家・経験者の回答」フィード（components/LatestAnswersTeaser.tsx）で、
+  -- 元の相談の投稿日時（created_at）ではなく実際に回答がついた時刻で新しい順に
+  -- 並べるために必要。回答元が3箇所（app/api/expert/answer、
+  -- app/api/expert/public-answer、app/api/admin/experts/verify）あり、
+  -- いずれもexpert_status: 'answered'をセットする箇所で合わせて記録する。
+  -- 導入前に既に回答済みだった行はnullのまま（フィード側ではcreated_atに
+  -- フォールバックするが、本来の回答時刻より古く出る可能性がある）。
+  expert_answered_at timestamptz,
   expert_payout_jpy int,               -- 専門家への報酬額（振込管理用）
   payout_status text not null default 'unpaid' check (payout_status in ('unpaid','paid','void')), -- void: 返金により報酬を無効化
   stripe_transfer_id text, -- 報酬をStripe Connect経由で振込済みの場合、その送金（Transfer）ID
@@ -679,6 +688,8 @@ alter table consultations enable row level security;
 create index if not exists consultations_member_id_idx on consultations (member_id);
 create index if not exists consultations_parent_id_idx on consultations (parent_id);
 create index if not exists consultations_child_id_idx on consultations (child_id);
+-- 「最新の専門家・経験者の回答」フィード用（2026-12-04追加）。
+create index if not exists consultations_expert_answered_at_idx on consultations (expert_answered_at desc);
 
 -- 専門家・先輩保護者がオンライン相談リンク（online_consult_url）を未設定の場合に、
 -- 回答を読んだ利用者が「直接相談をリクエストする」ボタンを押すと1件ここに記録される

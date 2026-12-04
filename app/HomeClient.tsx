@@ -20,6 +20,7 @@ import GohoubiFeedCard from '@/components/GohoubiFeedCard';
 import MimamoriShindanTeaser from '@/components/MimamoriShindanTeaser';
 import FeaturedGakkoRanking from '@/components/FeaturedGakkoRanking';
 import ExpertsTeaser, { ExpertProfile } from '@/components/ExpertsTeaser';
+import LatestAnswersTeaser from '@/components/LatestAnswersTeaser';
 import MyRegionCard from '@/components/MyRegionCard';
 import HomeHeroCarousel, { HeroSlide } from '@/components/HomeHeroCarousel';
 import { CATS } from '@/lib/categories';
@@ -867,6 +868,12 @@ export default function HomeClient({
                 <MimamoriShindanTeaser />
               </div>
             )}
+
+            {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加）。直後の
+                ExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは別物で、
+                こちらは実際についた回答そのものを新しい順に見せる。せっかく
+                書いてもらった回答を埋もれさせないための導線。 */}
+            {showExtras && <LatestAnswersTeaser className="home-experts-mobile home-experts--compact" />}
 
             {showExtras && (
               <ExpertsTeaser

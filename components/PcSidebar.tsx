@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import EyeIcon from './EyeIcon';
 import TagChips from './TagChips';
 import ExpertsTeaser, { ExpertProfile } from './ExpertsTeaser';
+import LatestAnswersTeaser from './LatestAnswersTeaser';
 import TodayQuestionTeaser from './TodayQuestionTeaser';
 import MimamoriShindanTeaser from './MimamoriShindanTeaser';
 import FeaturedGakkoRanking from './FeaturedGakkoRanking';
@@ -376,6 +377,10 @@ export default function PcSidebar({
         </div>
       )}
 
+      {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加）。直後のExpertsTeaser
+          （専門家・経験者"本人"のプロフィール紹介）とは別物で、実際についた回答そのものを
+          新しい順に見せる。モバイル側はHomeClient.tsxに同じコンポーネントを設置している。 */}
+      {!hideExperts && <LatestAnswersTeaser className="home-experts-side" />}
       {!hideExperts && <ExpertsTeaser experts={experts} senpai={senpai} className="home-experts-side" />}
 
       {gakkoLinks}

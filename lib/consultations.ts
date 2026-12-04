@@ -43,6 +43,7 @@ export async function getConsultationsList({
   authorId,
   expertAnswered,
   senpaiAnswered,
+  answeredAny,
   expertId,
   expertViewerId,
   memberActive = false,
@@ -60,6 +61,11 @@ export async function getConsultationsList({
   // 欲しいね」との要望を受けて）。/senpailistで使う。expertAnsweredと同時にtrueに
   // することは想定していない（呼び出し側でどちらか一方だけ指定する）。
   senpaiAnswered?: boolean;
+  // expertAnswered・senpaiAnsweredの両方を合わせた版（2026-12-04追加）。TOPページの
+  // 「最新の専門家・経験者の回答」フィード（components/LatestAnswersTeaser.tsx）用。
+  // 専門家か経験者かを問わず回答済みの相談を、回答がついた時刻（expert_answered_at）が
+  // 新しい順に返す。expertAnswered・senpaiAnsweredと違い、資格による絞り込みは行わない。
+  answeredAny?: boolean;
   // 専門家個別ページ（/experts/[id]）で「この専門家が回答した相談」だけに絞るための条件。
   // expertAnswered（専門家回答全体）とは別に、回答した専門家本人のidで絞り込む（2026-10-12追加）。
   expertId?: string | null;
@@ -104,7 +110,13 @@ export async function getConsultationsList({
 
   // 主な並び替え軸（新着・閲覧数・参考になった数）を指定したうえで、
   // 同値が並んだ時の順序が安定するよう常にcreated_at descを副軸として追加する。
-  if (sort === 'views') {
+  // answeredAny（「最新の回答」フィード専用）は、他の一覧の並び順には影響させたくない
+  // ため、sortパラメータより優先して「回答がついた時刻」順にする（2026-12-04追加）。
+  // 導入前に回答済みだった行はexpert_answered_atがnullのため、nullsFirst: falseで
+  // 末尾に回し、その中はcreated_at descで並べる。
+  if (answeredAny) {
+    query = query.order('expert_answered_at', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false });
+  } else if (sort === 'views') {
     query = query.order('views', { ascending: false }).order('created_at', { ascending: false });
   } else if (sort === 'likes') {
     query = query.order('likes', { ascending: false }).order('created_at', { ascending: false });
@@ -142,7 +154,7 @@ export async function getConsultationsList({
       query = query.eq('author_id', authorId);
     }
   }
-  if (expertAnswered || senpaiAnswered) {
+  if (expertAnswered || senpaiAnswered || answeredAny) {
     query = query.eq('request_type', 'expert').eq('expert_status', 'answered');
   }
   if (expertId) {
