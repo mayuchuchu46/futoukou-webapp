@@ -526,7 +526,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
   <!-- CTA / CONTACT -->
   <section id="apply" style="padding:88px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
     <h2 style="font-size:clamp(20px,6vw,26px);max-width:600px">3ヶ月後、子どもとの関わり方が変わっている自分へ</h2>
-    <p style="font-size:15px;color:var(--mute);margin:0">お申し込みは下記フォームより。お申し込み確定後、1週間以内に振込先をメールでご案内します。</p>
+    <p style="font-size:15px;color:var(--mute);margin:0">お申し込みは下記フォームより。お申し込み確定後、振込先をメールでご案内します。</p>
     <a href="https://forms.gle/VMunyinEv4MfTV368" target="_blank" class="btn">お申し込みフォームへ →</a>
     <div style="font-size:12px;color:var(--mute)">ご不明点は <a href="mailto:mail.manapri@gmail.com" style="color:var(--mute);text-decoration:underline">mail.manapri@gmail.com</a> までお気軽にどうぞ</div>
   </section>
