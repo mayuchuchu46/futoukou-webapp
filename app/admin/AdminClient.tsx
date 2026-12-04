@@ -33,7 +33,16 @@ type VerifiedExpert = {
   display_name?: string | null;
   email: string;
   credential: string;
+  license_number?: string | null;
+  bio?: string | null;
+  specialty_categories?: string[];
+  experienced_school_names?: string[];
+  career_fields?: CareerField[];
+  other_credentials?: string[];
   created_at: string;
+  // 2026-12-04追加。実際の稼働状況が分かるように集計して渡す。
+  answer_count: number;
+  last_answer_at: string | null;
 };
 
 type RecentConsultation = {
@@ -883,18 +892,75 @@ export default function AdminClient({
 
         {/* Stripe登録の案内など、専門家への連絡は今のところ自動メールの仕組みが無く、
             運営から手動でメールする運用にしたため、確認済みの専門家の連絡先を
-            ここでまとめて見られるようにした（2026-10-13）。 */}
+            ここでまとめて見られるようにした（2026-10-13）。
+            2026-12-04、「名前・表示名・メールしか出ておらずわかりにくい」との
+            指摘を受けて、①プロフィール内容（自己紹介文・対応カテゴリ・話せる
+            学校名・経歴等）、②活動状況（回答数・最終回答日）を追加し、③稼働の
+            多い順に並べ替えて一覧性を上げた。プロフィール本文は1人あたりの分量が
+            まちまちなため、<details>で畳んでおき必要な人だけ開けるようにしている。 */}
         <div style={{ fontWeight: 700, marginTop: 16 }}>確認済みの専門家（{verifiedExperts.length}件）</div>
         {verifiedExperts.length === 0 && <div className="muted">確認済みの専門家はまだいません。</div>}
-        {verifiedExperts.map((e) => (
-          <div key={e.id} className="card">
-            <div style={{ fontWeight: 700 }}>{e.credential}・{e.name}（本名）</div>
-            {e.display_name && <div className="muted">表示名：{e.display_name}</div>}
-            <div className="muted">
-              <a href={`mailto:${e.email}`}>{e.email}</a>
-            </div>
-          </div>
-        ))}
+        {[...verifiedExperts]
+          .sort((a, b) => b.answer_count - a.answer_count || a.created_at.localeCompare(b.created_at))
+          .map((e) => {
+            const hasProfile =
+              !!e.bio || !!e.specialty_categories?.length || !!e.experienced_school_names?.length || !!e.career_fields?.length || !!e.other_credentials?.length;
+            return (
+              <div key={e.id} className="card">
+                <div style={{ fontWeight: 700 }}>
+                  {e.credential}・{e.name}（本名）
+                  {e.display_name && <span className="muted" style={{ fontWeight: 400 }}>　表示名：{e.display_name}</span>}
+                </div>
+                <div className="muted">
+                  <a href={`mailto:${e.email}`}>{e.email}</a>
+                  　登録日：{new Date(e.created_at).toLocaleDateString('ja-JP')}
+                  {e.license_number && <>　登録番号：{e.license_number}</>}
+                </div>
+                <div className="muted" style={{ fontWeight: e.answer_count > 0 ? 700 : 400 }}>
+                  活動状況：回答{e.answer_count}件
+                  {e.last_answer_at
+                    ? `（最終回答：${new Date(e.last_answer_at).toLocaleDateString('ja-JP')}）`
+                    : e.answer_count === 0
+                      ? '（まだ回答なし）'
+                      : ''}
+                </div>
+                {hasProfile && (
+                  <details>
+                    <summary className="muted" style={{ cursor: 'pointer' }}>
+                      プロフィールを見る
+                    </summary>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
+                      {!!e.bio && (
+                        <div className="muted" style={{ whiteSpace: 'pre-wrap' }}>
+                          自己紹介文：{e.bio}
+                        </div>
+                      )}
+                      {!!e.specialty_categories?.length && (
+                        <div className="muted">
+                          対応カテゴリ：{e.specialty_categories.map((k) => CATS[k]?.label || k).join('・')}
+                        </div>
+                      )}
+                      {!!e.experienced_school_names?.length && (
+                        <div className="muted">
+                          話せる学校：{e.experienced_school_names.join('・')}
+                        </div>
+                      )}
+                      {!!e.career_fields?.length && (
+                        <div className="muted">
+                          経歴（自己申告）：{e.career_fields.map((c) => (c.years ? `${c.field}（${c.years}年）` : c.field)).join('・')}
+                        </div>
+                      )}
+                      {!!e.other_credentials?.length && (
+                        <div className="muted">
+                          保有資格（その他）：{e.other_credentials.join('・')}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                )}
+              </div>
+            );
+          })}
 
         <div style={{ fontWeight: 700, marginTop: 16 }}>未回答の専門家向け相談（5日以上経過・{overdue.length}件）</div>
         {overdue.length === 0 && <div className="muted">対象の相談はありません。</div>}

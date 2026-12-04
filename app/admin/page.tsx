@@ -47,6 +47,7 @@ async function AdminPageContent() {
     pendingFacilityInfoResult,
     approvedFacilityInfoResult,
     pendingExpertAnswersRawResult,
+    expertAnswerStatsRawResult,
   ] = await Promise.all([
     // 運営の確認完了から一定期間が過ぎた登録証（本人確認書類）を自動削除する。
     // 専用のスケジューラは設けず、運営がこの管理画面を開いたタイミングで実行する。
@@ -65,9 +66,14 @@ async function AdminPageContent() {
     // 確認済みの専門家は上の一覧から外れてしまい、連絡先（メールアドレス）を
     // 確認する手段が無くなっていたため追加（2026-10-13、Stripe設定案内などを
     // 運営から直接メールする運用にしたことに伴う）。
+    // 2026-12-04、「名前・表示名・メールしか出ておらずわかりにくい」との指摘を
+    // 受けて、本人確認待ち一覧と同じプロフィール項目（自己紹介文・対応カテゴリ・
+    // 話せる学校名・経歴等）も合わせて取得するよう拡張。
     supabase
       .from('experts')
-      .select('id, name, display_name, email, credential, created_at')
+      .select(
+        'id, name, display_name, email, credential, license_number, bio, specialty_categories, experienced_school_names, career_fields, other_credentials, created_at'
+      )
       .eq('verified', true)
       .order('created_at', { ascending: true }),
 
@@ -186,6 +192,16 @@ async function AdminPageContent() {
       .from('expert_pending_answers')
       .select('id, expert_id, consultation_id, answer, created_at, consultations(question)')
       .order('created_at', { ascending: true }),
+
+    // 確認済みの専門家・経験者ごとの活動状況（回答数・最終回答日）。
+    // 2026-12-04追加。「実際にどれだけ稼働しているか分かるようにしたい」との
+    // 指摘を受けて、expert_idごとに集計する（件数が少ない規模のため、集計関数を
+    // 使わずJS側でgroup byする簡易な実装にしている）。
+    supabase
+      .from('consultations')
+      .select('expert_id, created_at')
+      .eq('expert_status', 'answered')
+      .not('expert_id', 'is', null),
   ]);
   void licenseDocsResult;
 
@@ -223,6 +239,7 @@ async function AdminPageContent() {
   const { data: pendingFacilityInfo } = pendingFacilityInfoResult;
   const { data: approvedFacilityInfo } = approvedFacilityInfoResult;
   const { data: pendingExpertAnswersRaw } = pendingExpertAnswersRawResult;
+  const { data: expertAnswerStatsRaw } = expertAnswerStatsRawResult;
 
   // supabase-jsはこの形のjoinを配列型として推論するため、1件のオブジェクト（またはnull）に正規化する。
   const recentExpertAnswers = (recentExpertAnswersRaw || []).map((row) => ({
@@ -248,10 +265,28 @@ async function AdminPageContent() {
     pending_answers: pendingExpertAnswersByExpertId.get(e.id) || [],
   }));
 
+  // expert_idごとに回答数・最終回答日を集計し、確認済み一覧の各行にマージする。
+  const answerStatsByExpertId = new Map<string, { count: number; lastAt: string }>();
+  for (const row of expertAnswerStatsRaw || []) {
+    if (!row.expert_id) continue;
+    const prev = answerStatsByExpertId.get(row.expert_id);
+    if (!prev) {
+      answerStatsByExpertId.set(row.expert_id, { count: 1, lastAt: row.created_at });
+    } else {
+      prev.count += 1;
+      if (row.created_at > prev.lastAt) prev.lastAt = row.created_at;
+    }
+  }
+  const verifiedExpertsWithStats = (verifiedExperts || []).map((e) => ({
+    ...e,
+    answer_count: answerStatsByExpertId.get(e.id)?.count || 0,
+    last_answer_at: answerStatsByExpertId.get(e.id)?.lastAt || null,
+  }));
+
   return (
     <AdminClient
       unverifiedExperts={unverifiedExpertsWithPendingAnswers}
-      verifiedExperts={verifiedExperts || []}
+      verifiedExperts={verifiedExpertsWithStats}
       recentConsultations={recentConsultations || []}
       reportedConsultations={reportedConsultations || []}
       reportedDailyComments={reportedDailyComments || []}
