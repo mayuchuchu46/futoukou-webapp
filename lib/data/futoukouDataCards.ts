@@ -45,6 +45,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
+  FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -146,6 +147,29 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
     chart: {
       type: 'bars',
       stats: FUTOUKOU_FACTORS.map((f) => ({ label: f.label, value: f.total, unit: '件' })),
+    },
+  },
+  {
+    // 2026-12-05追加。上の'youin'カードは学校（教員）側が把握した不登校の要因（R6年度
+    // 調査、最多は「やる気が出ない等」）だったが、こちらは18〜59歳の不登校経験者本人への
+    // 回顧調査（sodannashi・jiki等と同じ調査）から、本人が振り返って答えた「休みはじめた
+    // きっかけ」。学校側の認識と本人の実感のズレを見せる（出典・検証経緯はfutoukouStats.ts
+    // のコメント参照）。
+    slug: 'kikkake',
+    addedAt: '2026-12-05',
+    title: '不登校のきっかけ、学校の見方と本人の実感にズレ',
+    headlineValue: `${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].percent}%`,
+    headlineLabel: `不登校経験者（18〜59歳）が答えた「休みはじめたきっかけ」で最多は「${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].label}」（インターネット調査、複数回答）`,
+    description: `学校が把握した不登校の要因（学校が把握した事実カード参照）では「学校生活に対してやる気が出なかった」が最多でしたが、本人（18〜59歳の不登校経験者、インターネット調査n=${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.n.toLocaleString()}）に当時を振り返ってもらうと「${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].label}」が${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].percent}%で最多でした（複数回答のため合計は100%になりません）。支援団体等の協力を得たオンライン調査（n=${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.n}）では「${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.top5[0].label}」が${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.top5[0].percent}%で最多となり、調査対象によっても見え方が変わります。学校側の統計とは調査方法・対象年代が異なるため、数値を直接比較するものではありません。`,
+    tweetText: `不登校の「きっかけ」、学校側の統計では「やる気が出ない等」が最多。でも本人（18〜59歳の経験者）に聞くと「${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].label}」が${FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].percent}%で最多でした。`,
+    chart: {
+      type: 'bars',
+      caption: `不登校経験者（18〜59歳）が答えた「休みはじめたきっかけ」上位5つ（インターネット調査、複数回答）。`,
+      stats: FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5.map((t) => ({
+        label: t.label,
+        value: t.percent,
+        unit: '%',
+      })),
     },
   },
   {

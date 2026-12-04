@@ -39,6 +39,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
+  FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -318,6 +319,23 @@ export default function FutoukouDataPage() {
             </div>
             <NewsStatsChart stats={factorStats} />
             <Link href="/data/futoukou/youin" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-05追加。上の「学校が把握した事実」カードは学校（教員）側の認識
+              だったが、こちらは18〜59歳の不登校経験者本人への回顧調査から、本人が
+              振り返って答えた「休みはじめたきっかけ」を見せ、学校側の認識とのズレを
+              伝えるカード（出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>不登校のきっかけ、学校の見方と本人の実感にズレ</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              学校側の統計では「学校生活に対してやる気が出なかった」が最多でしたが、不登校経験者（18〜59歳）本人に当時を振り返ってもらうインターネット調査（n={FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.n.toLocaleString()}）では「{FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].label}」が{FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5[0].percent}%で最多でした（複数回答）。支援団体等経由のオンライン調査（n={FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.n}）では「{FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.top5[0].label}」が{FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.online.top5[0].percent}%で最多となり、調査対象による違いもうかがえます。
+            </div>
+            <NewsStatsChart
+              stats={FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT.internet.top5.map((t) => ({ label: t.label, value: t.percent, unit: '%' }))}
+            />
+            <Link href="/data/futoukou/kikkake" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
             </Link>
           </div>
