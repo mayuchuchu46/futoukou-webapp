@@ -188,7 +188,7 @@ export default function ResultClient({ id, initialItem }: { id: string; initialI
           </Link>
           {EXPERT_VOLUNTEER_MODE ? (
             <div className="muted" style={{ fontSize: 12 }}>
-              読むには無料の会員登録が必要です（ベータ版は今だけ無料・期間限定）。
+              読むには無料の会員登録が必要です。
             </div>
           ) : (
             <div className="muted" style={{ fontSize: 12 }}>
