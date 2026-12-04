@@ -306,6 +306,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
       </div>
       <p style="font-size:13px;color:var(--ink-soft);text-align:center;margin:18px 0 0">公認心理師が毎回通して関わり、最後に次回までの家庭での実践を1つ提案します。</p>
     </div>
+    <p style="font-size:12.5px;color:var(--mute);text-align:center;margin:16px 0 0">※カリキュラムの内容・順序は、参加者の状況に応じて変更になる場合があります。</p>
     <div style="display:flex;flex-direction:column;gap:16px;margin-top:28px">
       <div style="display:flex;gap:14px;align-items:flex-start">
         <span style="flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.5-8.5C1 8 2.5 5 5.8 5c2 0 3.3 1.2 4.2 2.6C10.9 6.2 12.2 5 14.2 5c3.3 0 4.8 3 3.3 6.5C15 15.7 12 20 12 20z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"></path></svg></span>
