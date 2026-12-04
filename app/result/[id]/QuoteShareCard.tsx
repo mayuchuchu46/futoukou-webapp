@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { shareVersion } from '@/lib/shareVersion';
 
 // 回答を一言に要約した「格言カード」シェア機能（2026-10-17追加）。
 //
@@ -40,13 +41,18 @@ export default function QuoteShareCard({
     }
   }
 
-  const quoteImageUrl = `${resultUrl}/quote-image`;
+  // one_linerの内容からバージョン値を作り、クエリ文字列として付与する（2026-12-04追加）。
+  // 管理画面で回答を作り直してone_linerが変わっても、URLそのものは変わらないままだと、
+  // 既にXでシェア済みのURLはXのカードキャッシュにより古い画像のまま表示されてしまう
+  // ため（lib/shareVersion.ts参照）、内容が変わるたびにURLも変わるようにしている。
+  const v = oneLiner ? shareVersion(oneLiner) : '';
+  const quoteImageUrl = `${resultUrl}/quote-image${v ? `?v=${v}` : ''}`;
   // Xのシェア先urlは/result/[id]（相談詳細ページ）ではなく、一言カード専用の
   // /result/[id]/hitokotoにする（2026-11-21）。/result/[id]は「この相談をシェア」
   // ボタンの共有先と共通のため、先にどちらかがシェアされるとXがそのURL単位で
   // OGP画像をキャッシュしてしまい、後から一言カードをシェアしても質問文ベースの
   // 古いカードのままになる不具合があった。URLを分離してキャッシュも分離する。
-  const quoteShareUrl = `${resultUrl}/hitokoto`;
+  const quoteShareUrl = `${resultUrl}/hitokoto${v ? `?v=${v}` : ''}`;
 
   return (
     <div className="card quote-share-card" style={{ alignItems: 'center', gap: 14 }}>

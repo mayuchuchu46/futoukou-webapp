@@ -7,6 +7,7 @@ import PcSidebar from '@/components/PcSidebar';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
 import { CATS } from '@/lib/categories';
 import { getSupabaseAdmin } from '@/lib/supabase';
+import { shareVersion } from '@/lib/shareVersion';
 
 // 「一言カード」シェア専用の個別URL（2026-11-21追加）。
 //
@@ -44,13 +45,21 @@ export async function generateMetadata({
   const catLabel = CATS[data.category]?.label || CATS.other.label;
   const title = `${data.one_liner} | ${SITE_NAME}`;
   const description = `${catLabel}の相談から。${data.one_liner}`;
-  const url = `${SITE_URL}/result/${id}/hitokoto`;
-  const imageUrl = `${SITE_URL}/result/${id}/quote-image`;
+  const canonicalUrl = `${SITE_URL}/result/${id}/hitokoto`;
+  // one_linerが変わるたびにOGPカード用のurl・画像urlにバージョン値を付与する
+  // （2026-12-04追加、QuoteShareCard.tsx・lib/shareVersion.ts参照）。canonicalは
+  // ページ自体のURLとして安定させたいのでバージョン無しのまま。openGraph.url
+  // （＝Xがカードをキャッシュする単位）だけバージョン付きにすることで、回答を
+  // 作り直してone_linerが変わった後は、既にシェア済みのURLでも新しいカードが
+  // 取得される。
+  const v = shareVersion(data.one_liner);
+  const url = `${canonicalUrl}?v=${v}`;
+  const imageUrl = `${SITE_URL}/result/${id}/quote-image?v=${v}`;
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: canonicalUrl },
     // クロールバジェット対策・検索結果に出す必要はない（Xのカード生成クローラー
     // 向けの専用ページのため）、next.config.tsのheaders()と同じ考え方で検索結果
     // には出さない（通常のrobotsメタで十分。opengraph-image自体ではないため
