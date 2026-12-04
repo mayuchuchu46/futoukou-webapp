@@ -182,8 +182,13 @@ export default function ResultClient({ id, initialItem }: { id: string; initialI
               出て身構えられてしまう（2026-11-21、「今だとかまえちゃいそう」との
               指摘を受けて変更）。「この回答を読む」という素直な行動のボタンを
               先に置き、「読むには登録が必要」という説明はその下に小さく添える
-              だけにして、押した結果として登録が必要だと自然に分かる流れにした。 */}
-          <Link href="/account" className="btn-primary">
+              だけにして、押した結果として登録が必要だと自然に分かる流れにした。
+              2026-12-04、「この回答を読むを押すと、ダイレクトに会員登録の画面遷移
+              するようにして」「目的は、いかに簡単に会員登録につなげるか」との
+              指摘を受けて、遷移先を汎用の/accountから、このページに戻ってくる
+              next付き・登録と同時に読み放題会員も有効化するmembership=1付きの
+              /account/registerへ変更した（app/account/register/page.tsx参照）。 */}
+          <Link href={`/account/register?next=${encodeURIComponent(`/result/${id}`)}&membership=1`} className="btn-primary">
             この回答を読む →
           </Link>
           {EXPERT_VOLUNTEER_MODE ? (

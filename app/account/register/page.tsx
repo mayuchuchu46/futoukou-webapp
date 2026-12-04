@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
 import { getUid } from '@/lib/uid';
 import { pushLocalFavoritesToServer } from '@/lib/favoritesSync';
+import { EXPERT_VOLUNTEER_MODE } from '@/lib/config';
 
 function RegisterForm() {
   const router = useRouter();
@@ -15,6 +16,13 @@ function RegisterForm() {
   // （外部URLへのオープンリダイレクトを避けるため）。
   const nextParam = searchParams.get('next');
   const next = nextParam && nextParam.startsWith('/') ? nextParam : '/account';
+  // 2026-12-04、「この回答を読むを押すと、ダイレクトに会員登録の画面遷移するように
+  // して」「目的は、いかに簡単に会員登録につなげるか」との指摘を受けて追加。
+  // /result側の「この回答を読む」ボタンが ?membership=1 付きでここへ直接飛ばすように
+  // した場合、登録完了と同時に読み放題会員も有効化してからnextへ戻す（従来は
+  // 「登録」→（/accountに戻って）「無料で読み放題会員になる」を別途押す、の2手順
+  // だったのを1手順にまとめた）。あわせて、何が得られるかの説明をフォーム上部に出す。
+  const membershipParam = searchParams.get('membership') === '1';
   const [form, setForm] = useState({ email: '', password: '', confirmPassword: '', name: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -37,14 +45,26 @@ function RegisterForm() {
       body: JSON.stringify({ ...form, uid: getUid() }),
     });
     const data = await res.json();
-    setLoading(false);
     if (!res.ok) {
+      setLoading(false);
       setError(data.error || 'エラーが発生しました');
       return;
     }
     // 未ログイン時代にこの端末で保存していたお気に入り（lib/favorites.ts）を
     // 会員アカウントへ引き継ぐ（2026-10-22追加）。失敗しても登録自体は進める。
     pushLocalFavoritesToServer();
+    // ?membership=1で来ている場合は、登録直後の勢いのまま読み放題会員も有効化する。
+    // EXPERT_VOLUNTEER_MODE中は決済を挟まずその場で有効化されるAPI
+    // （/api/membership-checkout、MembershipPanel.tsxと同じ呼び出し）。失敗しても
+    // 登録自体は完了しているので、次の画面には進める（会員登録は/accountから手動でも可能）。
+    if (membershipParam) {
+      try {
+        await fetch('/api/membership-checkout', { method: 'POST' });
+      } catch {
+        // 無視して続行
+      }
+    }
+    setLoading(false);
     router.push(next);
     router.refresh();
   }
@@ -52,9 +72,21 @@ function RegisterForm() {
   return (
     <>
       <h1 className="pagetitle">アカウント登録</h1>
-        <div className="muted" style={{ marginBottom: 4 }}>
-          メールアドレスとパスワードでアカウントを作成します。
-        </div>
+        {membershipParam ? (
+          <div className="card" style={{ gap: 6, alignItems: 'flex-start', background: 'var(--sub)', marginBottom: 4 }}>
+            <div style={{ fontWeight: 800, fontSize: 15, color: 'var(--main)' }}>
+              会員になると、他の利用者への専門家回答がすべて読めます
+            </div>
+            <div className="muted" style={{ fontSize: 12.5 }}>
+              {EXPERT_VOLUNTEER_MODE ? '今は無料でご登録いただけます。' : ''}
+              ほかにも、お子さんのプロフィールを登録して相談時に呼び出せたり、自分が書いた質問・回答をあとから見返せたりします。
+            </div>
+          </div>
+        ) : (
+          <div className="muted" style={{ marginBottom: 4 }}>
+            メールアドレスとパスワードでアカウントを作成します。
+          </div>
+        )}
         <form onSubmit={submit} className="card" style={{ gap: 14 }}>
           <input
             className="input"
@@ -137,7 +169,11 @@ function RegisterForm() {
           <button className="btn-primary" type="submit" disabled={loading}>
             {loading ? '登録中…' : '登録する'}
           </button>
-          <a className="btn-ghost" href="/account/login" style={{ textAlign: 'center' }}>
+          <a
+            className="btn-ghost"
+            href={`/account/login${nextParam ? `?next=${encodeURIComponent(nextParam)}${membershipParam ? '&membership=1' : ''}` : ''}`}
+            style={{ textAlign: 'center' }}
+          >
             すでにアカウントをお持ちの方はこちら
           </a>
         </form>
