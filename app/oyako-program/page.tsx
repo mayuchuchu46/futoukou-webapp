@@ -260,6 +260,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           毎回、「次回までの実践課題」つき
         </div>
       </div>
+      <p style="font-size:12.5px;color:var(--mute);margin:4px 0 0">※カリキュラムの内容・順序は、参加者の状況に応じて変更になる場合があります。</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:20px">
       <div style="background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04)">
