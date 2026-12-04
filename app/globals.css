@@ -942,6 +942,12 @@ h2.pagetitle {
   /* タグ一覧はPCではサイド側（.pc-sidebar内）に出すので、
      一覧内に残っているモバイル用の方は隠す。 */
   .home-tags-mobile { display: none; }
+  /* 「もっと知る・使ってみる」見出し（.home-extras-heading）は、直下に並ぶ
+     カード群（地域登録・本音翻訳・ご褒美クラブ・語録・注目の学び場・見守り力診断・
+     専門家一覧コンパクト版）がすべてこの下の各ルールでPCでは非表示になるため、
+     見出しだけが中身なしでPCに残ってしまっていた（2026-12-04発見・修正）。
+     見出し自体もここで隠す。 */
+  .home-extras-heading { display: none; }
   /* 「専門家が回答した相談」も同様に、PCでは右コラム（.pc-sidebar内）に出すので、
      上部に残っているモバイル用の方は隠す（2026-10-15）。 */
   .home-expertbanner-mobile { display: none; }
