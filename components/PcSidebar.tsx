@@ -238,6 +238,15 @@ export default function PcSidebar({
         </div>
       </div>
 
+      {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加、2026-12-04にサイド最下部
+          から移動）。直後のExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは
+          別物で、実際についた回答そのものを新しい順に見せる。「せっかく回答してもらった
+          のに埋もれさせたくない」という目的で追加した機能なのに、他の導線バナー群の
+          下（サイド最下部、スクロールしないと見えない位置）に置いてしまっていたため、
+          サイド上部（掲載件数カードの直後）に移動した。モバイル側はHomeClient.tsxに
+          同じコンポーネントを設置している。 */}
+      {!hideExperts && <LatestAnswersTeaser className="home-experts-side" />}
+
       {/* 「自分の地域登録」カード。以前はホーム本文（.home-main-col）に
           PC・モバイル共通で出していたが、PCでは本文の相談一覧を押し下げてしまう
           との指摘（2026-11-03）を受けて、他の専門家一覧・見守り力診断と同じ
@@ -377,10 +386,6 @@ export default function PcSidebar({
         </div>
       )}
 
-      {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加）。直後のExpertsTeaser
-          （専門家・経験者"本人"のプロフィール紹介）とは別物で、実際についた回答そのものを
-          新しい順に見せる。モバイル側はHomeClient.tsxに同じコンポーネントを設置している。 */}
-      {!hideExperts && <LatestAnswersTeaser className="home-experts-side" />}
       {!hideExperts && <ExpertsTeaser experts={experts} senpai={senpai} className="home-experts-side" />}
 
       {gakkoLinks}
