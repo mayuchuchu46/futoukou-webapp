@@ -572,6 +572,12 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     </a>
   </div>
 
+  <div style="display:flex;justify-content:center;padding:16px 24px 0">
+    <a href="https://futoko-dosuru.com/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--coral);font-size:13px;font-weight:600;padding:10px 20px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,0.08)">
+      どうする先生 トップへ →
+    </a>
+  </div>
+
   <footer style="padding:28px 24px;text-align:center;font-size:13px;color:var(--mute)">
     公認心理師が伴走する、子どもとの関わり方3ヶ月実践プログラム
   </footer>
@@ -631,10 +637,22 @@ export default async function OyakoProgramPage() {
         dangerouslySetInnerHTML={{ __html: COURSE_JSONLD }}
       />
       <div className="oyako-lp" style={{ minHeight: '100vh' }}>
-        <div style={{ padding: '12px 20px' }}>
+        <div style={{ padding: '14px 20px' }}>
           <Link
             href="/"
-            style={{ fontSize: 13, color: 'var(--ink-soft, #4D5355)', textDecoration: 'none' }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              fontSize: 13,
+              fontWeight: 600,
+              color: 'var(--coral, #00A9B8)',
+              background: 'var(--card, #FFFFFF)',
+              padding: '8px 18px',
+              borderRadius: 999,
+              textDecoration: 'none',
+              boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
+            }}
           >
             ← どうする先生 トップへ
           </Link>
