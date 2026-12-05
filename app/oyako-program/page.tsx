@@ -359,15 +359,15 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     <p style="font-size:14px;line-height:1.7;color:var(--mute);margin:24px 0 0">子育て情報メディア「<a href="https://tetsunagi-p.com/" target="_blank" style="color:var(--coral)">てつなぎ</a>」にて、掲示板の声をもとにしたインタビューコラムの監修・取材対応を継続的に担当。</p>
     <div class="slide-in tetsunagi-auto-scroll" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;margin-top:14px">
       <a href="https://tetsunagi-p.com/writing/66" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5e96e654dc4e9d9c72c802e678b06677.jpg" alt="不登校編" style="width:100%;display:block"></a>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/5f385dbe6fba5b27ca9904e53453a06c.jpg" alt="限界・追い詰められる親の心理" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/389f509d48c10af301d90e08c3f92ca7.jpg" alt="夫婦関係編" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ea490bd8178bdf6ad183e59925ea6953.jpg" alt="子どもの性被害と性教育" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/b9c7207aa46467c6b68ef85498ab0b30.jpg" alt="学校に行きたくないと言われたとき" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ec1bd3b0af876a47ebdc83a1057a5aab.jpg" alt="いじめられてる？いじめてる？" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/cf1dc8bb39221188d9276fd9e1e64e77.jpg" alt="子どものSOSサイン7選" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ee6cb2be7b3c75513be6772ae7c25c0b.jpg" alt="実母がしんどい" style="width:100%;display:block"></div>
+      <a href="https://tetsunagi-p.com/writing/99" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5f385dbe6fba5b27ca9904e53453a06c.jpg" alt="限界・追い詰められる親の心理" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/67" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/389f509d48c10af301d90e08c3f92ca7.jpg" alt="夫婦関係編" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/92" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ea490bd8178bdf6ad183e59925ea6953.jpg" alt="子どもの性被害と性教育" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/60" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/b9c7207aa46467c6b68ef85498ab0b30.jpg" alt="学校に行きたくないと言われたとき" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/87" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ec1bd3b0af876a47ebdc83a1057a5aab.jpg" alt="いじめられてる？いじめてる？" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/103" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/cf1dc8bb39221188d9276fd9e1e64e77.jpg" alt="子どものSOSサイン7選" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/83" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ee6cb2be7b3c75513be6772ae7c25c0b.jpg" alt="実母がしんどい" style="width:100%;display:block"></a>
     </div>
-    <p style="font-size:12px;color:var(--mute);margin-top:6px">※画像を横にスクロールすると他のコラムもご覧いただけます。リンク先が確認できた「不登校編」以外は未リンクです。</p>
+    <p style="font-size:12px;color:var(--mute);margin-top:6px">※画像を横にスクロールすると他のコラムもご覧いただけます。</p>
   </section>
 
   <!-- FOUNDER -->
