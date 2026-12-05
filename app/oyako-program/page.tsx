@@ -104,7 +104,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           <span>全６回・３ヶ月コース</span><span style="color:var(--mute);font-weight:400">｜</span><span>個別相談（月１回）付き</span>
         </div>
         <div>
-          <a href="#apply" class="btn" style="font-size:18px;padding:18px 36px;box-shadow:0 6px 20px rgba(222,138,110,0.4)">お申し込みはこちら →</a>
+          <a href="https://forms.gle/VMunyinEv4MfTV368" target="_blank" class="btn" style="font-size:18px;padding:18px 36px;box-shadow:0 6px 20px rgba(222,138,110,0.4)">お申し込みはこちら →</a>
         </div>
         <div style="font-size:13px;color:var(--mute)">3ヶ月コース・定員先着６名｜2027年2月14日開講。新学年を控える時期だからこそ、関わり方を整えておきたい。</div>
       </div>
@@ -531,7 +531,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           </div>
           <div style="font-size:13px;color:var(--mute)">（3ヶ月・税込）</div>
           <div style="font-size:12px;font-weight:600;color:var(--coral);text-align:center">2026年12月31日（木）までのお申込み限定</div>
-          <a href="#apply" class="btn" style="width:100%">お申し込みはこちら</a>
+          <a href="https://forms.gle/VMunyinEv4MfTV368" target="_blank" class="btn" style="width:100%">お申し込みはこちら</a>
           <div style="font-size:12px;color:var(--coral);font-weight:600;text-align:center">お申込み後、コミュニティにも準備次第、先にご案内できます</div>
           <div style="font-size:12px;color:var(--mute);text-align:center">ご夫婦でご参加の場合、お二人目は半額（¥34,900）</div>
         </div>
