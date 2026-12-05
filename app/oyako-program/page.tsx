@@ -379,13 +379,12 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
       <img src="/images/oyako-program/mayumin-profile.jpg" alt="まゆみん（運営者）" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08)">
       <div style="background:#DFF3F4;color:var(--coral-dark);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px">プログラムを立ち上げた人</div>
       <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜「どうする先生」運営者</h3>
-      <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。教育情報メディア「manapri」の運営や、てつなぎの事業企画・コラム運営にも携わりながら、不登校の子育てを経験した一人の保護者として、同じ悩みを持つ家庭に向けた情報発信を続けている。</p>
+      <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">中学生の子を育てる当事者として、不登校の子育てを経験した家庭に向けた情報発信を続けている。教育情報メディア「manapri」を立ち上げ、約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。てつなぎの事業企画・コラム運営にも携わる。（発達障害支援コーチ／アートセラピスト／子どもアドボケイト養成講座修了）</p>
       <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
       <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」は、不登校の子育てを経験した運営者が立ち上げたサービスです。今どうすればいいかわからず不安を抱え込んだり、よかれと思った対応がかえって拗らせ、自分を責めてしまったり。相談したくても病院や行政の窓口は数ヶ月待ちということも珍しくなく、そうした状況を家庭だけで抱え込まずに済む場をつくりたいと思ったのが始まりです。多くの事例を知る専門家の知識を学べば、親も冷静に子どもと向き合えるようになる、それが安心につながると考えました。</p>
-      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのため、いつでもつながれるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしました。毎回のワークショップには課題があり、学んだことを次のクラスまでにご家庭で実践できる仕組みにしているのも、知識だけで終わらせたくなかったからです。親が安心して子どもと関われることで、親子関係が良くなり、子どもも親も心穏やかに過ごせる時間が増えたらいいなと思っています。</p>
-      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">私自身も、本プログラムの運営管理とコミュニティのサポートを担当し、毎回のワークショップにもフォローで参加します。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのため、いつでもつながれるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしました。毎回のワークショップには課題があり、学んだことを次のクラスまでにご家庭で実践できる仕組みにしているのも、知識だけで終わらせたくなかったからです。親が安心して子どもと関われることで、親子関係が良くなり、子どもも親も心穏やかに過ごせる時間が増えたらいいなと思っています。私自身も、運営管理とコミュニティのサポートを担当し、毎回のワークショップにもフォローで参加します。</p>
       <p style="font-size:14px;color:var(--mute);text-align:right;margin:4px 0 0">X: <a href="https://x.com/manapri1" target="_blank" style="color:var(--coral)">@manapri1</a></p>
     </div>
   </section>
