@@ -127,6 +127,15 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: '不登校のご家庭に、AI＋専門家から、次の一手を。今の悩みを相談できる、状況を整理できる、学び場の選択肢が見つかる、経験者・専門家の知恵がもらえる。どうする先生で相談してみる。',
   },
   {
+    // 「子どもとの関わり方3ヶ月実践プログラム」申込み訴求バナー（2026-12-05追加）。
+    // 先着6名・申込締切ありの有料プログラムで時期が限定されるため、評判の良い
+    // 'ask'の直後、2番目という目立つ位置に配置。
+    id: 'oyako-program',
+    href: '/oyako-program',
+    src: '/assets/home_hero_oyako.jpg',
+    alt: '公認心理師が伴走する、子どもとの関わり方3ヶ月実践プログラム。全6回・個別カウンセリング付き。2027年2月開講、先着6名。詳しくはこちら。',
+  },
+  {
     id: 'gakko',
     href: '/gakko/matome',
     src: '/assets/home_hero_gakko.jpg',
@@ -167,6 +176,14 @@ const PC_HERO_SLIDES: HeroSlide[] = [
     href: '/ask',
     src: '/assets/home_hero_pc_ask.jpg',
     alt: '不登校のご家庭に、AI＋専門家から、次の一手を。子どもの状況に合わせて、今できる具体的なアクションをご提案します。どうする先生に相談してみる。',
+  },
+  {
+    // 「子どもとの関わり方3ヶ月実践プログラム」申込み訴求バナー（2026-12-05追加）。
+    // モバイル版（HERO_SLIDESの'oyako-program'）と同じ理由・同じ位置（2番目）。
+    id: 'pc-oyako-program',
+    href: '/oyako-program',
+    src: '/assets/home_hero_pc_oyako.jpg',
+    alt: '公認心理師が伴走する、子どもとの関わり方3ヶ月実践プログラム。全6回・個別カウンセリング付き。2027年2月開講、先着6名。詳しくはこちら。',
   },
   {
     id: 'pc-gakko',
