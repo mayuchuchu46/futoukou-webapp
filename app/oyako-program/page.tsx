@@ -356,7 +356,10 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           </div>
         </div>
     </div>
-    <p style="font-size:14px;line-height:1.7;color:var(--mute);margin:24px 0 0">子育て情報メディア「<a href="https://tetsunagi-p.com/" target="_blank" style="color:var(--coral)">てつなぎ</a>」にて、掲示板の声をもとにしたインタビューコラムの監修・取材対応を継続的に担当。</p>
+    <div style="display:flex;align-items:center;gap:10px;margin:24px 0 0">
+      <a href="https://tetsunagi-p.com/" target="_blank" style="flex:0 0 auto;display:block"><img src="/images/oyako-program/tetsunagi-logo.svg" alt="てつなぎ" style="height:18px;width:auto;display:block"></a>
+    </div>
+    <p style="font-size:14px;line-height:1.7;color:var(--mute);margin:8px 0 0">子育て中の本音を匿名で投稿できる掲示板サイト「<a href="https://tetsunagi-p.com/" target="_blank" style="color:var(--coral)">てつなぎ</a>」。そこに寄せられたリアルな悩みの声をもとに、インタビューコラムの監修・取材対応を継続的に担当している。</p>
     <div class="slide-in tetsunagi-auto-scroll" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;margin-top:14px">
       <a href="https://tetsunagi-p.com/writing/66" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5e96e654dc4e9d9c72c802e678b06677.jpg" alt="不登校編" style="width:100%;display:block"></a>
       <a href="https://tetsunagi-p.com/writing/99" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5f385dbe6fba5b27ca9904e53453a06c.jpg" alt="限界・追い詰められる親の心理" style="width:100%;display:block"></a>
