@@ -70,7 +70,9 @@ const PAGE_STYLE = `.oyako-lp{
   @keyframes slideInFade{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}.oyako-lp .slide-in{animation:slideInFade linear;animation-timeline:view();animation-range:entry 0% entry 50%}
   @supports not (animation-timeline:view()){.oyako-lp .slide-in{opacity:1;transform:none}}
   @media (max-width:640px){.oyako-lp .instructor-wrap{flex-direction:column !important;align-items:center !important;gap:16px !important}.oyako-lp .instructor-left{gap:12px !important;width:100% !important}.oyako-lp .instructor-photo-col{align-items:center !important;margin-bottom:0 !important}.oyako-lp .instructor-text-col{align-items:center !important;text-align:center !important;min-width:0 !important;gap:6px !important}.oyako-lp .diff-card{flex-direction:row !important;align-items:flex-start !important;gap:14px !important}.oyako-lp .diff-icon{flex:0 0 auto !important}.oyako-lp .flow-wrap{flex-direction:column !important;align-items:stretch !important;gap:6px !important}.oyako-lp .flow-step{flex-direction:row !important;justify-content:flex-start !important;gap:10px !important;max-width:100% !important;text-align:left !important;flex:0 0 auto !important;width:100% !important}.oyako-lp .flow-arrow{transform:rotate(90deg);align-self:flex-start;padding-left:13px}}
-  @media (min-width:641px){.oyako-lp .goal-icon-wrap{width:96px !important;height:96px !important}.oyako-lp .goal-icon{width:96px !important;height:96px !important}.oyako-lp .goal-badge{width:32px !important;height:32px !important}.oyako-lp .instructor-left{position:sticky;top:24px}.oyako-lp .schedule-grid{grid-template-columns:repeat(3, minmax(140px,1fr)) !important}}`;
+  @media (min-width:641px){.oyako-lp .goal-icon-wrap{width:96px !important;height:96px !important}.oyako-lp .goal-icon{width:96px !important;height:96px !important}.oyako-lp .goal-badge{width:32px !important;height:32px !important}.oyako-lp .instructor-left{position:sticky;top:24px}.oyako-lp .schedule-grid{grid-template-columns:repeat(3, minmax(140px,1fr)) !important}}
+  @media (max-width:640px){.oyako-lp .founder-title{font-size:15px !important}}
+  @media (max-width:380px){.oyako-lp .founder-title{font-size:13px !important}}`;
 
 const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hidden">
 
@@ -378,7 +380,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:28px">
       <img src="/images/oyako-program/mayumin-profile.jpg" alt="まゆみん（運営者）" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08)">
       <div style="background:#DFF3F4;color:var(--coral-dark);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px">プログラムの企画発起人</div>
-      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜<a href="https://manapri.net/" target="_blank" style="color:var(--coral)">manapri</a>／「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」運営者</h3>
+      <h3 class="founder-title" style="font-size:18px;color:var(--ink);margin:0">まゆみん｜<a href="https://manapri.net/" target="_blank" style="color:var(--coral)">manapri</a>／「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」運営者</h3>
       <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">不登校家庭の当事者として、同じように悩むご家庭向けに情報発信を続けている。教育情報メディア「manapri」を立ち上げ、約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。てつなぎの事業企画・コラム運営にも携わる。発達障害支援コーチ、内閣府認証アートセラピスト、子どもアドボケイト養成講座修了。</p>
       <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
     </div>
