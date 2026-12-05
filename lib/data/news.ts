@@ -214,6 +214,32 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'nagano-futoko-7084nin-13nenburi-gensho-2026-11',
+    date: '2026-11-26',
+    addedAt: '2026-12-06',
+    title: '長野県内の不登校、小中学生7084人で13年ぶりに減少',
+    summary:
+      '長野県教育委員会が公表した令和7年度（2025年度）の調査結果によると、県内の公立小・中学校の不登校児童・生徒数は7084人となり、前年度の7248人から164人減少しました。13年ぶりの減少で、内訳は小学校2993人（前年度比58人減）、中学校4091人（同106人減）でした。一方、公立高等学校の不登校生徒数は759人で、前年度の743人から16人増加しています。',
+    sourceName: '長野県教育委員会',
+    sourceUrl:
+      'https://www.pref.nagano.lg.jp/kyoiku/kyoiku/shido/documents/3r7hutoko.pdf',
+    category: 'research',
+    stats: [
+      { label: '令和6年度', value: 7248, unit: '人' },
+      { label: '令和7年度', value: 7084, unit: '人' },
+    ],
+    statsCaption: '長野県内の公立小・中学校の不登校児童・生徒数の推移（長野県教育委員会調べ）',
+    stats2: [
+      { label: '令和6年度', value: 743, unit: '人' },
+      { label: '令和7年度', value: 759, unit: '人' },
+    ],
+    statsCaption2: '長野県内の公立高等学校の不登校生徒数の推移（長野県教育委員会調べ）',
+    headline: {
+      value: '164人減',
+      label: '長野県内の公立小・中学校の不登校児童・生徒数は7084人で、13年ぶりに前年度から164人減少（令和7年度）',
+    },
+  },
+  {
     id: 'kitakyushu-futoko-2677nin-kashin-2026-11',
     date: '2026-11-27',
     addedAt: '2026-11-27',
