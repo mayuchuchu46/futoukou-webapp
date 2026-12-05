@@ -378,7 +378,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:28px">
       <img src="/images/oyako-program/mayumin-profile.jpg" alt="まゆみん（運営者）" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08)">
       <div style="background:#DFF3F4;color:var(--coral-dark);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px">プログラムの企画発起人</div>
-      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜manapri／「どうする先生」運営者</h3>
+      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜manapri／「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」運営者</h3>
       <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">不登校家庭の当事者として、同じように悩むご家庭向けに情報発信を続けている。教育情報メディア「manapri」を立ち上げ、約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。てつなぎの事業企画・コラム運営にも携わる。発達障害支援コーチ、内閣府認証アートセラピスト、子どもアドボケイト養成講座修了。</p>
       <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
     </div>
