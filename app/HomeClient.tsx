@@ -119,7 +119,8 @@ function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeP
 // 2026-12-05、oyako-programバナー追加に合わせてバナー枚数が増えたため、
 // notebook（伴走ノート）・recruit（経験者・専門家の統合募集）は削除した。
 // ask（相談する）は2026-12-05にさらに削除。
-// 現在の順番：子どもとの関わり方プログラム→学びの場を探す→専門家専用募集。
+// gakko（学びの場を探す）はスマホ版のみ2026-12-05に削除（PC版pc-gakkoは残す、ユーザー指定）。
+// 現在の順番（スマホ）：子どもとの関わり方プログラム→専門家専用募集。
 const HERO_SLIDES: HeroSlide[] = [
   {
     // 「子どもとの関わり方3ヶ月実践プログラム」申込み訴求バナー（2026-12-05追加、
@@ -129,12 +130,6 @@ const HERO_SLIDES: HeroSlide[] = [
     href: '/oyako-program',
     src: '/assets/home_hero_oyako.jpg',
     alt: '公認心理師が伴走する、子どもとの関わり方3ヶ月実践プログラム。全6回・個別カウンセリング付き。2027年2月開講、先着6名。詳しくはこちら。',
-  },
-  {
-    id: 'gakko',
-    href: '/gakko/matome',
-    src: '/assets/home_hero_gakko.jpg',
-    alt: 'お子さんに合う、学びの場を探そう。フリースクール・学びの多様化学校・通信制高校などをまとめて検索。学びの場を探してみる。',
   },
   {
     // 専門家専用のバナー（2026-11-03追加）。PC版（PC_HERO_SLIDESの'pc-expert'）と
