@@ -519,7 +519,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           <span style="color: var(--mute); white-space: nowrap">日程</span><span>2027年2月14日（日）・2月28日（日）・3月14日（日）・3月28日（日）・4月11日（日）・4月25日（日）　全6回、各回21:00〜</span>
           <span style="color: var(--mute); white-space: nowrap">開催方法</span><span>オンライン</span>
           <span style="color: var(--mute); white-space: nowrap">早期割引</span><span>2026年12月31日（木）までのお申込みで¥3,000引き（¥66,800）</span>
-          <span style="color: var(--mute); white-space: nowrap">申込締切</span><span>2027年1月31日（日）※先着６名に達し次第、締切日前でも受付を終了します</span>
+          <span style="color: var(--mute); white-space: nowrap">申込締切</span><span>2027年1月31日（日）</span>
           <span style="color: var(--mute); white-space: nowrap">お支払い方法</span><span>お申込み後ご案内します</span>
         </div>
         <div style="flex:1 1 220px;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--peach);border-radius:14px;padding:28px">
