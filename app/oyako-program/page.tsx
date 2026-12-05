@@ -240,7 +240,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           </svg>
           <div style="font-size:13px;font-weight:600;color:var(--coral);letter-spacing:0.04em">期間中いつでも</div>
           <h3 style="font-size:20px">オンラインコミュニティ</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0">参加者専用のオンラインコミュニティで、同じ悩みを持つ保護者同士がつながり、一人で抱え込まずに続けられる場をつくります。すぐにでも誰かとつながりたい方のため、お申込み後、コミュニティにも準備が整い次第先にご案内できます。開講（2027年2月）を待たずにご利用いただけます。</p>
+          <p style="font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0">参加者専用のオンラインコミュニティで、同じ悩みを持つ保護者同士がつながり、一人で抱え込まずに続けられる場をつくります。</p>
         </div>
       </div>
     </div>
@@ -356,32 +356,35 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           </div>
         </div>
     </div>
-    <p style="font-size:14px;line-height:1.7;color:var(--mute);margin:24px 0 0">子育て情報メディア「<a href="https://tetsunagi-p.com/" target="_blank" style="color:var(--coral)">てつなぎ</a>」にて、掲示板の声をもとにしたインタビューコラムの監修・取材対応を継続的に担当。</p>
+    <div style="display:flex;align-items:center;gap:10px;margin:24px 0 0">
+      <a href="https://tetsunagi-p.com/" target="_blank" style="flex:0 0 auto;display:block"><img src="/images/oyako-program/tetsunagi-logo.svg" alt="てつなぎ" style="height:18px;width:auto;display:block"></a>
+    </div>
+    <p style="font-size:14px;line-height:1.7;color:var(--mute);margin:8px 0 0">子育て中の本音を匿名で投稿できる掲示板サイト「<a href="https://tetsunagi-p.com/" target="_blank" style="color:var(--coral)">てつなぎ</a>」。そこに寄せられたリアルな悩みの声をテーマにしたインタビューコラムを、<a href="https://tetsunagi-p.com/author/173" target="_blank" style="color:var(--coral)">著者</a>として継続的に担当している。</p>
     <div class="slide-in tetsunagi-auto-scroll" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;margin-top:14px">
       <a href="https://tetsunagi-p.com/writing/66" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5e96e654dc4e9d9c72c802e678b06677.jpg" alt="不登校編" style="width:100%;display:block"></a>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/5f385dbe6fba5b27ca9904e53453a06c.jpg" alt="限界・追い詰められる親の心理" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/389f509d48c10af301d90e08c3f92ca7.jpg" alt="夫婦関係編" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ea490bd8178bdf6ad183e59925ea6953.jpg" alt="子どもの性被害と性教育" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/b9c7207aa46467c6b68ef85498ab0b30.jpg" alt="学校に行きたくないと言われたとき" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ec1bd3b0af876a47ebdc83a1057a5aab.jpg" alt="いじめられてる？いじめてる？" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/cf1dc8bb39221188d9276fd9e1e64e77.jpg" alt="子どものSOSサイン7選" style="width:100%;display:block"></div>
-      <div style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden"><img src="/images/oyako-program/ee6cb2be7b3c75513be6772ae7c25c0b.jpg" alt="実母がしんどい" style="width:100%;display:block"></div>
+      <a href="https://tetsunagi-p.com/writing/99" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/5f385dbe6fba5b27ca9904e53453a06c.jpg" alt="限界・追い詰められる親の心理" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/67" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/389f509d48c10af301d90e08c3f92ca7.jpg" alt="夫婦関係編" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/92" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ea490bd8178bdf6ad183e59925ea6953.jpg" alt="子どもの性被害と性教育" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/60" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/b9c7207aa46467c6b68ef85498ab0b30.jpg" alt="学校に行きたくないと言われたとき" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/87" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ec1bd3b0af876a47ebdc83a1057a5aab.jpg" alt="いじめられてる？いじめてる？" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/103" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/cf1dc8bb39221188d9276fd9e1e64e77.jpg" alt="子どものSOSサイン7選" style="width:100%;display:block"></a>
+      <a href="https://tetsunagi-p.com/writing/83" style="flex:0 0 220px;scroll-snap-align:start;border-radius:10px;overflow:hidden;display:block"><img src="/images/oyako-program/ee6cb2be7b3c75513be6772ae7c25c0b.jpg" alt="実母がしんどい" style="width:100%;display:block"></a>
     </div>
-    <p style="font-size:12px;color:var(--mute);margin-top:6px">※画像を横にスクロールすると他のコラムもご覧いただけます。リンク先が確認できた「不登校編」以外は未リンクです。</p>
+    <p style="font-size:12px;color:var(--mute);margin-top:6px">※画像を横にスクロールすると他のコラムもご覧いただけます。</p>
   </section>
 
   <!-- FOUNDER -->
   <section id="founder" style="padding:72px 24px;max-width:760px;margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:28px">
       <img src="/images/oyako-program/mayumin-profile.jpg" alt="まゆみん（運営者）" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-      <div style="background:#DFF3F4;color:var(--coral-dark);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px">プログラムを立ち上げた人</div>
-      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜「どうする先生」運営者</h3>
-      <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。教育情報メディア「manapri」も運営しながら、不登校の子育てを経験した一人の保護者として、同じ悩みを持つ家庭に向けた情報発信を続けている。</p>
+      <div style="background:#DFF3F4;color:var(--coral-dark);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px">プログラムの企画発起人</div>
+      <h3 style="font-size:18px;color:var(--ink);margin:0">まゆみん｜<a href="https://manapri.net/" target="_blank" style="color:var(--coral)">manapri</a>／「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」運営者</h3>
+      <p style="font-size:13px;line-height:1.7;color:var(--ink-soft);margin:0;max-width:520px">不登校家庭の当事者として、同じように悩むご家庭向けに情報発信を続けている。教育情報メディア「manapri」を立ち上げ、約500家庭が入学する不登校向けオンラインフリースクールの開校・運営に携わって4年目。てつなぎの事業企画・コラム運営にも携わる。発達障害支援コーチ、内閣府認証アートセラピスト、子どもアドボケイト養成講座修了。</p>
       <h2 style="font-size:clamp(20px,6vw,24px);color:var(--ink);margin:8px 0 0">このプログラムに込めた思い</h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">「<a href="https://futoko-dosuru.com/" target="_blank" style="color:var(--coral)">どうする先生</a>」は、不登校の子育てを経験した運営者が立ち上げたサービスです。今どうすればいいかわからず不安を抱え込んだり、よかれと思った対応がかえって拗らせ、自分を責めてしまったり。相談したくても病院や行政の窓口は数ヶ月待ちということも珍しくなく、そうした状況を家庭だけで抱え込まずに済む場をつくりたいと思ったのが始まりです。多くの事例を知る専門家の知識を学べば、親も冷静に子どもと向き合えるようになる、それが安心につながると考えました。</p>
-      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのため、いつでもつながれるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしました。毎回のワークショップには課題があり、学んだことを次のクラスまでにご家庭で実践できる仕組みにしているのも、知識だけで終わらせたくなかったからです。親が安心して子どもと関われることで、親子関係が良くなり、子どもも親も心穏やかに過ごせる時間が増えたらいいなと思っています。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">今どうすればいいかわからず不安を抱え込んだり、よかれと思った対応がかえって拗らせ、自分を責めてしまったり。相談したくても病院や行政の窓口は数ヶ月待ちということも珍しくなく、そうした状況を家庭だけで抱え込まずに済む場をつくりたいと思ったのが、このプログラムの始まりです。多くの事例を知る専門家の知識を学べば、親も冷静に子どもと向き合えるようになる、それが安心につながると考えました。</p>
+      <p style="font-size:15px;line-height:1.8;color:var(--ink-soft);margin:0">そのため、いつでもつながれるコミュニティと、専門家に直接相談できる個別カウンセリングをセットにしました。毎回のワークショップには課題があり、学んだことを次のクラスまでにご家庭で実践できる仕組みにしているのも、知識だけで終わらせたくなかったからです。親が安心して子どもと関われることで、親子関係が良くなり、子どもも親も心穏やかに過ごせる時間が増えたらいいなと思っています。私自身も、運営管理とコミュニティのサポートを担当し、毎回のワークショップにもフォローで参加します。</p>
       <p style="font-size:14px;color:var(--mute);text-align:right;margin:4px 0 0">X: <a href="https://x.com/manapri1" target="_blank" style="color:var(--coral)">@manapri1</a></p>
     </div>
   </section>
@@ -482,7 +485,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
       </details>
       <details style="background:var(--card);border-radius:12px;padding:20px 24px">
         <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--coral)">途中でやめることはできますか？キャンセルの場合、返金はありますか？<span class="chev">▾</span></summary>
-        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-top:10px">ご都合によるお取消・ご退会については、原則として返金はいたしかねます。なお、最少催行人数（4名）に満たず開催自体を中止する場合は、全額返金いたします。※本ポリシーは現時点の仮案です。</div>
+        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-top:10px">ご都合によるお取消・ご退会については、原則として返金はいたしかねます。なお、最少催行人数（4名）に満たず開催自体を中止する場合は、全額返金いたします。</div>
       </details>
       <details style="background:var(--card);border-radius:12px;padding:20px 24px">
         <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--coral)">欠席した場合、アーカイブ（録画）はありますか？<span class="chev">▾</span></summary>
@@ -516,7 +519,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           <span style="color: var(--mute); white-space: nowrap">日程</span><span>2027年2月14日（日）・2月28日（日）・3月14日（日）・3月28日（日）・4月11日（日）・4月25日（日）　全6回、各回21:00〜</span>
           <span style="color: var(--mute); white-space: nowrap">開催方法</span><span>オンライン</span>
           <span style="color: var(--mute); white-space: nowrap">早期割引</span><span>2026年12月31日（木）までのお申込みで¥3,000引き（¥66,800）</span>
-          <span style="color: var(--mute); white-space: nowrap">申込締切</span><span>2027年1月31日（日）※先着６名に達し次第、締切日前でも受付を終了します</span>
+          <span style="color: var(--mute); white-space: nowrap">申込締切</span><span>2027年1月31日（日）</span>
           <span style="color: var(--mute); white-space: nowrap">お支払い方法</span><span>お申込み後ご案内します</span>
         </div>
         <div style="flex:1 1 220px;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--peach);border-radius:14px;padding:28px">
@@ -542,7 +545,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
   <!-- CTA / CONTACT -->
   <section id="apply" style="padding:88px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
     <h2 style="font-size:clamp(20px,6vw,26px);max-width:600px">3ヶ月後、子どもとの関わり方が変わっている自分へ</h2>
-    <p style="font-size:15px;color:var(--mute);margin:0">お申し込みは下記フォームより。お申し込み確定後、振込先をメールでご案内します。</p>
+    <p style="font-size:15px;color:var(--mute);margin:0">お申し込みは下記フォームより。</p>
     <a href="https://forms.gle/VMunyinEv4MfTV368" target="_blank" class="btn">お申し込みフォームへ →</a>
     <div style="font-size:12px;color:var(--mute)">ご不明点は <a href="mailto:mail.manapri@gmail.com" style="color:var(--mute);text-decoration:underline">mail.manapri@gmail.com</a> までお気軽にどうぞ</div>
   </section>
