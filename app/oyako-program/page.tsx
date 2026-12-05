@@ -240,7 +240,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           </svg>
           <div style="font-size:13px;font-weight:600;color:var(--coral);letter-spacing:0.04em">期間中いつでも</div>
           <h3 style="font-size:20px">オンラインコミュニティ</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0">参加者専用のオンラインコミュニティで、同じ悩みを持つ保護者同士がつながり、一人で抱え込まずに続けられる場をつくります。すぐにでも誰かとつながりたい方のため、お申込み後、コミュニティにも準備が整い次第先にご案内できます。開講（2027年2月）を待たずにご利用いただけます。</p>
+          <p style="font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0">参加者専用のオンラインコミュニティで、同じ悩みを持つ保護者同士がつながり、一人で抱え込まずに続けられる場をつくります。</p>
         </div>
       </div>
     </div>
@@ -485,7 +485,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
       </details>
       <details style="background:var(--card);border-radius:12px;padding:20px 24px">
         <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--coral)">途中でやめることはできますか？キャンセルの場合、返金はありますか？<span class="chev">▾</span></summary>
-        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-top:10px">ご都合によるお取消・ご退会については、原則として返金はいたしかねます。なお、最少催行人数（4名）に満たず開催自体を中止する場合は、全額返金いたします。※本ポリシーは現時点の仮案です。</div>
+        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-top:10px">ご都合によるお取消・ご退会については、原則として返金はいたしかねます。なお、最少催行人数（4名）に満たず開催自体を中止する場合は、全額返金いたします。</div>
       </details>
       <details style="background:var(--card);border-radius:12px;padding:20px 24px">
         <summary style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--coral)">欠席した場合、アーカイブ（録画）はありますか？<span class="chev">▾</span></summary>
