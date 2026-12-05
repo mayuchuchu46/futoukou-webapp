@@ -25,6 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE_URL}/ask`, changeFrequency: 'monthly', priority: 0.6 },
+    // 「子どもとの関わり方3ヶ月実践プログラム」申込みLP（2026-12-05追加。
+    // ページ自体は2026-11-24公開済みだったが、sitemapへの追加が漏れていた）。
+    { url: `${SITE_URL}/oyako-program`, changeFrequency: 'weekly', priority: 0.6 },
     // 「みんなのデータ」。2026-11-08、layout.tsx追加でmetadataを持たせたのに
     // 合わせてsitemapにも追加（それまではmetadataが無くsitemapにも含めていなかった）。
     { url: `${SITE_URL}/today`, changeFrequency: 'daily', priority: 0.4 },
