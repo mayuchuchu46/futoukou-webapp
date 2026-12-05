@@ -40,6 +40,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
+  FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -505,6 +506,30 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/sodannashi" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-06追加。上の「相談先はなかった」カードと同じ調査・同じ設問の、
+              まだカード化していなかった「相談した」側の内訳。話題になりやすい
+              「フリースクール」等の民間施設の利用率（7.3%）が「学校の先生」（21.1%）
+              より低いという意外性のある数字を見せる（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>フリースクール利用、不登校経験者のうち7.3%にとどまる</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              同じ調査で「相談した」人たちの内訳（複数回答可）を見ると、最も多いのは「{FUTOUKOU_CONSULT_DESTINATIONS.items[0].item}」で{FUTOUKOU_CONSULT_DESTINATIONS.items[0].internetPercent}%。次いで「{FUTOUKOU_CONSULT_DESTINATIONS.items[1].item}」{FUTOUKOU_CONSULT_DESTINATIONS.items[1].internetPercent}%、「{FUTOUKOU_CONSULT_DESTINATIONS.items[2].item}」{FUTOUKOU_CONSULT_DESTINATIONS.items[2].internetPercent}%と続き、しばしば話題になる「{FUTOUKOU_CONSULT_DESTINATIONS.items[4].item}」は{FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent}%にとどまりました（支援団体経由の回答者が多いオンライン調査n={FUTOUKOU_CONSULT_DESTINATIONS.onlineN}では{FUTOUKOU_CONSULT_DESTINATIONS.items[4].onlinePercent}%）。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '学校の先生', value: FUTOUKOU_CONSULT_DESTINATIONS.items[0].internetPercent, unit: '%' },
+                { label: '病院・診療所', value: FUTOUKOU_CONSULT_DESTINATIONS.items[1].internetPercent, unit: '%' },
+                { label: '学校の相談員(SC等)', value: FUTOUKOU_CONSULT_DESTINATIONS.items[2].internetPercent, unit: '%' },
+                { label: '教育支援センター等', value: FUTOUKOU_CONSULT_DESTINATIONS.items[3].internetPercent, unit: '%' },
+                { label: 'フリースクール等', value: FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/minkanshisetsu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

@@ -1279,6 +1279,50 @@ export const FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT = {
   },
 } as const;
 
+// ---- 不登校経験者が当時相談した人・機関（2026-12-06追加） ----
+// 'sodannashi'・'jiki'・'kaishi'・'shienneeds'・'sotsugo'・'kikkake'カードと同じ調査
+// （文部科学省「不登校経験者等を対象とする調査（概要）」～不登校・いじめ対策等の効果的な
+// 活用の推進に向けた調査研究報告書（概要）～、誰一人取り残されない学びの保障に向けた
+// 不登校対策推進本部 第5回・参考資料3、令和7年11月6日配付）
+// https://www.mext.go.jp/content/20251106-mxt_jidou01-000045738_7.pdf
+// （1ページ目〜2ページ目、見出し「〇不登校当時に相談した機関や人（複数回答可）」）
+//
+// 'sodannashi'カード（FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT）は同じ設問のうち
+// 「なし」（誰にも相談しなかった）の割合だけを使っていたが、今回はまだカード化して
+// いなかった「相談した」人たちの内訳（各選択肢の回答率）を使う。
+//
+// 相互確認済み：このPDFを2回、別々のエージェントで独立して読み取り（1回目は本文を
+// 要約で報告、2回目は該当項目だけに絞って再確認を依頼）、さらに別の参考資料
+// （20251105-mxt_jidou01-000045730_2.pdf、同一調査の別配付版）も合わせて照合した。
+// 3回とも全10項目・インターネット調査とオンライン調査の両方で完全に同じ数値が
+// 得られた（例：「民間施設（「フリースクール」と呼ばれる場所など）」はインターネット
+// 調査7.3%・オンライン調査29.6%で3回とも一致）。自前の計算・按分は一切行わず、
+// 資料に記載された割合をそのまま定数として使用した（2026-11-10インシデントの
+// 再発防止）。
+//
+// 【注意】複数回答可のため、全項目を足しても100%にはならない（「なし」との合計も
+// 100%にならない）。オンライン調査（n=321）は支援団体・自治体経由の回答者が多く、
+// 学校の先生など各選択肢の回答率がインターネット調査より全般的に高く出る傾向があり、
+// 資料も「代表性のあるサンプルではない」と注記している。インターネット調査の回答率が
+// 高い順に掲載。
+export const FUTOUKOU_CONSULT_DESTINATIONS = {
+  surveyDate: '令和7年2〜3月（インターネット調査）／令和7年3月（オンライン調査）',
+  internetN: 18207,
+  onlineN: 321,
+  items: [
+    { item: '学校の先生（担任の先生や保健室の先生など）', internetPercent: 21.1, onlinePercent: 42.4 },
+    { item: '病院・診療所', internetPercent: 12.0, onlinePercent: 33.3 },
+    { item: '学校にいる相談員（スクールカウンセラーなど）', internetPercent: 11.0, onlinePercent: 30.2 },
+    { item: '教育支援センター（適応指導教室）・教育相談所', internetPercent: 9.7, onlinePercent: 32.7 },
+    { item: '民間施設（「フリースクール」と呼ばれる場所など）', internetPercent: 7.3, onlinePercent: 29.6 },
+    { item: '児童相談所・福祉事務所', internetPercent: 6.9, onlinePercent: 6.9 },
+    { item: '上記以外で当時の在籍校以外の心理相談・カウンセリングなどをする機関', internetPercent: 5.2, onlinePercent: 9.3 },
+    { item: '保健所・保健センター', internetPercent: 4.0, onlinePercent: 3.4 },
+    { item: 'ＳＮＳや電話相談', internetPercent: 3.1, onlinePercent: 3.1 },
+    { item: 'その他', internetPercent: 1.8, onlinePercent: 5.9 },
+  ],
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',

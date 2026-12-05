@@ -46,6 +46,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
+  FUTOUKOU_CONSULT_DESTINATIONS,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -400,6 +401,31 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       stats: [
         { label: `${FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.internet.label}（n=${FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.internet.n.toLocaleString()}）`, value: FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.internet.noConsultPercent, unit: '%' },
         { label: `${FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.online.label}（n=${FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.online.n}）`, value: FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT.online.noConsultPercent, unit: '%' },
+      ],
+    },
+  },
+  {
+    // 2026-12-06追加。'sodannashi'カード（相談先は「なかった」51.1%）と同じ調査・
+    // 同じ設問の、まだカード化していなかった「相談した」側の内訳。話題に上がることの
+    // 多い「フリースクール」等の民間施設の利用率（7.3%）が、「学校の先生」（21.1%）や
+    // 「病院・診療所」（12.0%）よりかなり低いという、意外性のある数字を見せる
+    // （出典・検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'minkanshisetsu',
+    addedAt: '2026-12-06',
+    title: 'フリースクール利用、不登校経験者のうち7.3%にとどまる',
+    headlineValue: `${FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent}%`,
+    headlineLabel: `不登校経験者（18〜59歳）が当時の相談先として「フリースクール」等の民間施設を挙げた割合（文部科学省令和7年調査、インターネット調査n=${FUTOUKOU_CONSULT_DESTINATIONS.internetN.toLocaleString()}、複数回答可）`,
+    description: `不登校を経験した人（18〜59歳）に当時相談した人・機関を聞いた文部科学省の調査（複数回答可）で、最も多かったのは「${FUTOUKOU_CONSULT_DESTINATIONS.items[0].item}」で${FUTOUKOU_CONSULT_DESTINATIONS.items[0].internetPercent}%。次いで「${FUTOUKOU_CONSULT_DESTINATIONS.items[1].item}」${FUTOUKOU_CONSULT_DESTINATIONS.items[1].internetPercent}%、「${FUTOUKOU_CONSULT_DESTINATIONS.items[2].item}」${FUTOUKOU_CONSULT_DESTINATIONS.items[2].internetPercent}%、「${FUTOUKOU_CONSULT_DESTINATIONS.items[3].item}」${FUTOUKOU_CONSULT_DESTINATIONS.items[3].internetPercent}%と続き、しばしば話題になる「${FUTOUKOU_CONSULT_DESTINATIONS.items[4].item}」は${FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent}%にとどまりました。支援団体・自治体経由の回答者が多いオンライン調査（n=${FUTOUKOU_CONSULT_DESTINATIONS.onlineN}）では${FUTOUKOU_CONSULT_DESTINATIONS.items[4].onlinePercent}%とより高く出ており、調査対象によって差があります（半数超が「相談先はなかった」と答えた割合は別カード参照）。`,
+    tweetText: `不登校を経験した人への調査で、当時の相談先は「${FUTOUKOU_CONSULT_DESTINATIONS.items[0].item}」が最多（${FUTOUKOU_CONSULT_DESTINATIONS.items[0].internetPercent}%）。話題になりやすい「フリースクール」等の利用は${FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent}%にとどまりました（文部科学省調査）。`,
+    chart: {
+      type: 'bars',
+      caption: '不登校経験者が当時相談した人・機関（上位5項目、インターネット調査、複数回答可）。',
+      stats: [
+        { label: '学校の先生', value: FUTOUKOU_CONSULT_DESTINATIONS.items[0].internetPercent, unit: '%' },
+        { label: '病院・診療所', value: FUTOUKOU_CONSULT_DESTINATIONS.items[1].internetPercent, unit: '%' },
+        { label: '学校の相談員(SC等)', value: FUTOUKOU_CONSULT_DESTINATIONS.items[2].internetPercent, unit: '%' },
+        { label: '教育支援センター等', value: FUTOUKOU_CONSULT_DESTINATIONS.items[3].internetPercent, unit: '%' },
+        { label: 'フリースクール等', value: FUTOUKOU_CONSULT_DESTINATIONS.items[4].internetPercent, unit: '%' },
       ],
     },
   },
