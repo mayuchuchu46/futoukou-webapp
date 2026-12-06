@@ -197,6 +197,24 @@ async function AccountMemberSection() {
     );
   }
 
+  // 2026-12-07、「登録済み一般ユーザーの方にも、この『また読み放題会員になる』って
+  // 表示が出てくるよ」との指摘を受けて対応。ボランティア期間中（EXPERT_VOLUNTEER_MODE）は
+  // 読み放題会員登録も実質ワンクリックで、決済を挟まない（/api/membership-checkout参照）。
+  // つまり「無料の会員登録」と「無料の読み放題会員登録」という、中身の変わらない登録が
+  // 2段階に分かれているだけで、後者をわざわざ手動で押させる意味が今は無い。そのため、
+  // ボランティア期間中は会員登録済みであれば自動的に読み放題会員も有効化し、このページを
+  // 開いた時点で済ませてしまう（本来の有料サブスクに戻した際はEXPERT_VOLUNTEER_MODEが
+  // falseになり、この自動有効化も行われなくなる）。
+  let subscriptionActive = isSubscriptionActive(member);
+  if (EXPERT_VOLUNTEER_MODE && !subscriptionActive) {
+    const supabase = getSupabaseAdmin();
+    const { error } = await supabase
+      .from('members')
+      .update({ subscription_status: 'active' })
+      .eq('id', member.id);
+    if (!error) subscriptionActive = true;
+  }
+
   return (
     <>
       <div className="account-section-label account-section-label-first">アカウント情報</div>
@@ -209,7 +227,7 @@ async function AccountMemberSection() {
 
       {!isVerifiedExpertToo && (
         <MembershipPanel
-          active={isSubscriptionActive(member)}
+          active={subscriptionActive}
           periodEnd={member.subscription_current_period_end}
           stripeConfigured={isStripeConfigured()}
           volunteerMode={EXPERT_VOLUNTEER_MODE}
