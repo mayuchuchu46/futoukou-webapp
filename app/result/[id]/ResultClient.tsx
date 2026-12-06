@@ -199,10 +199,15 @@ export default function ResultClient({ id, initialItem }: { id: string; initialI
   }
 
   useEffect(() => {
-    fetch(`/api/consultations?viewer_id=${getUid()}`)
+    // 2026-12-06修正：以前は「新着50件」の一覧を取得してその中からこのidを
+    // 探していたため、一覧の50件より古い相談だと見つからず、ログイン中の
+    // 会員・本人確認済み専門家であってもロックが外れた表示に更新されない
+    // 不具合があった（「経験者アカウントなのにみれない」との報告を受けて）。
+    // id指定で直接この1件だけを取得するようにした。
+    fetch(`/api/consultations?id=${encodeURIComponent(id)}&viewer_id=${getUid()}`)
       .then((r) => r.json())
       .then((data) => {
-        const found = (data.consultations || []).find((c: Consultation) => c.id === id);
+        const found = (data.consultations || [])[0];
         if (found) setItem(found as Consultation);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps

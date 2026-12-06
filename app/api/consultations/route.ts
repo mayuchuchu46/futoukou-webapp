@@ -10,6 +10,9 @@ import { getCurrentExpert } from '@/lib/expertAuth';
 export async function GET(req: NextRequest) {
   const category = req.nextUrl.searchParams.get('category');
   const q = req.nextUrl.searchParams.get('q');
+  // 相談詳細ページでの単発再取得用（2026-12-06追加、lib/consultations.tsのid
+  // パラメータの説明参照）。
+  const id = req.nextUrl.searchParams.get('id');
   const viewerId = req.nextUrl.searchParams.get('viewer_id');
   const authorId = req.nextUrl.searchParams.get('author_id');
   const expertAnswered = req.nextUrl.searchParams.get('expert_answered') === '1';
@@ -41,6 +44,7 @@ export async function GET(req: NextRequest) {
   const consultations = await getConsultationsList({
     category,
     q,
+    id,
     viewerId,
     authorId,
     expertAnswered,

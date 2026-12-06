@@ -108,6 +108,7 @@ export type ConsultationSort = 'new' | 'views' | 'likes';
 export async function getConsultationsList({
   category,
   q,
+  id,
   viewerId,
   authorId,
   expertAnswered,
@@ -124,6 +125,15 @@ export async function getConsultationsList({
 }: {
   category?: string | null;
   q?: string | null;
+  // 特定の1件（相談詳細ページ）だけをid指定で取得するための絞り込み
+  // （2026-12-06追加）。これまで詳細ページのロック解除判定は、クライアント側で
+  // 「新着50件」の一覧を再取得してその中からidが一致するものを探す実装だった
+  // ため、一覧の50件より古い相談（多くの相談が投稿された後に残っているもの）は
+  // 一覧に含まれず、ログイン中の会員・本人確認済み専門家であってもロックが
+  // 外れない不具合があった（「経験者アカウントなのにみれない」との報告を受けて）。
+  // idを渡した場合は、category・q・新着50件などの絞り込みを一切行わず、
+  // 指定した1件だけを対象にロック判定だけ適用する。
+  id?: string | null;
   viewerId?: string | null;
   authorId?: string | null;
   expertAnswered?: boolean;
@@ -166,23 +176,31 @@ export async function getConsultationsList({
   let query = supabase
     .from('consultations')
     .select('*, experts!expert_id(id, name, display_name, credential, experienced_school_names, online_consult_url, photo_url, bio)')
-    .eq('hidden', false)
+    .eq('hidden', false);
+
+  if (id) {
+    // 詳細ページでの単発取得（上のidパラメータの説明参照）。一覧向けの
+    // parent_id・crisis_detected除外や新着N件制限はここでは意味がないので適用しない
+    // （app/result/[id]/page.tsx自体のSSR用クエリと同じく、idだけで1件引く）。
+    query = query.eq('id', id);
+  } else {
     // AIの回答に対する「その場での返信（ラリー）」として作られた続きの相談（parent_idあり）は、
     // 他の人向けの一覧・検索には出さない（文脈がないと意味が分からない断片になる、
     // テーマ別件数が実質的な新規相談でないものまで膨らむ、等の理由。2026-10-16追加）。
     // 元の相談の詳細ページでだけ、別途まとめて表示する。
-    .is('parent_id', null);
+    query = query.is('parent_id', null);
 
-  // 希死念慮・自傷等の安全上書きが発動した相談は、一般公開の一覧・検索（ホーム・テーマ別・
-  // キーワード検索・専門家ページの「回答した相談」等）からは除外する。本人の相談履歴
-  // （authorId指定＝マイページ）では、本人が自分の過去の相談を見返せるよう従来どおり表示する
-  // （2026-10-31、決済代行会社の審査でセンシティブな内容が公開一覧に出ていた可能性を踏まえた対応。
-  // 元々「よく読まれている」ランキングからのみ除外していたが、一覧自体からも外すことにした）。
-  if (!authorId) {
-    query = query.or('crisis_detected.is.null,crisis_detected.eq.false');
+    // 希死念慮・自傷等の安全上書きが発動した相談は、一般公開の一覧・検索（ホーム・テーマ別・
+    // キーワード検索・専門家ページの「回答した相談」等）からは除外する。本人の相談履歴
+    // （authorId指定＝マイページ）では、本人が自分の過去の相談を見返せるよう従来どおり表示する
+    // （2026-10-31、決済代行会社の審査でセンシティブな内容が公開一覧に出ていた可能性を踏まえた対応。
+    // 元々「よく読まれている」ランキングからのみ除外していたが、一覧自体からも外すことにした）。
+    if (!authorId) {
+      query = query.or('crisis_detected.is.null,crisis_detected.eq.false');
+    }
+
+    query = query.limit(limit);
   }
-
-  query = query.limit(limit);
 
   // 主な並び替え軸（新着・閲覧数・参考になった数）を指定したうえで、
   // 同値が並んだ時の順序が安定するよう常にcreated_at descを副軸として追加する。
