@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import CrisisModal from './CrisisModal';
 import { CATS } from '@/lib/categories';
 
 export default function Header({
@@ -20,7 +19,6 @@ export default function Header({
   // 後にも使える位置的な役割が別にあるため、こちらは引き続きどのページでも出す。
   showBack?: boolean;
 }) {
-  const [crisisOpen, setCrisisOpen] = useState(false);
   // トップページ以外（伴走ノート・マイページ等）のスマホ表示では、「専門家監修：準備中…」
   // 「不登校のご家庭に、次の一手を。」といったトップページ向けの説明文はもう要らない、
   // という指摘を受けて追加。PC幅では引き続き全ページに表示する（2026-10-12）。
@@ -250,9 +248,15 @@ export default function Header({
           <div className="hero-sub">「どうしたらいい？」にAIと専門家が回答＆伴走</div>
         </div>
         <div className="header-right">
-          <button className="crisis-btn" onClick={() => setCrisisOpen(true)}>
-            つらいときはこちら
-          </button>
+          {/* 「つらいときはこちら」（緊急連絡先モーダル）は2026-12-07に撤去。
+              2026-11-09追加のBottomNav「相談窓口」タブ（/support）が、24時間子供
+              SOSダイヤル等の同じ連絡先に加えて児童相談所虐待対応ダイヤル「189」も
+              含めて先頭に常時表示しており、どのページからも1タップで到達できる
+              ため、ここでの入り口は実質的に重複していた（「けっこう色んな箇所に
+              置いてるから」との指摘を受けて整理）。緊急時の自動表示（相談内容から
+              希死念慮等を検知した際にCrisisModalを出す仕組み、app/kotoba・
+              app/gohoubi等）はこのHeaderとは独立しており、今回の変更の影響は
+              受けない。 */}
           <Link href="/about" className="aboutlink">
             どうする先生とは？
           </Link>
@@ -302,8 +306,6 @@ export default function Header({
           {loggedIn ? 'アカウント' : 'ログイン / 無料登録'}
         </Link>
       )}
-
-      {crisisOpen && <CrisisModal onClose={() => setCrisisOpen(false)} />}
     </div>
   );
 }
