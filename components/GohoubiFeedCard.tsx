@@ -27,7 +27,7 @@ export default function GohoubiFeedCard() {
   if (!post) return null;
 
   return (
-    <Link href="/gohoubi/voices" className="card consultation-card" style={{ background: 'var(--sub)', border: '1.5px dashed var(--main)' }}>
+    <Link href="/gohoubi/voices" className="card consultation-card" style={{ background: 'var(--sub)', border: '1.5px dashed var(--sub-border)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
         <span
           style={{

@@ -594,7 +594,7 @@ export default function HomeClient({
             {category === 'course' || category === 'school' || showExtras ? (
               <div
                 className="card home-gakko-link"
-                style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', padding: '12px 14px', border: '2px solid var(--main)', background: 'var(--sub)' }}
+                style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', padding: '12px 14px', border: '2px solid var(--sub-border)', background: 'var(--sub)' }}
               >
                 <Link href="/gakko/shindan" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'inherit' }}>
                   <span style={{ flex: 1 }}>

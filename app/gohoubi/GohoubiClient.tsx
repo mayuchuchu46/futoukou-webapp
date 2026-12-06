@@ -165,7 +165,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
         </div>
       )}
       {triedItem && triedItem.status === 'done' && (
-        <div className="card" style={{ alignItems: 'flex-start', gap: 6, marginBottom: 10, border: '2px solid var(--main)', background: 'var(--sub)' }}>
+        <div className="card" style={{ alignItems: 'flex-start', gap: 6, marginBottom: 10, border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
           <div className="qtext-main">よくできました！🎉</div>
         </div>
       )}
@@ -215,7 +215,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
       {result && !result.is_fallback && result.suggestions?.length > 0 && (
         <div ref={resultRef} style={{ scrollMarginTop: 16 }}>
           {result.encouragement && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 6, marginTop: 10, border: '2px solid var(--main)', background: 'var(--sub)' }}>
+            <div className="card" style={{ alignItems: 'flex-start', gap: 6, marginTop: 10, border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
               <div className="qtext-main">{result.encouragement}</div>
             </div>
           )}
@@ -289,7 +289,7 @@ export default function GohoubiClient({ embedded = false }: { embedded?: boolean
             );
           })()}
 
-          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--main)', background: 'var(--sub)' }}>
+          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
             <Link
               href="/ask"
               style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'inherit' }}

@@ -235,7 +235,7 @@ export default function KotobaClient() {
               もう少し具体的に（いつ言ったか、どんな様子だったか）教えていただけると、より詳しい相談ができます。
             </div>
           </div>
-          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '10px 0', border: '2px solid var(--main)', background: 'var(--sub)' }}>
+          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '10px 0', border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`子どもが「${input.trim()}」と言いました。`)}${wantExpert ? '&expert=1' : ''}`}
               style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'inherit' }}
@@ -337,7 +337,7 @@ export default function KotobaClient() {
               だったが、「専門家へ相談するの導線もあるといいかもね、もっと強化して」
               との指摘を受けて、見逃しにくいカード表示に変更した。 */}
           {result.consultation_id && wantExpert && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 6, margin: '0 0 10px', border: '2px solid var(--main)', background: 'var(--sub)' }}>
+            <div className="card" style={{ alignItems: 'flex-start', gap: 6, margin: '0 0 10px', border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
               <span
                 style={{
                   display: 'inline-block',
@@ -363,7 +363,7 @@ export default function KotobaClient() {
           {result.consultation_id && !wantExpert && (
             <ExpertCta hrefBase={`/ask?prefill=${encodeURIComponent(`子どもが「${input.trim()}」と言いました。`)}`} />
           )}
-          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--main)', background: 'var(--sub)' }}>
+          <div className="card home-gakko-link" style={{ alignItems: 'stretch', gap: 8, margin: '0 0 10px', border: '2px solid var(--sub-border)', background: 'var(--sub)' }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`子どもが「${input.trim()}」と言いました。`)}${wantExpert ? '&expert=1' : ''}`}
               style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'inherit' }}
