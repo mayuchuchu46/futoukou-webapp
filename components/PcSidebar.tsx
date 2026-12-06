@@ -192,6 +192,72 @@ export default function PcSidebar({
           側に残している。 */}
       {isDesktop && <TodayQuestionTeaser />}
 
+      {/* 掲載件数バッジ（2026-11-08追加）。2026-12-07の並び順見直しでは一度
+          「新規掲載があった時だけ変わる＝更新性が低い」として中段に置いたが、
+          「この数字のところも変わってくから」との指摘を受けて、今日の質問の
+          すぐ下（更新性の高いグループの先頭寄り）に戻した。もとはホーム本文側
+          （PC・モバイル共通）に置いていたが、「PCの数おいてるところ、サイドでも
+          いいがね」との指摘を受けてPC版はこちらに移設。幅が狭いサイド向けに
+          本文版より一回り小さい文字サイズにしている。「この数字おすと、学び場の
+          トップ行くといいリンクつけて」との指摘を受けて、カード全体を
+          /gakko/matome（学び場トップ）へのリンクにした。2026-11-08、
+          HomeClient.tsx側と同じ理由で、内訳をそれぞれの学び場タブへ直接飛べる
+          リンクに変更した（件数＋タイトル部分は引き続き/gakko/matomeへの
+          リンク）。その後「高さの幅とりすぎ」「もっとセンス良く」との指摘を受けて、
+          HomeClient.tsx側と同じ2列のミニ統計リスト（.facility-count-grid、
+          app/globals.css）に変更し、さらに「地味すぎる」との指摘を受けて
+          種類ごとにアイコン＋パステル背景色を付けた（2026-11-08）。 */}
+      <div className="card" style={{ alignItems: 'center', gap: 4, textAlign: 'center' }}>
+        <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+          <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--orange-text)', lineHeight: 1.2 }}>
+            {TOTAL_FACILITY_COUNT.toLocaleString()}件
+          </div>
+        </Link>
+        <div className="facility-count-grid" style={{ fontSize: 10 }}>
+          <Link href="/gakko?type=free" className="facility-count-item" style={{ background: 'var(--moss-bg)', color: 'var(--moss-text)' }}>
+            <span className="facility-count-item-icon">🏠</span>
+            <span className="facility-count-item-label">フリースクール</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.free}</span>
+          </Link>
+          <Link href="/gakko?type=teiji" className="facility-count-item" style={{ background: 'var(--slate-bg)', color: 'var(--slate-text)' }}>
+            <span className="facility-count-item-icon">🌙</span>
+            <span className="facility-count-item-label">定時制高校</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.teiji}</span>
+          </Link>
+          <Link href="/gakko?type=shien" className="facility-count-item" style={{ background: 'var(--teal-bg)', color: 'var(--teal-text)' }}>
+            <span className="facility-count-item-icon">🏛️</span>
+            <span className="facility-count-item-label">教育支援センター</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.shien}</span>
+          </Link>
+          <Link href="/gakko?type=tsushin" className="facility-count-item" style={{ background: 'var(--clay-bg)', color: 'var(--clay-text)' }}>
+            <span className="facility-count-item-icon">📮</span>
+            <span className="facility-count-item-label">通信制高校</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.tsushin}</span>
+          </Link>
+          <Link href="/gakko" className="facility-count-item" style={{ background: 'var(--orange-bg)', color: 'var(--orange-text)' }}>
+            <span className="facility-count-item-icon">🏫</span>
+            <span className="facility-count-item-label">学びの多様化学校</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.gakko}</span>
+          </Link>
+          <Link href="/gakko?type=alternative" className="facility-count-item" style={{ background: 'var(--lilac-bg)', color: 'var(--lilac-text)' }}>
+            <span className="facility-count-item-icon">🎨</span>
+            <span className="facility-count-item-label">オルタナティブスクール</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.alternative}</span>
+          </Link>
+          <Link href="/gakko?type=innovative" className="facility-count-item" style={{ background: 'var(--rose-bg)', color: 'var(--rose-text)' }}>
+            <span className="facility-count-item-icon">🌱</span>
+            <span className="facility-count-item-label">独自教育の私立学校</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.innovative}</span>
+          </Link>
+          <Link href="/gakko?type=online" className="facility-count-item" style={{ background: 'var(--yellow-bg)', color: 'var(--yellow-text)' }}>
+            <span className="facility-count-item-icon">💻</span>
+            <span className="facility-count-item-label">オンラインフリースクール</span>
+            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.online}</span>
+          </Link>
+        </div>
+      </div>
+
       {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加、同日中に2回移動：
           サイド最下部→掲載件数カード直後→「相談する」ボタンの直下＝サイド最上部）。
           2026-12-07、「今日の質問」をさらに上に移動したのに伴い2番目に。
@@ -284,71 +350,6 @@ export default function PcSidebar({
           取得するため、スマホで裏取得させないようisDesktopでゲートする
           （このファイル内の他のサイド専用コンポーネントと同じ方針）。 */}
       {isDesktop && <FeaturedGakkoRanking />}
-
-      {/* 掲載件数バッジ（2026-11-08追加）。学校・フリースクール等の掲載件数は
-          新規掲載があった時だけ変わる程度で、上の各コンテンツに比べると更新性は
-          低いため、2026-12-07に中段へ移動した。もとはホーム本文側（PC・モバイル
-          共通）に置いていたが、「PCの数おいてるところ、サイドでもいいがね」との
-          指摘を受けてPC版はこちらに移設。幅が狭いサイド向けに本文版より一回り
-          小さい文字サイズにしている。「この数字おすと、学び場のトップ行くといい
-          リンクつけて」との指摘を受けて、カード全体を/gakko/matome（学び場トップ）
-          へのリンクにした。2026-11-08、HomeClient.tsx側と同じ理由で、内訳を
-          それぞれの学び場タブへ直接飛べるリンクに変更した（件数＋タイトル部分は
-          引き続き/gakko/matomeへのリンク）。その後「高さの幅とりすぎ」「もっと
-          センス良く」との指摘を受けて、HomeClient.tsx側と同じ2列のミニ統計リスト
-          （.facility-count-grid、app/globals.css）に変更し、さらに「地味すぎる」
-          との指摘を受けて種類ごとにアイコン＋パステル背景色を付けた
-          （2026-11-08）。 */}
-      <div className="card" style={{ alignItems: 'center', gap: 4, textAlign: 'center' }}>
-        <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-          <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
-          <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--orange-text)', lineHeight: 1.2 }}>
-            {TOTAL_FACILITY_COUNT.toLocaleString()}件
-          </div>
-        </Link>
-        <div className="facility-count-grid" style={{ fontSize: 10 }}>
-          <Link href="/gakko?type=free" className="facility-count-item" style={{ background: 'var(--moss-bg)', color: 'var(--moss-text)' }}>
-            <span className="facility-count-item-icon">🏠</span>
-            <span className="facility-count-item-label">フリースクール</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.free}</span>
-          </Link>
-          <Link href="/gakko?type=teiji" className="facility-count-item" style={{ background: 'var(--slate-bg)', color: 'var(--slate-text)' }}>
-            <span className="facility-count-item-icon">🌙</span>
-            <span className="facility-count-item-label">定時制高校</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.teiji}</span>
-          </Link>
-          <Link href="/gakko?type=shien" className="facility-count-item" style={{ background: 'var(--teal-bg)', color: 'var(--teal-text)' }}>
-            <span className="facility-count-item-icon">🏛️</span>
-            <span className="facility-count-item-label">教育支援センター</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.shien}</span>
-          </Link>
-          <Link href="/gakko?type=tsushin" className="facility-count-item" style={{ background: 'var(--clay-bg)', color: 'var(--clay-text)' }}>
-            <span className="facility-count-item-icon">📮</span>
-            <span className="facility-count-item-label">通信制高校</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.tsushin}</span>
-          </Link>
-          <Link href="/gakko" className="facility-count-item" style={{ background: 'var(--orange-bg)', color: 'var(--orange-text)' }}>
-            <span className="facility-count-item-icon">🏫</span>
-            <span className="facility-count-item-label">学びの多様化学校</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.gakko}</span>
-          </Link>
-          <Link href="/gakko?type=alternative" className="facility-count-item" style={{ background: 'var(--lilac-bg)', color: 'var(--lilac-text)' }}>
-            <span className="facility-count-item-icon">🎨</span>
-            <span className="facility-count-item-label">オルタナティブスクール</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.alternative}</span>
-          </Link>
-          <Link href="/gakko?type=innovative" className="facility-count-item" style={{ background: 'var(--rose-bg)', color: 'var(--rose-text)' }}>
-            <span className="facility-count-item-icon">🌱</span>
-            <span className="facility-count-item-label">独自教育の私立学校</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.innovative}</span>
-          </Link>
-          <Link href="/gakko?type=online" className="facility-count-item" style={{ background: 'var(--yellow-bg)', color: 'var(--yellow-text)' }}>
-            <span className="facility-count-item-icon">💻</span>
-            <span className="facility-count-item-label">オンラインフリースクール</span>
-            <span className="facility-count-item-count">{FACILITY_COUNT_BREAKDOWN.online}</span>
-          </Link>
-        </div>
-      </div>
 
       {/* 専門家・経験者一覧。新しい専門家が登録・検証されるたびに増えるが、学校の
           掲載件数と同程度にゆったりした頻度のため、この並びに置く
