@@ -31,10 +31,13 @@ export async function POST(req: NextRequest) {
   if (member) {
     const { data: candidate } = await supabase
       .from('experts')
-      .select('id, password_hash')
+      .select('id, password_hash, verified')
       .ilike('email', member.email)
       .maybeSingle();
-    if (!candidate) {
+    // 2026-12-06追加：審査中・審査落ちの専門家・経験者アカウントは連携の対象外にする
+    // （「みせないようにしたい」との指摘を受けて、ログイン時の自動連携と同様の制限）。
+    // 本人には見つからなかった場合と同じ案内にする（審査状況自体を会員側に出さないため）。
+    if (!candidate || !candidate.verified) {
       return NextResponse.json({ error: '同じメールアドレスの専門家・経験者アカウントが見つかりませんでした' }, { status: 404 });
     }
     if (!(await bcrypt.compare(password, candidate.password_hash))) {

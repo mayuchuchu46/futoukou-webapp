@@ -47,12 +47,18 @@ export async function POST(req: NextRequest) {
   // ログインさせる。これにより、パスワードを揃えてある（または専門家登録時に
   // 自動で会員アカウントが作られた）人は、1回のログインで両方使えるようになる。
   // メールアドレスの大文字・小文字表記ゆれを吸収するためilikeで検索する。
+  // 2026-12-06追加：本人確認済み（verified）の場合のみ自動連携する。審査中・
+  // 審査落ちの専門家・経験者アカウントまで自動連携すると、会員としてログインしただけで
+  // アカウントページに「ご登録を見送らせていただくこととなりました」等の審査結果が
+  // 本人の意図に関わらず表示されてしまう不具合（「みせないようにしたい」との指摘）が
+  // あったため、未確認の間は本人が/expert/loginから明示的にログインした場合にしか
+  // 見えないようにする。
   const { data: linkedExpert } = await supabase
     .from('experts')
-    .select('id, password_hash')
+    .select('id, password_hash, verified')
     .ilike('email', email)
     .maybeSingle();
-  if (linkedExpert && (await bcrypt.compare(password, linkedExpert.password_hash))) {
+  if (linkedExpert?.verified && (await bcrypt.compare(password, linkedExpert.password_hash))) {
     res.cookies.set(EXPERT_COOKIE_NAME, linkedExpert.id, {
       httpOnly: true,
       sameSite: 'lax',

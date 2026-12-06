@@ -218,8 +218,10 @@ async function AccountLinkSection() {
   const supabase = getSupabaseAdmin();
 
   if (member) {
-    const { data: candidate } = await supabase.from('experts').select('id').ilike('email', member.email).maybeSingle();
-    if (!candidate) return null;
+    // 2026-12-06追加：審査中・審査落ちの専門家・経験者アカウントは連携案内の対象外
+    // （「みせないようにしたい」との指摘を受けて、ログイン時の自動連携と同様の制限）。
+    const { data: candidate } = await supabase.from('experts').select('id, verified').ilike('email', member.email).maybeSingle();
+    if (!candidate || !candidate.verified) return null;
     return (
       <AccountLinkForm
         description="同じメールアドレスで専門家・経験者としても登録されています。そちらのパスワードを入力すると連携でき、次回からは1回のログインで両方使えるようになります。"
