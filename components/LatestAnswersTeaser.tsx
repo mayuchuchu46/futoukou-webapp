@@ -51,7 +51,12 @@ export default function LatestAnswersTeaser({
 
   return (
     <div className={`home-experts ${className}`.trim()}>
-      <div className="home-experts-title">最新の専門家・経験者の回答</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div className="home-experts-title">最新の専門家・経験者の回答</div>
+        <Link href={moreHref} className="muted" style={{ fontSize: 12, textDecoration: 'underline', flex: '0 0 auto' }}>
+          もっと見る →
+        </Link>
+      </div>
       {items.map((item) => {
         const isSenpai = item.experts?.credential === SENPAI_CREDENTIAL;
         const answeredAt = item.expert_answered_at || item.created_at;
@@ -103,13 +108,6 @@ export default function LatestAnswersTeaser({
           </div>
         );
       })}
-      <Link
-        href={moreHref}
-        className="muted"
-        style={{ fontSize: 12, textDecoration: 'underline', marginTop: 4, display: 'inline-block' }}
-      >
-        もっと見る →
-      </Link>
     </div>
   );
 }
