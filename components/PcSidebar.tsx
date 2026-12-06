@@ -313,11 +313,12 @@ export default function PcSidebar({
           </div>
           {/* 「もっと見る」リンク（2026-10-29追加）。このコンポーネントはホーム以外の
               ページにも出るため、HomeClient.tsx側（同一ページ内でタブを直接切り替える）
-              とは違い、通常のページ遷移としてホームの閲覧数順タブへ飛ばす。 */}
+              とは違い、通常のページ遷移としてホームの閲覧数順タブへ飛ばす。
+              2026-12-07、PCサイドバー内の「もっと見る」の位置を右寄せに統一。 */}
           <Link
             href="/?sort=views"
             className="muted"
-            style={{ fontSize: 12, textDecoration: 'underline', display: 'inline-block', marginTop: 8 }}
+            style={{ fontSize: 12, textDecoration: 'underline', display: 'block', textAlign: 'right', marginTop: 8 }}
           >
             もっと見る →
           </Link>

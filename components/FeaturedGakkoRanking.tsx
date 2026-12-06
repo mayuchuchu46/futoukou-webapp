@@ -65,10 +65,11 @@ export default function FeaturedGakkoRanking() {
           </div>
         ))}
       </div>
+      {/* 2026-12-07、PCサイドバー内の「もっと見る」の位置を右寄せに統一。 */}
       <Link
         href="/gakko/ranking"
         className="muted"
-        style={{ fontSize: 12, textDecoration: 'underline', display: 'inline-block', marginTop: 8 }}
+        style={{ fontSize: 12, textDecoration: 'underline', display: 'block', textAlign: 'right', marginTop: 8 }}
       >
         もっと見る →
       </Link>
