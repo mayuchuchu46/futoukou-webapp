@@ -79,7 +79,9 @@ export default function GorokuTeaser() {
         <span
           className="qtext-clamp-2"
           style={{
-            display: 'block',
+            // 2026-12-07修正：インラインstyleのdisplay:'block'がCSSクラス側の
+            // display:-webkit-box（.qtext-clamp-2、line-clamp用）を上書きしてしまい
+            // 2行クランプが効いていなかった（GohoubiTeaser.tsxと同じ原因・同時修正）。
             fontSize: 14.5,
             fontStyle: 'italic',
             fontWeight: 600,

@@ -79,7 +79,13 @@ export default function GohoubiTeaser() {
         <span
           className={preview ? 'qtext-clamp-2' : undefined}
           style={{
-            display: 'block',
+            // 2026-12-07修正：インラインstyleのdisplay:'block'がCSSクラス側の
+            // display:-webkit-box（.qtext-clamp-2、line-clamp用）を上書きしてしまい、
+            // 2行で省略されるはずのプレビュー文言が長文のまま全部表示され、
+            // 隣（子どもの本音翻訳）の静的カードと高さが大きくズレて不格好になって
+            // いた（「ここの見せ方へん」との指摘）。プレビュー表示時はdisplayを
+            // 指定せず、クラス側のdisplay:-webkit-boxをそのまま効かせる。
+            display: preview ? undefined : 'block',
             fontSize: 11.5,
             color: 'var(--muted)',
             marginTop: 3,
