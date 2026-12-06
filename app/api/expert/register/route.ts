@@ -5,6 +5,7 @@ import { EXPERT_COOKIE_NAME } from '@/lib/expertAuth';
 import { EXPERT_LICENSE_DOC_BUCKET, MAX_LICENSE_DOC_BYTES, isAllowedLicenseDocType } from '@/lib/expertLicenseDoc';
 import { MAX_PHOTO_BYTES, isAllowedPhotoType, uploadExpertPhoto } from '@/lib/expertPhoto';
 import { CAREER_FIELD_OPTIONS, type CareerField } from '@/lib/careerFields';
+import { MEMBER_COOKIE_NAME, MEMBER_COOKIE_MAX_AGE } from '@/lib/memberAuth';
 
 // 経歴確認（2026-11-03追加）：フォームから届いたJSON文字列を検証し、許可された分野
 // （CAREER_FIELD_OPTIONS）以外や、不正な形のデータは無視する（運営による裏付け確認は
@@ -134,6 +135,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error?.message || '登録に失敗しました' }, { status: 500 });
   }
 
+  // 専門家・経験者として登録すると、同じメールアドレス・パスワードで会員（利用者）
+  // アカウントも自動で作る（2026-12-06追加、「どうする先生って2つアカウント作らないと
+  // いけないんですね」との指摘を受けて）。会員登録には資格確認等が不要なため、この
+  // 向き（専門家→会員）だけ自動作成する。既に同じメールアドレスの会員アカウントが
+  // あれば、パスワードが違う可能性があるので上書きはせず何もしない（その場合は
+  // /account/link（アカウントページの「アカウントを連携する」）から手動で連携できる）。
+  const { data: existingMember } = await supabase.from('members').select('id').ilike('email', email).maybeSingle();
+  let linkedMemberId: string | null = existingMember?.id || null;
+  if (!existingMember) {
+    const { data: newMember } = await supabase
+      .from('members')
+      .insert({ email, password_hash, name: name || null })
+      .select('id')
+      .maybeSingle();
+    linkedMemberId = newMember?.id || null;
+  }
+
   // プロフィール写真（任意）：失敗しても登録自体は継続する（あとからプロフィール編集で再アップロードできる）。
   if (photo instanceof File && photo.size > 0) {
     try {
@@ -168,6 +186,15 @@ export async function POST(req: NextRequest) {
         path: '/',
         maxAge: 60 * 60 * 24 * 90,
       });
+      if (linkedMemberId) {
+        res.cookies.set(MEMBER_COOKIE_NAME, linkedMemberId, {
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          path: '/',
+          maxAge: MEMBER_COOKIE_MAX_AGE,
+        });
+      }
       return res;
     }
 
@@ -182,5 +209,14 @@ export async function POST(req: NextRequest) {
     path: '/',
     maxAge: 60 * 60 * 24 * 90,
   });
+  if (linkedMemberId) {
+    res.cookies.set(MEMBER_COOKIE_NAME, linkedMemberId, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: MEMBER_COOKIE_MAX_AGE,
+    });
+  }
   return res;
 }

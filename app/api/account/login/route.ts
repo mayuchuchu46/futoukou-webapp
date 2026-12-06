@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { MEMBER_COOKIE_NAME, MEMBER_COOKIE_MAX_AGE } from '@/lib/memberAuth';
+import { EXPERT_COOKIE_NAME } from '@/lib/expertAuth';
 
 export async function POST(req: NextRequest) {
   const { email, password, uid } = await req.json();
@@ -38,5 +39,28 @@ export async function POST(req: NextRequest) {
     path: '/',
     maxAge: MEMBER_COOKIE_MAX_AGE,
   });
+
+  // 会員アカウントと専門家・経験者アカウントは別テーブル・別ログインだったが
+  // （2026-12-06、「どうする先生って2つアカウント作らないといけないんですね」との
+  // 指摘を受けて）、同じメールアドレスで専門家・経験者アカウントも登録されていて、
+  // かつ今回入力したパスワードがそちらとも一致する場合は、ついでにそちらにも
+  // ログインさせる。これにより、パスワードを揃えてある（または専門家登録時に
+  // 自動で会員アカウントが作られた）人は、1回のログインで両方使えるようになる。
+  // メールアドレスの大文字・小文字表記ゆれを吸収するためilikeで検索する。
+  const { data: linkedExpert } = await supabase
+    .from('experts')
+    .select('id, password_hash')
+    .ilike('email', email)
+    .maybeSingle();
+  if (linkedExpert && (await bcrypt.compare(password, linkedExpert.password_hash))) {
+    res.cookies.set(EXPERT_COOKIE_NAME, linkedExpert.id, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 90,
+    });
+  }
+
   return res;
 }

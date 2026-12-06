@@ -5,12 +5,15 @@ import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
 import PcSidebar from '@/components/PcSidebar';
 import { getCurrentMember } from '@/lib/memberAuth';
+import { getCurrentExpert } from '@/lib/expertAuth';
+import { getSupabaseAdmin } from '@/lib/supabase';
 import { isSubscriptionActive } from '@/lib/membership';
 import { EXPERT_VOLUNTEER_MODE } from '@/lib/config';
 import { isStripeConfigured } from '@/lib/stripe';
 import LogoutButton from './LogoutButton';
 import MembershipPanel from './MembershipPanel';
 import ExpertSection from './ExpertSection';
+import AccountLinkForm from './AccountLinkForm';
 
 // 登録・ログイン直後、いきなり「自分の相談を書く」はハードルが高い人も多いので、
 // まずは他の人の相談（ホームの一覧）を見てもらう方を主導線にする。
@@ -54,6 +57,14 @@ export default function AccountPage() {
               Suspenseに分けている。専門家としてログインしていない場合は何も表示しない。 */}
           <Suspense fallback={null}>
             <ExpertSection />
+          </Suspense>
+
+          {/* 会員アカウント・専門家アカウントのどちらか片方にしかログインしていない状態で、
+              同じメールアドレスでもう片方のアカウントも存在する場合に、連携フォームを出す
+              （2026-12-06追加）。両方にログイン中・どちらにもログインしていない場合は
+              何も表示しない。 */}
+          <Suspense fallback={null}>
+            <AccountLinkSection />
           </Suspense>
 
           {/* 伴走ノートを見る（旧マイページ内のリンクを移設）。 */}
@@ -193,5 +204,36 @@ async function AccountMemberSection() {
 
       <LogoutButton />
     </>
+  );
+}
+
+// 会員アカウントと専門家・経験者アカウントの連携案内（2026-12-06追加）。
+// 詳しい経緯はapp/api/account/link/route.tsのコメント参照。
+// メールアドレスの表記ゆれを吸収するためilikeで検索する（ログイン時の自動連携と同様）。
+async function AccountLinkSection() {
+  const [member, expert] = await Promise.all([getCurrentMember(), getCurrentExpert()]);
+  if (!member && !expert) return null;
+  if (member && expert) return null;
+
+  const supabase = getSupabaseAdmin();
+
+  if (member) {
+    const { data: candidate } = await supabase.from('experts').select('id').ilike('email', member.email).maybeSingle();
+    if (!candidate) return null;
+    return (
+      <AccountLinkForm
+        description="同じメールアドレスで専門家・経験者としても登録されています。そちらのパスワードを入力すると連携でき、次回からは1回のログインで両方使えるようになります。"
+        placeholder="専門家・経験者アカウントのパスワード"
+      />
+    );
+  }
+
+  const { data: candidate } = await supabase.from('members').select('id').ilike('email', expert!.email).maybeSingle();
+  if (!candidate) return null;
+  return (
+    <AccountLinkForm
+      description="同じメールアドレスで会員としても登録されています。そちらのパスワードを入力すると連携でき、次回からは1回のログインで両方使えるようになります。"
+      placeholder="会員アカウントのパスワード"
+    />
   );
 }
