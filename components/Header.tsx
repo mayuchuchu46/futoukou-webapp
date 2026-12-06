@@ -256,6 +256,18 @@ export default function Header({
           <Link href="/about" className="aboutlink">
             どうする先生とは？
           </Link>
+          {/* 専門家・経験者向けの入り口（2026-12-06追加）。会員向けの.account-tabは
+              画面右上に常時固定表示される一等地だが、専門家は会員に比べて少数派の
+              ため、同じ見た目で2つ並べると一般ユーザー（大多数）にとって選択の手間が
+              増えてしまう。一方で「専門家が増えてくるので、最初から入り口を見せて
+              おいた方がログインの機会につながるのでは」との指摘も踏まえ、.account-tab
+              （固定表示・頻繁な位置調整が必要な複雑な要素）には手を加えず、代わりに
+              この非固定の縦積みリンク群（スクロール不要で最初から見える）に小さく
+              並べる形にした。専門家としてログイン中なら、未回答バッジと同じ情報を
+              アカウントページで確認できるよう/accountへ、未ログインなら/expert/loginへ。 */}
+          <Link href={expertStatus?.loggedIn ? '/account' : '/expert/login'} className="aboutlink">
+            専門家・経験者の方はこちら
+          </Link>
         </div>
       </div>
 
