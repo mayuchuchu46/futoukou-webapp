@@ -174,28 +174,131 @@ export default function PcSidebar({
         どうする先生に相談する →
       </Link>
 
+      {/* 2026-12-07、「PCのサイドの並び順も改善してくれる？更新性の高いものを
+          上の方に持ってきておいてね」との依頼を受けて、以下の並びを全体的に
+          更新頻度（新しい中身がどれだけ頻繁に増えるか）順に並び替えた。
+          「相談する」ボタン（行動導線）とgakkoLinks（完全に静的なナビゲーション）
+          は例外として、それぞれ最上部・最下部に据え置く。それ以外は概ね：
+          今日の質問（毎日） → 最新の回答 → 語録・ご褒美の最新投稿プレビュー →
+          よく読まれている相談・専門家回答件数・注目の学び場（いずれも閲覧数や
+          投稿数に応じて変わる）→ 掲載件数・専門家一覧（たまにしか変わらない）→
+          自分の地域登録・各種誘導バナー（中身が変わらない静的なカード）→
+          広告バナー・タグ一覧、の順。 */}
+
+      {/* 「今日の質問」。毎日内容が変わる＝最も更新性が高いコンテンツの一つのため、
+          最上部に移動した（2026-12-07）。以前はホーム左カラム上部にあったが、
+          PC（960px以上）ではこの右コラムに移動していた（2026-10-16、「今日の質問は
+          右コラムの中においてみて」との指摘を受けて）。モバイルではHomeClient.tsx
+          側に残している。 */}
+      {isDesktop && <TodayQuestionTeaser />}
+
       {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加、同日中に2回移動：
-          サイド最下部→掲載件数カード直後→ここ、「相談する」ボタンの直下＝サイド
-          最上部）。直後のExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは
+          サイド最下部→掲載件数カード直後→「相談する」ボタンの直下＝サイド最上部）。
+          2026-12-07、「今日の質問」をさらに上に移動したのに伴い2番目に。
+          直後のExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは
           別物で、実際についた回答そのものを新しい順に見せる。「せっかく回答して
-          もらったのに埋もれさせたくない」という目的の機能のため、サイドの一番上
-          （常にスクロールせず見える位置）に置いた。モバイル側はHomeClient.tsxに
+          もらったのに埋もれさせたくない」という目的の機能のため、サイドの上の方
+          （常にスクロールせず見える位置）に置いている。モバイル側はHomeClient.tsxに
           同じコンポーネントを設置している。 */}
       {!hideExperts && <LatestAnswersTeaser className="home-experts-side" />}
 
-      {/* 掲載件数バッジ（2026-11-08追加）。もとはホーム本文側（PC・モバイル共通）に
-          置いていたが、「PCの数おいてるところ、サイドでもいいがね」との指摘を受けて
-          PC版はこちらに移設。幅が狭いサイド向けに本文版より一回り小さい文字サイズに
-          している。「この数字おすと、学び場のトップ行くといいリンクつけて」との
-          指摘を受けて、カード全体を/gakko/matome（学び場トップ）へのリンクにした。
-          当初はgakkoLinksの直前（サイド最下部）に置いていたが、「上の方において」
-          との指摘を受けて、スクロールせず見える「相談する」ボタン直下に移動した。
-          2026-11-08、HomeClient.tsx側と同じ理由で、内訳をそれぞれの学び場タブへ
-          直接飛べるリンクに変更した（件数＋タイトル部分は引き続き/gakko/matomeへの
-          リンク）。その後「高さの幅とりすぎ」「もっとセンス良く」との指摘を受けて、
-          HomeClient.tsx側と同じ2列のミニ統計リスト（.facility-count-grid、
-          app/globals.css）に変更し、さらに「地味すぎる」との指摘を受けて
-          種類ごとにアイコン＋パステル背景色を付けた（2026-11-08）。 */}
+      {/* 「どうする先生語録」の誘導バナー（2026-11-29追加）。最新の語録1件を
+          プレビュー表示するため（/api/goroku/latest）、新しい語録が追加される
+          たびに中身が変わる＝更新性が高い（2026-12-07、上位に移動）。子どもの
+          本音翻訳・親のご褒美クラブと同じPC／モバイル出し分けパターン。本文側
+          （app/HomeClient.tsx）はモバイル専用（.home-goroku-mobile）にした。 */}
+      {isDesktop && (
+        <div className="home-goroku-side">
+          <GorokuTeaser />
+        </div>
+      )}
+
+      {/* 「親のご褒美クラブ」の誘導バナー。GorokuTeaserと同様、「みんなのご褒美」の
+          最新1件をプレビュー表示するため更新性が高い（2026-12-07、上位に移動）。
+          以前はホーム本文（.home-main-col）にPC・モバイル共通で出していたが、
+          「PCはこの２つはサイドにおくのでいいかも」との指摘を受けてこちらに移動。
+          本文側（app/HomeClient.tsx）はモバイル専用（.home-kotoba-mobile）にした。 */}
+      {isDesktop && (
+        <div className="home-gohoubi-side">
+          <GohoubiTeaser />
+        </div>
+      )}
+
+      {ranking.length >= 3 && (
+        <div className="ranking home-ranking">
+          {/* 「よく読まれている相談」。閲覧数という日々動く数値に基づくランキングで
+              更新性が高いため、2026-12-07に上位へ移動した。
+              タイトル文字（緑字）自体も押せるように（2026-10-29、「緑の字おしても
+              いけるといいかも」との指摘を受けて）。HomeClient.tsx側と違いこのコンポーネントは
+              ホーム以外のページにも出るため、タブ切り替えではなく通常のページ遷移にする。
+              2026-11-29、ホームでもこのPcSidebar内蔵版を表示するようにした
+              （HomeClient.tsx側のhideRankingを撤去）。 */}
+          <Link href="/?sort=views" className="ranking-title" style={{ display: 'block', textDecoration: 'none' }}>
+            よく読まれている相談
+          </Link>
+          <div className="rank-list">
+            {ranking.map((item, i) => (
+              <div key={item.id} className="rank-item" role="button" tabIndex={0} onClick={() => router.push(`/result/${item.id}`)}>
+                <span className="rank-num">{i + 1}</span>
+                <span className="rank-q">{item.question.slice(0, 28)}{item.question.length > 28 ? '…' : ''}</span>
+                <span className="rank-views"><EyeIcon /> {item.views || 0}</span>
+              </div>
+            ))}
+          </div>
+          {/* 「もっと見る」リンク（2026-10-29追加）。このコンポーネントはホーム以外の
+              ページにも出るため、HomeClient.tsx側（同一ページ内でタブを直接切り替える）
+              とは違い、通常のページ遷移としてホームの閲覧数順タブへ飛ばす。 */}
+          <Link
+            href="/?sort=views"
+            className="muted"
+            style={{ fontSize: 12, textDecoration: 'underline', display: 'inline-block', marginTop: 8 }}
+          >
+            もっと見る →
+          </Link>
+        </div>
+      )}
+
+      {/* 「専門家が回答した相談」。件数が新しい回答のたびに増える更新性の高い表示
+          のため、2026-12-07に上位へ移動した。以前はホーム画面の一番上（2カラムの
+          外）に全幅で表示していたが、PC（960px以上）ではこちらの右コラムに出すよう
+          変更した（2026-10-15、「専門家が回答した相談の箇所は右コラムに配置して」
+          との指摘を受けて）。expertCountはホーム（app/HomeClient.tsx）からのみ
+          渡され、他ページのPcSidebarでは渡されない（undefinedなら非表示）。 */}
+      {typeof expertCount === 'number' && (
+        <div className="expertbanner" role="button" tabIndex={0} onClick={() => router.push('/expertlist')} style={{ cursor: 'pointer' }}>
+          <Image src="/assets/icon_lock.png" alt="" className="expertbanner-icon" width={22} height={22} />
+          <div className="expertbanner-body">
+            <div className="expertbanner-title">専門家が回答した相談{expertCount ? `（${expertCount}件）` : ''}</div>
+            <div className="expertbanner-desc">専門家（公認心理師など）本人が直接回答。読み放題会員限定</div>
+          </div>
+          <span className="expertbanner-cta">›</span>
+        </div>
+      )}
+
+      {/* 「注目の学び場」ランキング（2026-11-29追加）。直近の相談で話題になった件数
+          に基づくため、新しい相談が増えるたびに中身が変わりうる＝更新性が高い
+          （2026-12-07、上位へ移動）。以前はHomeClient.tsx本文側（PC・モバイル共通）
+          にのみ出していたが、「PCのTOPで注目の学び場と、よく読まれてる相談は、
+          サイドに移して」との指摘を受けてこちらに移動。本文側はモバイル専用
+          （.home-featuredgakko-mobile）にした。このコンポーネントは自前でAPIから
+          取得するため、スマホで裏取得させないようisDesktopでゲートする
+          （このファイル内の他のサイド専用コンポーネントと同じ方針）。 */}
+      {isDesktop && <FeaturedGakkoRanking />}
+
+      {/* 掲載件数バッジ（2026-11-08追加）。学校・フリースクール等の掲載件数は
+          新規掲載があった時だけ変わる程度で、上の各コンテンツに比べると更新性は
+          低いため、2026-12-07に中段へ移動した。もとはホーム本文側（PC・モバイル
+          共通）に置いていたが、「PCの数おいてるところ、サイドでもいいがね」との
+          指摘を受けてPC版はこちらに移設。幅が狭いサイド向けに本文版より一回り
+          小さい文字サイズにしている。「この数字おすと、学び場のトップ行くといい
+          リンクつけて」との指摘を受けて、カード全体を/gakko/matome（学び場トップ）
+          へのリンクにした。2026-11-08、HomeClient.tsx側と同じ理由で、内訳を
+          それぞれの学び場タブへ直接飛べるリンクに変更した（件数＋タイトル部分は
+          引き続き/gakko/matomeへのリンク）。その後「高さの幅とりすぎ」「もっと
+          センス良く」との指摘を受けて、HomeClient.tsx側と同じ2列のミニ統計リスト
+          （.facility-count-grid、app/globals.css）に変更し、さらに「地味すぎる」
+          との指摘を受けて種類ごとにアイコン＋パステル背景色を付けた
+          （2026-11-08）。 */}
       <div className="card" style={{ alignItems: 'center', gap: 4, textAlign: 'center' }}>
         <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
           <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
@@ -247,83 +350,49 @@ export default function PcSidebar({
         </div>
       </div>
 
-      {/* 「自分の地域登録」カード。以前はホーム本文（.home-main-col）に
-          PC・モバイル共通で出していたが、PCでは本文の相談一覧を押し下げてしまう
-          との指摘（2026-11-03）を受けて、他の専門家一覧・見守り力診断と同じ
-          パターンでこちらの右コラムに移動した。本文側（HomeClient.tsx）は
-          モバイル専用（.home-myregion-mobile）にしてある。
-          2026-11-09、「お住まいの地域を登録するの箇所は、全国の不登校の進路
-          選択肢を掲載／2,148件の箇所の下に配置して」との指摘を受けて、
-          以前の位置（gakkoLinksの直前、サイド最下部）から掲載件数カードの
-          直後（サイド最上部寄り）に移動した。
-          localStorageのみの読み出しでAPIを叩かないため、isDesktopでの
-          ゲーティングは必須ではないが、他のサイド専用コンポーネントとの
-          一貫性のため揃えておく。 */}
+      {/* 専門家・経験者一覧。新しい専門家が登録・検証されるたびに増えるが、学校の
+          掲載件数と同程度にゆったりした頻度のため、この並びに置く
+          （2026-12-07、並び順の全体見直しに伴い移動）。 */}
+      {!hideExperts && <ExpertsTeaser experts={experts} senpai={senpai} className="home-experts-side" />}
+
+      {/* 「自分の地域登録」カード。ユーザー自身の設定であり、サイト側のコンテンツが
+          更新されるわけではないため、2026-12-07の並び順見直しでは更新性の低い
+          グループへ移動した。以前はホーム本文（.home-main-col）にPC・モバイル共通で
+          出していたが、PCでは本文の相談一覧を押し下げてしまうとの指摘（2026-11-03）
+          を受けて、他の専門家一覧・見守り力診断と同じパターンでこちらの右コラムに
+          移動した。本文側（HomeClient.tsx）はモバイル専用（.home-myregion-mobile）
+          にしてある。localStorageのみの読み出しでAPIを叩かないため、isDesktopでの
+          ゲーティングは必須ではないが、他のサイド専用コンポーネントとの一貫性の
+          ため揃えておく。 */}
       {isDesktop && (
         <div className="home-myregion-side">
           <MyRegionCard />
         </div>
       )}
 
-      {/* 「今日の質問」。以前はホーム左カラム上部にあったが、PC（960px以上）では
-          この右コラムに移動した（2026-10-16、「今日の質問は右コラムの中においてみて」
-          との指摘を受けて）。モバイルではHomeClient.tsx側に残している。 */}
-      {isDesktop && <TodayQuestionTeaser />}
-
-      {/* 「データで見る不登校」バナーは、2026-11-10に「ニュースの横に2つ並べられない？
-          毎日変わるから更新性高いし」との指摘を受けて、こちらのPCサイドから
-          ホーム本文（app/HomeClient.tsx）側に移動し、PCでは「不登校に関する最新
-          ニュース」バナーと横並び（2カラム）で表示するようにした（.home-news-data-row、
-          app/globals.css）。モバイルは引き続き本文側で単独スタック表示。 */}
-      {/* 「子どもの本音翻訳」の誘導バナー（2026-11-09）。
-          以前はホーム本文（.home-main-col）にPC・モバイル共通で出していたが、
-          「PCはこの２つはサイドにおくのでいいかも」との指摘を受けてこちらに移動。
-          本文側（app/HomeClient.tsx）はモバイル専用（.home-kotoba-mobile）にした。
-          他の見守り力診断・自分の地域登録と同じPC／モバイル出し分けパターン。 */}
+      {/* 「子どもの本音翻訳」の誘導バナー。中身が変わらない静的なCTAバナーのため、
+          2026-12-07の並び順見直しで更新性の低いグループへ移動した（最新投稿を
+          プレビュー表示するGorokuTeaser・GohoubiTeaserとは異なり、こちらは
+          常に同じ説明文）。以前はホーム本文（.home-main-col）にPC・モバイル共通で
+          出していたが、「PCはこの２つはサイドにおくのでいいかも」との指摘を受けて
+          こちらに移動。本文側（app/HomeClient.tsx）はモバイル専用
+          （.home-kotoba-mobile）にした。 */}
       {isDesktop && (
         <div className="home-kotoba-side">
           <KotobaTeaser />
         </div>
       )}
-      {isDesktop && (
-        <div className="home-gohoubi-side">
-          <GohoubiTeaser />
-        </div>
-      )}
-
-      {/* 「どうする先生語録」の誘導バナー（2026-11-29追加）。子どもの本音翻訳・
-          親のご褒美クラブと同じPC／モバイル出し分けパターン。本文側
-          （app/HomeClient.tsx）はモバイル専用（.home-goroku-mobile）にした。 */}
-      {isDesktop && (
-        <div className="home-goroku-side">
-          <GorokuTeaser />
-        </div>
-      )}
 
       {/* 拡散をメインに置いた「見守り力タイプ診断」への誘導バナー（2026-11-01追加）。
-          以前はHomeClient.tsx本文側（PC・モバイル共通）にのみ出していたが、
-          「PCはサイドバナーに置いて」との指摘を受けてこちらに移動。本文側は
-          モバイル専用（.home-mimamori-mobile）にした。このコンポーネントは
-          ホーム以外のページのPcSidebarにも出る（他の導線と同様の扱い）。 */}
+          静的な画像バナーで中身が変わらないため、2026-12-07の並び順見直しで
+          更新性の低いグループへ移動した。以前はHomeClient.tsx本文側（PC・モバイル
+          共通）にのみ出していたが、「PCはサイドバナーに置いて」との指摘を受けて
+          こちらに移動。本文側はモバイル専用（.home-mimamori-mobile）にした。
+          このコンポーネントはホーム以外のページのPcSidebarにも出る（他の導線と
+          同様の扱い）。 */}
       {isDesktop && (
         <div className="home-mimamori-side">
           <MimamoriShindanTeaser />
-        </div>
-      )}
-
-      {/* 「専門家が回答した相談」。以前はホーム画面の一番上（2カラムの外）に
-          全幅で表示していたが、PC（960px以上）ではこちらの右コラムに出すよう
-          変更した（2026-10-15、「専門家が回答した相談の箇所は右コラムに配置して」
-          との指摘を受けて）。expertCountはホーム（app/HomeClient.tsx）からのみ
-          渡され、他ページのPcSidebarでは渡されない（undefinedなら非表示）。 */}
-      {typeof expertCount === 'number' && (
-        <div className="expertbanner" role="button" tabIndex={0} onClick={() => router.push('/expertlist')} style={{ cursor: 'pointer' }}>
-          <Image src="/assets/icon_lock.png" alt="" className="expertbanner-icon" width={22} height={22} />
-          <div className="expertbanner-body">
-            <div className="expertbanner-title">専門家が回答した相談{expertCount ? `（${expertCount}件）` : ''}</div>
-            <div className="expertbanner-desc">専門家（公認心理師など）本人が直接回答。読み放題会員限定</div>
-          </div>
-          <span className="expertbanner-cta">›</span>
         </div>
       )}
 
@@ -333,60 +402,22 @@ export default function PcSidebar({
               next/imageを使うにはnext.config.tsのimages.remotePatternsに
               そのホストを登録する必要がある（未設定だと実行時エラーになる）。
               2026-11-08、他のアイコン（ローカルファイル）をnext/image化した際に、
-              設定変更が必要なこの画像だけは安全のため対象外にした。 */}
+              設定変更が必要なこの画像だけは安全のため対象外にした。管理画面から
+              設定・差し替える頻度もまちまちなため、2026-12-07の並び順見直しでは
+              下の方のグループに置いた。 */}
           <img src={banner!.image_url} alt={banner!.alt_text} />
         </a>
       )}
 
-      {/* 「注目の学び場」ランキング（2026-11-29追加）。以前はHomeClient.tsx本文側
-          （PC・モバイル共通）にのみ出していたが、「PCのTOPで注目の学び場と、よく
-          読まれてる相談は、サイドに移して」との指摘を受けてこちらに移動。本文側は
-          モバイル専用（.home-featuredgakko-mobile）にした。このコンポーネントは
-          自前でAPIから取得するため、スマホで裏取得させないようisDesktopでゲートする
-          （このファイル内の他のサイド専用コンポーネントと同じ方針）。 */}
-      {isDesktop && <FeaturedGakkoRanking />}
-
-      {ranking.length >= 3 && (
-        <div className="ranking home-ranking">
-          {/* タイトル文字（緑字）自体も押せるように（2026-10-29、「緑の字おしても
-              いけるといいかも」との指摘を受けて）。HomeClient.tsx側と違いこのコンポーネントは
-              ホーム以外のページにも出るため、タブ切り替えではなく通常のページ遷移にする。
-              2026-11-29、ホームでもこのPcSidebar内蔵版を表示するようにした
-              （HomeClient.tsx側のhideRankingを撤去）。 */}
-          <Link href="/?sort=views" className="ranking-title" style={{ display: 'block', textDecoration: 'none' }}>
-            よく読まれている相談
-          </Link>
-          <div className="rank-list">
-            {ranking.map((item, i) => (
-              <div key={item.id} className="rank-item" role="button" tabIndex={0} onClick={() => router.push(`/result/${item.id}`)}>
-                <span className="rank-num">{i + 1}</span>
-                <span className="rank-q">{item.question.slice(0, 28)}{item.question.length > 28 ? '…' : ''}</span>
-                <span className="rank-views"><EyeIcon /> {item.views || 0}</span>
-              </div>
-            ))}
-          </div>
-          {/* 「もっと見る」リンク（2026-10-29追加）。このコンポーネントはホーム以外の
-              ページにも出るため、HomeClient.tsx側（同一ページ内でタブを直接切り替える）
-              とは違い、通常のページ遷移としてホームの閲覧数順タブへ飛ばす。 */}
-          <Link
-            href="/?sort=views"
-            className="muted"
-            style={{ fontSize: 12, textDecoration: 'underline', display: 'inline-block', marginTop: 8 }}
-          >
-            もっと見る →
-          </Link>
-        </div>
-      )}
-
       {/* TagChips自体が内部でAPIを叩くため、isDesktopがtrueになるまで
-          マウントしない（スマホで見えないのに裏でfetchするのを防ぐ）。 */}
+          マウントしない（スマホで見えないのに裏でfetchするのを防ぐ）。固定の
+          テーマ一覧で中身がほぼ変わらないナビゲーションのため、gakkoLinksの
+          直前に置く（2026-12-07）。 */}
       {isDesktop && (
         <div className="home-tags">
           <TagChips title="気になるテーマから探す" />
         </div>
       )}
-
-      {!hideExperts && <ExpertsTeaser experts={experts} senpai={senpai} className="home-experts-side" />}
 
       {gakkoLinks}
     </div>
