@@ -47,6 +47,7 @@ import {
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
+  FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -851,6 +852,27 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '私立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.private, unit: '%' },
         { label: '株式会社立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.corporate, unit: '%' },
         { label: '全体', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total, unit: '%' },
+      ],
+    },
+  },
+  {
+    // 2026-12-07追加。'yosan'カード（令和7年度予算を使った人数比の独自試算）、
+    // 'shienin'カード（「校内教育支援センター支援員の配置」1事業の予算推移）とは別に、
+    // 不登校対策（COCOLOプラン関連）予算「全体の総額」が令和9年度要求でいくらに
+    // なったかを見せるカード（出典・検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'gaisanyousei',
+    addedAt: '2026-12-07',
+    title: '不登校対策予算、来年度は125億円を要求',
+    headlineValue: `${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku}億円`,
+    headlineLabel: `不登校対策（COCOLOプラン関連）予算の${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label}・要望額（${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label}の${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku}億円から+${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increaseOku}億円）`,
+    description: `文部科学省は、不登校対策（COCOLOプラン関連）予算の${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label}・要望額として${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku}億円を示しました。${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label}の${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku}億円から+${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increaseOku}億円（約${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increasePercent}%増）の要求です。同じ資料には「不登校児童生徒は、小・中・高で${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.futoukouCountContextText}にのぼり、過去最多の状況」とも記載されており、過去最多が続く中での増額要求となっています。${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku}億円はあくまで令和9年度の「要求・要望額」であり、今後の予算編成・国会審議を経て変動する可能性がある未確定の金額です。`,
+    tweetText: `不登校対策（COCOLOプラン関連）予算、来年度（令和9年度）の要求・要望額は${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku}億円。今年度の${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku}億円から+${FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increaseOku}億円の増額要求です（まだ未確定）。`,
+    chart: {
+      type: 'bars',
+      caption: '不登校対策（COCOLOプラン関連）予算の総額。令和9年度は概算要求（未確定）。',
+      stats: [
+        { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku, unit: '億円' },
+        { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku, unit: '億円' },
       ],
     },
   },

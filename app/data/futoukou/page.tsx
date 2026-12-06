@@ -29,6 +29,7 @@ import {
   FUTOUKOU_ABSENCE_START_GRADE,
   FUTOUKOU_NO_PROFESSIONAL_SUPPORT_TEACHER_CONTACT,
   FUTOUKOU_SCHOOL_SUPPORT_STAFF_BUDGET,
+  FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
   FUTOUKOU_SC_SSW_DEPLOYMENT,
   FUTOUKOU_LEARNING_OUTCOME_REFLECTED,
   FUTOUKOU_SUPPORT_NEEDS,
@@ -732,6 +733,29 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/shienin" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：不登校対策（COCOLOプラン関連）予算全体の令和9年度要求・要望額
+              （2026-12-07追加）。'yosan'・'shienin'とは別に、予算「総額」の年度比較を
+              見せるカード（出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。
+              令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>不登校対策予算、来年度は125億円を要求</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              不登校対策（COCOLOプラン関連）予算の{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label}・要望額は{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku}億円。{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label}の{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku}億円から+{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increaseOku}億円（約{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.increasePercent}%増）の要求で、同じ資料には「不登校児童生徒は、小・中・高で{FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.futoukouCountContextText}にのぼり、過去最多の状況」とも記載されています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku, unit: '億円' },
+                { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku, unit: '億円' },
+              ]}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/gaisanyousei" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
