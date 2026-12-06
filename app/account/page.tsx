@@ -32,29 +32,26 @@ export default function AccountPage() {
         <div className="page-main">
           <h1 className="pagetitle">アカウント</h1>
 
-          {/* 自分が投稿した相談一覧（旧マイページ）。以前はここに直接一覧を展開していたが、
-              アカウントページが縦長になりすぎるため、「別ページに飛ばして見れるのがいい」
-              との要望を受けて専用ページ（/account/mine）に分離した（2026-11-01）。 */}
-          <Link href="/account/mine" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <span>自分が書いた質問・回答を見る</span>
-            <span className="muted">›</span>
-          </Link>
+          {/* 2026-12-07、アカウントページ全体のUI見直し（「全体的に、アカウントページの
+              UIを見直してない、プロ目線で改善して」との依頼）。それまでは「自分が書いた
+              質問・回答を見る」リンクが一番上、ログイン状態の表示がその下という順だったが、
+              「このページが誰の・何のページか」を最初に示すログイン状態（本人情報）を
+              一番上に、以降は役割ごとに.account-section-labelの見出しで区切って並べる
+              構成に変更した。Cache Componentsの制約上cookies()を読むコンポーネントは
+              Suspense配下に置く必要がある（詳細は各コンポーネントのコメント参照）ため、
+              出し分けが必要な見出し（専門家セクションの見出し等）は各コンポーネント内部に
+              持たせている。 */}
 
-          {/* Cache Componentsではcookies()を読むコンポーネントをSuspense配下に置かないと、
-              レンダリング結果がCDNの共有キャッシュに乗ってしまい、別のログイン状態の訪問者にも
-              直前にアクセスした人のメールアドレス等がそのまま配信される（instant=falseだけでは防げない）。
-              ただし、以前はHeader・BottomNav（ページ全体の外枠）までこのSuspenseの内側に
-              含めてしまっていたため、再サスペンド時にfallback（何も表示しない）へ一瞬切り替わると
-              ヘッダーごと画面から消える現象が起きていた（2026-10-18、トップページ・/askで起きていた
-              のと同じ原因。「別ページに移動するとヘッダーが消える」との報告を受けて、ここも外枠を
-              Suspenseの外に出し、cookies()を読む本文側だけに影響範囲を絞った）。 */}
+          {/* ログイン状態（本人情報）・読み放題会員の案内。このページの主役なので最上部に置く。 */}
           <Suspense fallback={null}>
             <AccountMemberSection />
           </Suspense>
 
           {/* 専門家・経験者としての管理内容（旧/expert/dashboard）。専門家としての
               ログインは会員ログインとは別のcookieのため、AccountMemberSectionとは別の
-              Suspenseに分けている。専門家としてログインしていない場合は何も表示しない。 */}
+              Suspenseに分けている。専門家としてログインしていない場合は何も表示しない。
+              見出し（「専門家・経験者として」）はExpertSection内部で、expertの有無が
+              わかった上で出す。 */}
           <Suspense fallback={null}>
             <ExpertSection />
           </Suspense>
@@ -67,7 +64,14 @@ export default function AccountPage() {
             <AccountLinkSection />
           </Suspense>
 
-          {/* 伴走ノートを見る（旧マイページ内のリンクを移設）。 */}
+          {/* 「自分の投稿・記録」をまとめたグループ。以前は「自分が書いた質問・回答を見る」
+              だけがページ最上部に独立して置かれ、伴走ノートは下の方の雑多なリンク群に
+              紛れていたため、同じ性質の2つをひとまとめにした（2026-12-07）。 */}
+          <div className="account-section-label">マイコンテンツ</div>
+          <Link href="/account/mine" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <span>自分が書いた質問・回答を見る</span>
+            <span className="muted">›</span>
+          </Link>
           <Link href="/notebook" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Image src="/assets/icon_book.png" alt="" width={20} height={20} style={{ objectFit: 'contain' }} />
@@ -76,6 +80,8 @@ export default function AccountPage() {
             <span className="muted">›</span>
           </Link>
 
+          {/* サイト内の他のページへの導線をまとめたグループ（2026-12-07）。 */}
+          <div className="account-section-label">サイトを見る</div>
           <Link href="/about" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <span>どうする先生について</span>
             <span className="muted">›</span>
@@ -90,16 +96,19 @@ export default function AccountPage() {
             <span>お気に入りの学校・フリースクール</span>
             <span className="muted">›</span>
           </Link>
-          <Link href="/expert/login" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <span>専門家として登録・ログイン</span>
-            <span className="muted">›</span>
-          </Link>
+          {/* 「専門家として登録・ログイン」は、既に専門家・経験者として登録済み
+              （審査中・却下も含む）の人には不要かつ紛らわしいため、未登録の人にだけ出す
+              （2026-12-07、account-tab等で見つかった同種の重複表示の指摘を踏まえ、
+              ここも合わせて点検して対応）。cookies()を読むのでSuspense配下に分離。 */}
+          <Suspense fallback={null}>
+            <ExpertRegisterCta />
+          </Suspense>
 
           {/* 利用規約・プライバシーポリシー等は、サイト全体のフッターの代わりとして
               ここ（アカウントページ、旧マイページ）にまとめている。BottomNavから常に
               一タップで来られるため、ボトムナビ型アプリとしてはこの位置が実質的な
               フッターの役割を果たす（2026-10-13、まとめて見出しを付けた）。 */}
-          <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>規約・ポリシー</div>
+          <div className="account-section-label">規約・ポリシー</div>
           <Link href="/terms" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <span>利用規約・免責事項</span>
             <span className="muted">›</span>
@@ -138,6 +147,20 @@ export default function AccountPage() {
   );
 }
 
+// 「専門家として登録・ログイン」の案内カード。既に専門家・経験者アカウントを
+// 持っている（cookieがある）場合は、審査状況に関わらずExpertSection側で
+// 案内済みのため出さない（2026-12-07追加）。
+async function ExpertRegisterCta() {
+  const expert = await getCurrentExpert();
+  if (expert) return null;
+  return (
+    <Link href="/expert/login" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <span>専門家として登録・ログイン</span>
+      <span className="muted">›</span>
+    </Link>
+  );
+}
+
 // ログイン必須の会員機能（読み放題会員登録・専門家相談チケット・お子さんのプロフィール・
 // ログアウト）。未ログインの場合はログイン・新規登録への案内カードを出す（以前はページ全体を
 // /account/loginへredirectしていたが、マイページ統合により未ログインでも上の投稿一覧等は
@@ -154,25 +177,29 @@ async function AccountMemberSection() {
 
   if (!member) {
     return (
-      <div className="card" style={{ gap: 10, alignItems: 'flex-start' }}>
-        <div style={{ fontWeight: 700 }}>ログインしていません</div>
-        <div className="muted" style={{ fontSize: 13 }}>
-          ログイン・新規登録すると、読み放題会員登録や専門家への相談チケット、お子さんのプロフィールの管理ができます。
+      <>
+        <div className="account-section-label account-section-label-first">アカウント情報</div>
+        <div className="card" style={{ gap: 10, alignItems: 'flex-start' }}>
+          <div style={{ fontWeight: 700 }}>ログインしていません</div>
+          <div className="muted" style={{ fontSize: 13 }}>
+            ログイン・新規登録すると、読み放題会員登録や専門家への相談チケット、お子さんのプロフィールの管理ができます。
+          </div>
+          <div style={{ display: 'flex', gap: 8, width: '100%' }}>
+            <Link href="/account/login" className="btn-secondary" style={{ flex: 1, textAlign: 'center' }}>
+              ログイン
+            </Link>
+            <Link href="/account/register" className="btn-primary" style={{ flex: 1, textAlign: 'center' }}>
+              新規登録
+            </Link>
+          </div>
         </div>
-        <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-          <Link href="/account/login" className="btn-secondary" style={{ flex: 1, textAlign: 'center' }}>
-            ログイン
-          </Link>
-          <Link href="/account/register" className="btn-primary" style={{ flex: 1, textAlign: 'center' }}>
-            新規登録
-          </Link>
-        </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <div className="account-section-label account-section-label-first">アカウント情報</div>
       <div className="card" style={{ gap: 6 }}>
         <div style={{ fontWeight: 700 }}>ログインしています</div>
         <div className="muted" style={{ fontSize: 13 }}>

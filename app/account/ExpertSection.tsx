@@ -10,6 +10,11 @@ import ExpertManagementPanel from './ExpertManagementPanel';
 // （2026-11-01、online_consult_url未マイグレーションによる実例）。
 // このセクションは専門家としてログインしていない場合は何も表示しない
 // （下にある「専門家として登録・ログイン」の案内カードのみが出る）。
+//
+// 2026-12-07、アカウントページ全体のUI見直しに合わせて、専門家としてログイン中は
+// 必ず「専門家・経験者として」の見出し（.account-section-label）を添えるように
+// した。以前は見出し無しでいきなりカードが始まり、会員向けの内容とどこで区切れて
+// いるのか分かりにくかったため。
 export default async function ExpertSection() {
   const expert = await getCurrentExpert();
   if (!expert) return null;
@@ -19,45 +24,54 @@ export default async function ExpertSection() {
 
     if (reviewStatus === 'rejected') {
       return (
-        <div className="card">
-          <div style={{ fontWeight: 700 }}>専門家・経験者としてのご登録について</div>
-          <div className="qtext">
-            この度は「どうする先生」登録にご関心をお寄せいただき、ありがとうございました。
-            ご提出いただいた内容を確認した結果、今回は登録要件を満たしていることを確認できなかったため、ご登録を見送らせていただくこととなりました。
-          </div>
-          {expert.review_note && (
-            <div className="qtext" style={{ background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 13 }}>
-              {expert.review_note}
+        <>
+          <div className="account-section-label">専門家・経験者として</div>
+          <div className="card">
+            <div style={{ fontWeight: 700 }}>専門家・経験者としてのご登録について</div>
+            <div className="qtext">
+              この度は「どうする先生」登録にご関心をお寄せいただき、ありがとうございました。
+              ご提出いただいた内容を確認した結果、今回は登録要件を満たしていることを確認できなかったため、ご登録を見送らせていただくこととなりました。
             </div>
-          )}
-        </div>
+            {expert.review_note && (
+              <div className="qtext" style={{ background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 13 }}>
+                {expert.review_note}
+              </div>
+            )}
+          </div>
+        </>
       );
     }
 
     if (reviewStatus === 'needs_fix') {
       return (
-        <div className="card">
-          <div style={{ fontWeight: 700 }}>ご登録内容の修正をお願いします</div>
-          <div className="qtext">
-            ご登録いただいた内容を確認したところ、以下の点についてご修正・再提出をお願いしたく、ご連絡いたしました。
-          </div>
-          {expert.review_note && (
-            <div className="qtext" style={{ background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 13 }}>
-              {expert.review_note}
+        <>
+          <div className="account-section-label">専門家・経験者として</div>
+          <div className="card">
+            <div style={{ fontWeight: 700 }}>ご登録内容の修正をお願いします</div>
+            <div className="qtext">
+              ご登録いただいた内容を確認したところ、以下の点についてご修正・再提出をお願いしたく、ご連絡いたしました。
             </div>
-          )}
-          <a className="btn-primary" href="/expert/profile">登録内容を修正する</a>
-        </div>
+            {expert.review_note && (
+              <div className="qtext" style={{ background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 13 }}>
+                {expert.review_note}
+              </div>
+            )}
+            <a className="btn-primary" href="/expert/profile">登録内容を修正する</a>
+          </div>
+        </>
       );
     }
 
     return (
-      <div className="card">
-        <div style={{ fontWeight: 700 }}>本人確認中です</div>
-        <div className="qtext">
-          ご登録いただいた資格情報を、運営が確認しています。確認が完了するまで、相談への回答はできません。確認が完了すると、ここから相談への回答ができるようになります。
+      <>
+        <div className="account-section-label">専門家・経験者として</div>
+        <div className="card">
+          <div style={{ fontWeight: 700 }}>本人確認中です</div>
+          <div className="qtext">
+            ご登録いただいた資格情報を、運営が確認しています。確認が完了するまで、相談への回答はできません。確認が完了すると、ここから相談への回答ができるようになります。
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -120,13 +134,16 @@ export default async function ExpertSection() {
     .gt('expert_payout_jpy', 0);
 
   return (
-    <ExpertManagementPanel
-      expert={{ id: expert.id, name: expert.name, credential: expert.credential }}
-      pending={newPending}
-      deferredPending={deferredPending}
-      answeredByMe={answeredByMe || []}
-      consultRequestCount={!expert.online_consult_url ? consultRequestCount || 0 : 0}
-      hasEarningsHistory={!!paidAnswerCount}
-    />
+    <>
+      <div className="account-section-label">専門家・経験者として</div>
+      <ExpertManagementPanel
+        expert={{ id: expert.id, name: expert.name, credential: expert.credential }}
+        pending={newPending}
+        deferredPending={deferredPending}
+        answeredByMe={answeredByMe || []}
+        consultRequestCount={!expert.online_consult_url ? consultRequestCount || 0 : 0}
+        hasEarningsHistory={!!paidAnswerCount}
+      />
+    </>
   );
 }

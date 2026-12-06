@@ -428,6 +428,30 @@ h2.pagetitle {
   padding: 40px 10px;
   line-height: 1.7;
 }
+
+/* アカウントページ（app/account/page.tsx）のセクション見出し。2026-12-07、
+   「全体的に、アカウントページのUIを見直してない、プロ目線で改善して」との
+   依頼を受けて追加。以前は「アカウント情報」「専門家として」「サイトを見る」
+   といった役割の異なるカード群が、見出しも区切り線も無いまま縦一列に並んで
+   いて、どこからどこまでが一つのまとまりか分かりにくかった。上に区切り線＋
+   余白を付けることで「ここから新しいグループ」と視覚的に分かるようにし、
+   既存の.muted（本文の補足テキスト）と見分けがつくよう太字・やや大きめの
+   サイズにした。ページ最上部（h1のすぐ下）に来る見出しだけは、区切り線が
+   浮いて見えるため.account-section-label-firstで区切り線を消す。 */
+.account-section-label {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.account-section-label-first {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
 /* 戻る系ナビリンク：背景なしのテキストリンク風でミニマルに */
 .backlink {
   padding: 4px 2px;
