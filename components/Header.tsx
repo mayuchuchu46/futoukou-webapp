@@ -269,7 +269,7 @@ export default function Header({
               この非固定の縦積みリンク群（スクロール不要で最初から見える）に小さく
               並べる形にした。専門家としてログイン中なら、未回答バッジと同じ情報を
               アカウントページで確認できるよう/accountへ、未ログインなら/expert/loginへ。 */}
-          <Link href={expertStatus?.loggedIn ? '/account' : '/expert/login'} className="aboutlink">
+          <Link href={expertStatus?.loggedIn ? '/account' : '/expert/login'} className="expert-entry-link">
             専門家・経験者の方はこちら
           </Link>
         </div>

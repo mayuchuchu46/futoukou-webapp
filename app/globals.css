@@ -291,6 +291,29 @@ button:active,
   align-items: center;
   gap: 4px;
 }
+/* 専門家・経験者向けの入り口（2026-12-07、「もうちょい分かりやすくボタンぽく」
+   との指摘を受けて.aboutlink（破線下線の文字リンク）から変更）。.account-tab
+   （会員向け・黄色・常時固定表示）とは別物だと一目で分かるよう色を変え、文字
+   リンクではなく塗りのピル型ボタンにしたが、.account-tabより一回り小さく・
+   控えめな配色にして、あくまで一般ユーザー向けの主導線を邪魔しない補助的な
+   位置づけを保つ。 */
+.expert-entry-link {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--main);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
 /* PC向けグローバルメニュー（ヘッダー内の通常のナビゲーション行）。スマホでは
    下部固定ナビ（BottomNav）があるため隠し、PC（960px以上）でだけ表示する
    （.header-globalnavのflex表示は下の@media (min-width: 960px)内。2026-10-18追加）。 */
