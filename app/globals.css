@@ -313,6 +313,21 @@ button:active,
   gap: 4px;
   text-decoration: none;
 }
+/* 2026-12-07、「ログインのちょうど下になるくらいに配置して」との指摘を受けて、
+   .header-right（ロゴ・キャッチコピーと同じ行でラップされ、画面幅によって
+   位置がずれやすい通常のflow）から外し、.account-tabと同じposition: fixedの
+   やり方に変更。.account-tab（高さ約35px）のすぐ下に固定で表示する。
+   right位置の計算式・iOS Safariのオーバースクロール対策は.account-tabと揃えた
+   （詳細はそちらのコメント参照）。 */
+.expert-entry-tab {
+  position: fixed;
+  top: 43px;
+  right: max(12px, calc(50% - 240px + 16px));
+  z-index: 29;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
 
 /* PC向けグローバルメニュー（ヘッダー内の通常のナビゲーション行）。スマホでは
    下部固定ナビ（BottomNav）があるため隠し、PC（960px以上）でだけ表示する
@@ -910,6 +925,7 @@ h2.pagetitle {
      （.fabは2026-10-15に削除済み。この上書きも合わせて削除した。） */
   .scroll-top-btn { right: calc(50% - 540px + 20px); }
   .account-tab { right: max(12px, calc(50% - 540px + 16px)); }
+  .expert-entry-tab { right: max(12px, calc(50% - 540px + 16px)); }
 
   /* 左右で高さの違う内容（検索ボックス vs サイドバナー等）を同じ行に揃えようとすると
      片方の短い要素の下に謎の空白ができてしまうため、grid-template-areasでの行合わせは
