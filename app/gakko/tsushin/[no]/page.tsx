@@ -171,10 +171,23 @@ export default async function TsushinSchoolPage({
             <div className="qtext">
               本校が{school.prefecture}{school.municipality}にある、「広域」通信制高校です。本校の都道府県以外からも入学できます。
             </div>
+            {school.note && (
+              <>
+                <div className="answer-label" style={{ fontSize: 13 }}>学校の特徴</div>
+                <div className="qtext">
+                  <NoteParagraphs text={school.note} />
+                </div>
+              </>
+            )}
+          </div>
 
-            {/* CTA（相談・公式サイト・お気に入り・シェア）は、情報が多い学校ほど下に
-                埋もれがちだったため、ページ上部にまとめる（2026-11-10、「各ページの
-                デザインを読みやすく」との要望を受けて複数カードに再構成）。 */}
+          {/* CTA（相談・公式サイト・お気に入り・シェア）は、情報が多い学校ほど下に
+              埋もれがちだったため、ページ上部にまとめる（2026-11-10、「各ページの
+              デザインを読みやすく」との要望を受けて複数カードに再構成）。2026-12-07、
+              学校の特徴（上のカード）より後ろにボタンが来るよう並びを変更し、
+              公式サイト・お気に入り・シェアは相談CTAより目立たない1行（.facility-action-row）
+              にまとめた。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${school.name}」がうちの子に合うかどうか知りたいです。
 
@@ -191,40 +204,31 @@ export default async function TsushinSchoolPage({
                 アフィリエイトタグ・クリック計測を付けたくなっても、このページ側は
                 書き換え不要にするための下準備。2026-10-21追加、現時点ではURLデータが
                 無いためこのボタン自体はまだどの学校にも表示されない）。 */}
-            {school.officialUrl && (
-              <TrackedOutLink
-                href={`/out?to=${encodeURIComponent(school.officialUrl)}&id=tsushin-${school.no}`}
-                className="btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
+            <div className="facility-action-row">
+              {school.officialUrl && (
+                <TrackedOutLink
+                  href={`/out?to=${encodeURIComponent(school.officialUrl)}&id=tsushin-${school.no}`}
+                  className="btn-secondary"
+                >
+                  公式サイト
+                </TrackedOutLink>
+              )}
+              <FavoriteButton type="tsushin" no={school.no} name={school.name} meta={`${school.prefecture}${school.municipality}`} />
+              <a
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【通信制高校】「${school.name}」（本校：${school.prefecture}${school.municipality}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
+                  url: schoolUrl,
+                  hashtags: 'どうする先生,通信制高校',
+                })}`}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                学校の公式サイトを見る ›
-              </TrackedOutLink>
-            )}
-            <FavoriteButton type="tsushin" no={school.no} name={school.name} meta={`${school.prefecture}${school.municipality}`} />
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【通信制高校】「${school.name}」（本校：${school.prefecture}${school.municipality}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
-                url: schoolUrl,
-                hashtags: 'どうする先生,通信制高校',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この学校をシェア
-            </a>
-          </div>
-
-          {school.note && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>学校の特徴</div>
-              <div className="qtext">
-                <NoteParagraphs text={school.note} />
-              </div>
+                <span className="share-btn-icon">𝕏</span>
+                シェア
+              </a>
             </div>
-          )}
+          </div>
 
           {school.admission && (
             <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>

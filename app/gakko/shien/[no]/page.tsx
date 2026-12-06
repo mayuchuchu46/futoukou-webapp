@@ -137,11 +137,26 @@ export default async function EducationSupportCenterPage({
             </Link>
           </div>
 
+          {/* 2026-12-07、相談・出典・シェアの3つの全幅ボタンが縦に並んでしまい、
+              本当に知りたい施設の特徴がボタン分スクロールした先にある、との指摘を
+              受けて、施設の特徴をボタンより先に見せる並びに変更
+              （app/gakko/online/[no]/page.tsxと同じ並び順）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <h1 className="answer-label" style={{ fontSize: 14, margin: 0 }}>{center.name}</h1>
             <div className="qtext">
               {center.prefecture}{center.city}にある、市区町村教育委員会が設置する公的・無料の不登校支援施設（教育支援センター／適応指導教室）です。
             </div>
+            {center.note && (
+              <>
+                <div className="answer-label" style={{ fontSize: 13 }}>施設の特徴</div>
+                <div className="qtext">
+                  <NoteParagraphs text={center.note} />
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${center.name}」がうちの子に合うかどうか知りたいです。
 
@@ -154,40 +169,25 @@ export default async function EducationSupportCenterPage({
             {/* sourceUrlは施設単体の公式サイトではなく、その都道府県・市区町村分を
                 まとめた一覧PDF等を指しているため、「公式サイト」ではなく「出典」として
                 案内する（lib/data/educationSupportCenters.tsのコメント参照）。 */}
-            <a
-              href={center.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ width: '100%', textAlign: 'center' }}
-            >
-              出典を見る ›
-            </a>
-
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【教育支援センター】「${center.name}」（${center.prefecture}${center.city}）`,
-                url: centerUrl,
-                hashtags: 'どうする先生,教育支援センター',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この施設をシェア
-            </a>
-          </div>
-
-          {center.note && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>施設の特徴</div>
-              <div className="qtext">
-                <NoteParagraphs text={center.note} />
-              </div>
+            <div className="facility-action-row">
+              <a href={center.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                出典を見る
+              </a>
+              <a
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【教育支援センター】「${center.name}」（${center.prefecture}${center.city}）`,
+                  url: centerUrl,
+                  hashtags: 'どうする先生,教育支援センター',
+                })}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="share-btn-icon">𝕏</span>
+                シェア
+              </a>
             </div>
-          )}
+          </div>
 
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>基本データ</div>

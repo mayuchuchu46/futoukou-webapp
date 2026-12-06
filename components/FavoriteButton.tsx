@@ -7,7 +7,10 @@ import { fetchServerFavorites, pushFavoriteToServer, removeFavoriteFromServer } 
 // 学校詳細ページ（学びの多様化学校・フリースクール地域・通信制高校・オンライン
 // フリースクール）共通の「お気に入り保存」ボタン（2026-10-22追加）。
 //
-// 各詳細ページの既存のXシェアボタン（.share-btn）の隣に置く想定。保存状態は
+// 各詳細ページの既存のXシェアボタン（.share-btn）・公式サイトボタンと横並びの
+// 行（.facility-action-row、2026-12-07追加）に入れる想定。以前はこのコメント
+// 通り「シェアボタンの隣に並べる想定」と書きつつ実装はwidth:100%で縦積みに
+// なってしまっていたため、実際に隣に並ぶよう修正し、ラベルも短縮した。保存状態は
 // マウント後にlocalStorageから読むため、SSR直後は常に未保存表示になる
 // （lib/uid.tsのAskDraft等と同じ、ハイドレーション不一致を避けるための作り）。
 //
@@ -53,9 +56,9 @@ export default function FavoriteButton({
   }
 
   return (
-    <button type="button" className="fav-btn" aria-pressed={saved} style={{ width: '100%' }} onClick={handleClick}>
+    <button type="button" className="fav-btn" aria-pressed={saved} onClick={handleClick}>
       <span className="fav-btn-icon">{saved ? '★' : '☆'}</span>
-      {saved ? 'お気に入り保存済み' : 'お気に入りに保存'}
+      {saved ? '保存済み' : '保存'}
     </button>
   );
 }

@@ -151,7 +151,9 @@ export default async function OnlineSchoolPage({
 
             {/* CTA（相談・公式サイト・お気に入り・シェア）は、情報が多い学校ほど下に
                 埋もれがちだったため、ページ上部にまとめる（2026-11-10、「各ページの
-                デザインを読みやすく」との要望を受けて複数カードに再構成）。 */}
+                デザインを読みやすく」との要望を受けて複数カードに再構成）。2026-12-07、
+                公式サイト・お気に入り・シェアは相談CTAより目立たない1行
+                （.facility-action-row）にまとめた。 */}
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${school.name}」がうちの子に合うかどうか知りたいです。
 
@@ -162,32 +164,30 @@ export default async function OnlineSchoolPage({
               うちの子に合うか確かめる →
             </Link>
 
-            <a
-              href={`/out?to=${encodeURIComponent(school.url)}&id=online-${school.no}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ width: '100%', textAlign: 'center' }}
-            >
-              公式サイトを見る ›
-            </a>
-
-            <FavoriteButton type="online" no={school.no} name={school.name} meta={CATEGORY_LABEL[school.category]} />
-
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【オンラインフリースクール】「${school.name}」\n${shareNoteExcerpt}`,
-                url: schoolUrl,
-                hashtags: 'どうする先生,オンラインフリースクール',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この学校をシェア
-            </a>
+            <div className="facility-action-row">
+              <a
+                href={`/out?to=${encodeURIComponent(school.url)}&id=online-${school.no}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                公式サイト
+              </a>
+              <FavoriteButton type="online" no={school.no} name={school.name} meta={CATEGORY_LABEL[school.category]} />
+              <a
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【オンラインフリースクール】「${school.name}」\n${shareNoteExcerpt}`,
+                  url: schoolUrl,
+                  hashtags: 'どうする先生,オンラインフリースクール',
+                })}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="share-btn-icon">𝕏</span>
+                シェア
+              </a>
+            </div>
           </div>
 
           {school.specialties && school.specialties.length > 0 && (

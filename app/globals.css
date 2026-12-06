@@ -1824,6 +1824,33 @@ a.card:hover {
 }
 .fav-btn-icon { flex: 0 0 auto; font-size: 16px; line-height: 1; }
 
+/* 学校詳細ページ（/gakko/各type/[no]）の「公式サイト・お気に入り・シェア」用の
+   横並び行（2026-12-07追加）。以前はこの3つ（＋相談CTA）が全て全幅ボタンで縦に
+   並んでおり、「黒いシェアボタンが一番目立ってしまい、本来目立たせたい相談CTA
+   より強く見える」との指摘で見直した。.btn-secondary・.fav-btn・.share-btn
+   自体は他の多くのページでも使われている共通クラスのため、サイズは変更せず、
+   この行の直下にあるときだけ子要素側で上書きしてコンパクトな3列（または2列）の
+   アイコン+短いラベルの並びにする。 */
+.facility-action-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+.facility-action-row > a,
+.facility-action-row > button {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 4px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.facility-action-row .share-btn-icon,
+.facility-action-row .fav-btn-icon {
+  font-size: 15px;
+}
+
 .genderrow { display: flex; gap: 8px; }
 .genderbtn {
   flex: 1;

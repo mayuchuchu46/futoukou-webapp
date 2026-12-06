@@ -206,15 +206,27 @@ export default async function GakkoSchoolPage({
               「テキストが羅列してあるのが読みにくい」「デザインよく読みやすく、コンテンツ
               しっかりあるイメージにしたい」との指摘を受けた（2026-11-10）。他ページ
               （FacilityCategoryInfo等）と同じ「用件ごとに別カード＋answer-labelの
-              見出し」というこのサイト既存のパターンに合わせて分割した。相談CTAは、以前は
-              カードの中盤（地図の後）に置いていたが、名前・一言説明の直後に引き上げた
-              （「相談するボタンはいつもピンクがいい」との方針は変わらずsidebar-ask-btn-pink
-              のまま）。 */}
+              見出し」というこのサイト既存のパターンに合わせて分割した。
+              2026-12-07、「相談・公式サイト・お気に入り・シェアの4つの全幅ボタンが
+              縦に並んでしまい、本当に知りたい学校の特徴がボタン分スクロールした先に
+              ある」との指摘を受けて、学校の特徴をボタンより先に見せる並びに変更
+              （app/gakko/online/[no]/page.tsxと同じ並び順）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <h1 className="answer-label" style={{ fontSize: 14, margin: 0 }}>{fullName}</h1>
             <div className="qtext">
               {school.prefecture}{school.city}にある、{school.publicPrivate}の{school.schoolType}の学びの多様化学校（旧：不登校特例校）です。{school.designatedYear}に指定を受けた、設置形態「{school.type}」の学校です。
             </div>
+            {school.note && (
+              <>
+                <div className="answer-label" style={{ fontSize: 13 }}>学校の特徴</div>
+                <div className="qtext">
+                  <NoteParagraphs text={school.note} />
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${fullName}」がうちの子に合うかどうか知りたいです。
 
@@ -224,52 +236,38 @@ export default async function GakkoSchoolPage({
             >
               うちの子に合うか確かめる →
             </Link>
-            {school.officialUrl && (
-              <a
-                href={school.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
-              >
-                学校の公式サイトを見る ›
-              </a>
-            )}
-            {/* お気に入り保存ボタン（2026-10-22追加）。オーガニック検索から各学校の
+            {/* 公式サイト・お気に入り・シェアは、相談CTAより目立たないよう1行に
+                まとめる（2026-12-07、.facility-action-rowはapp/globals.css参照）。
+                お気に入り保存ボタン（2026-10-22追加）はオーガニック検索から各学校の
                 詳細ページに来た訪問者がそのまま離脱してしまうのを防ぐ導線のひとつ。
                 lib/favorites.tsにlocalStorageだけで保存し、/gakko/favoritesで
-                一覧を見返せる（ログイン不要）。 */}
-            <FavoriteButton type="school" no={school.no} name={fullName} meta={`${school.prefecture}${school.city}`} />
-
-            {/* このページ自体をシェアできるボタン（2026-10-19、「各学校の詳細ページも
-                シェアできるボタンほしい」との要望を受けて追加）。/result/[id]のシェア
-                ボタンと同じ.share-btnクラスを使い、学校名＋このページのURLをXで
-                共有できるようにする。シェア時のカード画像は、同じく今回追加した
-                opengraph-image.tsx（学校名入りの動的OGP画像）が使われる。 */}
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【学びの多様化学校】「${fullName}」（${school.prefecture}${school.city}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
-                url: schoolUrl,
-                hashtags: 'どうする先生,学びの多様化学校',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この学校をシェア
-            </a>
-          </div>
-
-          {school.note && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>学校の特徴</div>
-              <div className="qtext">
-                <NoteParagraphs text={school.note} />
-              </div>
+                一覧を見返せる（ログイン不要）。シェアボタン（2026-10-19追加）は
+                /result/[id]のシェアボタンと同じ.share-btnクラスを使い、学校名＋
+                このページのURLをXで共有できるようにする。シェア時のカード画像は、
+                同じく追加済みのopengraph-image.tsx（学校名入りの動的OGP画像）が
+                使われる。 */}
+            <div className="facility-action-row">
+              {school.officialUrl && (
+                <a href={school.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  公式サイト
+                </a>
+              )}
+              <FavoriteButton type="school" no={school.no} name={fullName} meta={`${school.prefecture}${school.city}`} />
+              <a
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【学びの多様化学校】「${fullName}」（${school.prefecture}${school.city}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
+                  url: schoolUrl,
+                  hashtags: 'どうする先生,学びの多様化学校',
+                })}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="share-btn-icon">𝕏</span>
+                シェア
+              </a>
             </div>
-          )}
+          </div>
 
           {school.admission && (
             <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>

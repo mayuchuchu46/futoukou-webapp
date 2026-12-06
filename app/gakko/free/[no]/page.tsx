@@ -152,11 +152,26 @@ export default async function FreeSchoolPage({
             </Link>
           </div>
 
+          {/* タイトル・概要・施設の特徴（あれば）をまとめて先に見せる（2026-12-07、
+              「相談・公式サイト・お気に入り・シェアの4つの全幅ボタンが縦に並んで
+              しまい、本当に知りたい施設の特徴がボタン分スクロールした先にある」
+              との指摘を受けて、app/gakko/online/[no]/page.tsxと同じ並び順に揃えた）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <h1 className="answer-label" style={{ fontSize: 14, margin: 0 }}>{school.name}</h1>
             <div className="qtext">
               {school.prefecture}{school.city}にあるフリースクール（民間施設）です。
             </div>
+            {school.note && (
+              <>
+                <div className="answer-label" style={{ fontSize: 13 }}>施設の特徴</div>
+                <div className="qtext">
+                  <NoteParagraphs text={school.note} />
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${school.name}」がうちの子に合うかどうか知りたいです。
 
@@ -166,47 +181,34 @@ export default async function FreeSchoolPage({
             >
               うちの子に合うか確かめる →
             </Link>
-            {/* 公式サイトURL（lib/data/freeSchools.tsのofficialUrl、Web調査で確認できた
-                施設のみ）。フリースクールは非営利・NPO運営が多くアフィリエイトの懸念が
-                薄いため、通信制高校（app/gakko/tsushin/[no]/page.tsx）の/out経由とは異なり、
+            {/* 公式サイト・お気に入り・シェアは、相談CTAより目立たないよう1行に
+                まとめる（2026-12-07、.facility-action-rowはapp/globals.css参照）。
+                フリースクールは非営利・NPO運営が多くアフィリエイトの懸念が薄いため、
+                通信制高校（app/gakko/tsushin/[no]/page.tsx）の/out経由とは異なり、
                 学びの多様化学校と同じ「中立な直リンク」方針で通常の<a>タグを使う
                 （2026-10-21追加）。 */}
-            {school.officialUrl && (
+            <div className="facility-action-row">
+              {school.officialUrl && (
+                <a href={school.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  公式サイト
+                </a>
+              )}
+              <FavoriteButton type="free" no={school.no} name={school.name} meta={`${school.prefecture}${school.city}`} />
               <a
-                href={school.officialUrl}
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【フリースクール】「${school.name}」（${school.prefecture}${school.city}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
+                  url: schoolUrl,
+                  hashtags: 'どうする先生,フリースクール',
+                })}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
               >
-                施設の公式サイトを見る ›
+                <span className="share-btn-icon">𝕏</span>
+                シェア
               </a>
-            )}
-            <FavoriteButton type="free" no={school.no} name={school.name} meta={`${school.prefecture}${school.city}`} />
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【フリースクール】「${school.name}」（${school.prefecture}${school.city}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
-                url: schoolUrl,
-                hashtags: 'どうする先生,フリースクール',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この施設をシェア
-            </a>
-          </div>
-
-          {school.note && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>施設の特徴</div>
-              <div className="qtext">
-                <NoteParagraphs text={school.note} />
-              </div>
             </div>
-          )}
+          </div>
 
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>基本データ</div>

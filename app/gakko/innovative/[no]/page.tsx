@@ -156,12 +156,27 @@ export default async function InnovativeSchoolPage({
             </Link>
           </div>
 
+          {/* 2026-12-07、相談・公式サイト・お気に入り・シェアの4つの全幅ボタンが
+              縦に並んでしまい、本当に知りたい学校の特徴がボタン分スクロールした先に
+              ある、との指摘を受けて、学校の特徴をボタンより先に見せる並びに変更
+              （app/gakko/online/[no]/page.tsxと同じ並び順）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <h1 className="answer-label" style={{ fontSize: 14, margin: 0 }}>{school.name}</h1>
             <div className="qtext">
               {school.prefecture}{school.city}にある認可私立学校（一条校）です（{methodLabel}）。
               {school.schoolType && <> 対象学年は{school.schoolType}です。</>}
             </div>
+            {school.note && (
+              <>
+                <div className="answer-label" style={{ fontSize: 13 }}>学校の特徴</div>
+                <div className="qtext">
+                  <NoteParagraphs text={school.note} />
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <Link
               href={`/ask?prefill=${encodeURIComponent(`「${school.name}」がうちの子に合うかどうか知りたいです。\n\n`)}&childHint=1`}
               className="btn-primary sidebar-ask-btn-pink"
@@ -169,42 +184,28 @@ export default async function InnovativeSchoolPage({
             >
               うちの子に合うか確かめる →
             </Link>
-            {school.officialUrl && (
+            <div className="facility-action-row">
+              {school.officialUrl && (
+                <a href={school.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  公式サイト
+                </a>
+              )}
+              <FavoriteButton type="innovative" no={school.no} name={school.name} meta={`${school.prefecture}${school.city}・${methodLabel}`} />
               <a
-                href={school.officialUrl}
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                  text: `【独自教育の私立学校】「${school.name}」（${school.prefecture}${school.city}・${methodLabel}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
+                  url: schoolUrl,
+                  hashtags: 'どうする先生,独自教育',
+                })}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
               >
-                学校の公式サイトを見る ›
+                <span className="share-btn-icon">𝕏</span>
+                シェア
               </a>
-            )}
-            <FavoriteButton type="innovative" no={school.no} name={school.name} meta={`${school.prefecture}${school.city}・${methodLabel}`} />
-            <a
-              className="share-btn"
-              style={{ width: '100%' }}
-              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
-                text: `【独自教育の私立学校】「${school.name}」（${school.prefecture}${school.city}・${methodLabel}）${shareNoteExcerpt ? `\n${shareNoteExcerpt}` : ''}`,
-                url: schoolUrl,
-                hashtags: 'どうする先生,独自教育',
-              })}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="share-btn-icon">𝕏</span>
-              この学校をシェア
-            </a>
-          </div>
-
-          {school.note && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>学校の特徴</div>
-              <div className="qtext">
-                <NoteParagraphs text={school.note} />
-              </div>
             </div>
-          )}
+          </div>
 
           {school.specialties && school.specialties.length > 0 && (
             <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
