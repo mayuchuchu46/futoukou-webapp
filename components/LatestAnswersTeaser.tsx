@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Consultation } from '@/lib/types';
 import { getUid } from '@/lib/uid';
@@ -17,8 +18,15 @@ import { relativeTimeLabel, isRecentPost } from '@/lib/relativeTime';
 // 回答本文はロック中（読み放題会員でない・本人でない）でも最初の1行だけはスニペットとして
 // 返ってくる仕組み（lib/consultations.ts）をそのまま使い、全文は/result/[id]に遷移してから
 // 読んでもらう（他の一覧・バナーと同じ「続きが気になる」導線）。
+//
+// 2026-12-07、「最新のを1つ出して、もっと見る入れておけばいいかも」との指摘を受けて、
+// デフォルトのlimitを4→1に変更し、「もっと見る」リンクを追加した。
+// なお/expertlist（専門家が回答した相談）と/senpailist（経験者が回答した相談）は
+// ブランディング上あえて別ページに分かれており（lib/consultations.tsのexpertAnswered
+// フィルタ参照）、両方をまとめた一覧ページは存在しない。そのため「もっと見る」の
+// リンク先は、表示している最新1件が専門家の回答か経験者の回答かに応じて出し分ける。
 export default function LatestAnswersTeaser({
-  limit = 4,
+  limit = 1,
   className = '',
 }: {
   limit?: number;
@@ -37,6 +45,9 @@ export default function LatestAnswersTeaser({
   // 読み込み中、または1件も無い場合は何も出さない（空のセクションを見せても
   // 仕方ないため。NewsTeaser等、他のフィード系誘導バナーと同じ考え方）。
   if (!items || items.length === 0) return null;
+
+  const latestIsSenpai = items[0]?.experts?.credential === SENPAI_CREDENTIAL;
+  const moreHref = latestIsSenpai ? '/senpailist' : '/expertlist';
 
   return (
     <div className={`home-experts ${className}`.trim()}>
@@ -92,6 +103,13 @@ export default function LatestAnswersTeaser({
           </div>
         );
       })}
+      <Link
+        href={moreHref}
+        className="muted"
+        style={{ fontSize: 12, textDecoration: 'underline', marginTop: 4, display: 'inline-block' }}
+      >
+        もっと見る →
+      </Link>
     </div>
   );
 }
