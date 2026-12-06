@@ -143,7 +143,14 @@ export default function AccountPage() {
 // /account/loginへredirectしていたが、マイページ統合により未ログインでも上の投稿一覧等は
 // 見られる必要があるため、この区画だけの出し分けに変更した）。
 async function AccountMemberSection() {
-  const member = await getCurrentMember();
+  const [member, expert] = await Promise.all([getCurrentMember(), getCurrentExpert()]);
+  // 検証済みの専門家・経験者としてもログイン中（連携済みアカウント）の場合、
+  // lib/consultations.tsのexpertActiveにより全ての専門家・先輩保護者回答が
+  // 既に無条件で読める状態になっているため、「無料で読み放題会員になる」の
+  // 案内は意味を持たない（二重どころか誤解を招く）。そのため非表示にする
+  // （2026-12-07、「無料で読み放題になる、ってのもいらなくない？専門家
+  // アカウント管理のページのとこ」との指摘を受けて対応）。
+  const isVerifiedExpertToo = !!expert?.verified;
 
   if (!member) {
     return (
@@ -173,12 +180,14 @@ async function AccountMemberSection() {
         </div>
       </div>
 
-      <MembershipPanel
-        active={isSubscriptionActive(member)}
-        periodEnd={member.subscription_current_period_end}
-        stripeConfigured={isStripeConfigured()}
-        volunteerMode={EXPERT_VOLUNTEER_MODE}
-      />
+      {!isVerifiedExpertToo && (
+        <MembershipPanel
+          active={isSubscriptionActive(member)}
+          periodEnd={member.subscription_current_period_end}
+          stripeConfigured={isStripeConfigured()}
+          volunteerMode={EXPERT_VOLUNTEER_MODE}
+        />
+      )}
 
       {/* 専門家への質問チケット購入（TicketsPanel）は、2026-11-01に専門家への質問を
           恒久的に無料化したのに伴い廃止した。チケットはもう何にも消費できないため、
