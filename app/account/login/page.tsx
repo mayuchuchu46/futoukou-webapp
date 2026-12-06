@@ -115,6 +115,13 @@ function LoginForm() {
         <a className="btn-ghost" href={registerHref} style={{ textAlign: 'center' }}>
           アカウントをお持ちでない方はこちら
         </a>
+        {/* 田村さんから「一般ユーザーと専門家のログインページが分かりやすいように、
+            ログイン画面でもなにかわかるようになっているといい」との指摘を受けて
+            追加（2026-12-06）。ここは一般ユーザー（保護者）向けのログインなので、
+            専門家・経験者側に来てしまった人のための案内リンクを置く。 */}
+        <a href="/expert/login" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
+          専門家・経験者としてログインする方はこちら
+        </a>
         {/* ログインでつまずいている人がマイページの問い合わせ導線に辿り着けない
             問題への対応（2026-11-28）。ログイン画面は未ログインでも必ず開けるため、
             ここに小さく問い合わせ先を置く。 */}

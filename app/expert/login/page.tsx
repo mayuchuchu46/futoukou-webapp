@@ -87,6 +87,13 @@ export default function ExpertLoginPage() {
           パスワードを忘れた方はこちら
         </a>
         <a className="btn-ghost" href="/expert/register" style={{ textAlign: 'center' }}>新規登録はこちら</a>
+        {/* 田村さんから「一般ユーザーと専門家のログインページが分かりやすいように、
+            ログイン画面でもなにかわかるようになっているといい」との指摘を受けて
+            追加（2026-12-06）。ここは専門家・経験者向けのログインなので、
+            一般ユーザー（保護者）側に来てしまった人のための案内リンクを置く。 */}
+        <a href="/account/login" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
+          一般ユーザー（保護者）としてログインする方はこちら
+        </a>
         {/* ログインでつまずいている人がマイページの問い合わせ導線に辿り着けない
             問題への対応（2026-11-28）。ログイン画面は未ログインでも必ず開けるため、
             ここに小さく問い合わせ先を置く。 */}
