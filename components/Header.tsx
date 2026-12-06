@@ -279,7 +279,7 @@ export default function Header({
         href={expertStatus?.loggedIn ? '/account' : '/expert/login'}
         className="expert-entry-tab expert-entry-link"
       >
-        専門家・経験者の方はこちら
+        専門家・経験者はこちら
       </Link>
 
       <span className="supervision-note">

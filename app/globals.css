@@ -176,8 +176,11 @@ button:active,
    高さ約35px）と、.header-rightの「つらいときはこちら」が同じ右上の位置に重なってしまう
    問題。以前はスマホ幅（480px以下）だけこのpadding-topで避けていたが、PC幅でも同様に
    重なって読めなくなるとの指摘を受けて、画面幅によらず常にこの余白を空ける形にした
-   （2026-10-13）。 */
-.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-top: 38px; flex: 0 0 auto; }
+   （2026-10-13）。2026-12-07、.account-tabのすぐ下にも.expert-entry-tab（固定表示、
+   高さ約24px）を追加したのに伴い、38px→75pxに拡大。38pxのままだと.header-rightの
+   先頭（どうする先生とは？）が.expert-entry-tabの裏に隠れて重なって見えてしまって
+   いた。 */
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-top: 75px; flex: 0 0 auto; }
 /* トップページ以外のヘッダーに出す、さりげない「戻る」。他のヘッダーリンクより
    控えめな見た目にして、ロゴやアカウントタブより目立たないようにする（2026-10-12）。 */
 .header-back {
