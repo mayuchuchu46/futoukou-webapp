@@ -741,7 +741,23 @@ export default function HomeClient({
                 別デザイン）・地域登録（フォーム操作がある）・各ランキング／
                 見守り力診断／専門家一覧（それぞれ既に独自の見た目を持つ）は
                 グリッド化すると窮屈になるため、従来通り単独の横長カードのまま
-                残している。 */}
+                残している。
+                2026-12-07、「スマホのTOPの並び順もUI/UXのプロとして改善して」との
+                依頼を受けて、このセクション内の並びをPcSidebar.tsx（2026-12-07に
+                「更新性の高いものを上に」で並べ替え済み）と同じ基準に揃えた。
+                具体的な更新性の分類：
+                  - 最新の専門家・経験者の回答（実回答そのもの）＝最も更新性が高い
+                  - どうする先生語録・親のご褒美クラブ＝各々/api/goroku/latest・
+                    /api/gohoubi-voicesで最新プレビューを取得する「生きたコンテンツ」
+                  - 注目の学び場・よく読まれている相談＝件数／閲覧数という動く数値の
+                    ランキング
+                  - 専門家一覧＝頻度は低いが人の情報として多少動きがある
+                  - 自分の地域登録・子どもの本音翻訳・見守り力タイプ診断＝
+                    内容が変わらない完全に静的なコンテンツ
+                旧順（地域登録→本音翻訳/ご褒美グリッド→語録→注目の学び場→閲覧ランキング
+                →見守り力診断→最新の回答→専門家一覧）は、更新性と無関係な並びで、
+                特に一番更新性が高い「最新の専門家・経験者の回答」が最下部近くに
+                埋もれてしまっていたため、下記の並びに変更した。 */}
             <h2
               className="home-extras-heading"
               style={{ fontSize: 14, fontWeight: 800, color: 'var(--muted)', margin: '18px 0 10px' }}
@@ -749,19 +765,30 @@ export default function HomeClient({
               もっと知る・使ってみる
             </h2>
 
-            {/* 「自分の地域登録」カード（2026-11-01追加）。登録済みならその地域の
-                学びの場をここに優先表示する（components/MyRegionCard.tsx参照。
-                ログイン不要・localStorageのみ）。絞り込み中（showExtrasがfalseの時）
-                でも地域登録・確認はできた方がよいため、showExtrasのゲートに関わらず
-                常に表示する。PC（960px以上）では右コラム（PcSidebar内、
-                .home-myregion-side）に同じものを出すので、ここはモバイル専用にした。 */}
-            <MyRegionCard className="home-myregion-mobile" />
+            {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加）。直後の
+                ExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは別物で、
+                こちらは実際についた回答そのものを新しい順に見せる。せっかく
+                書いてもらった回答を埋もれさせないための導線。2026-12-07、
+                このセクション内で最も更新性が高いコンテンツとして先頭に移動した。 */}
+            {showExtras && <LatestAnswersTeaser className="home-experts-mobile home-experts--compact" />}
+
+            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。
+                引用カード風の独自デザインのため、グリッド化はせず単独の横長カードの
+                まま残している。PC（960px以上）ではPcSidebar側（.home-goroku-side）に
+                出すため、こちらはモバイル専用。 */}
+            {showExtras && (
+              <div className="home-goroku-mobile">
+                <GorokuTeaser />
+              </div>
+            )}
 
             {/* 子どもの本音翻訳・親のご褒美クラブ（どちらも「入力すると提案が返ってくる
                 ミニツール」で見た目も共通のCTA型カード、KotobaTeaser.tsx参照）を
                 2カラムグリッドに並べ、縦の占有を半分程度に圧縮した（2026-12-02）。
                 各カード内部（KotobaTeaser・GohoubiTeaser）には手を入れていないため、
-                PC側（PcSidebar内、別のラッパーdiv）の見た目には影響しない。 */}
+                PC側（PcSidebar内、別のラッパーdiv）の見た目には影響しない。
+                ご褒美クラブ側は最新プレビュー取得で更新性が高いため、本音翻訳
+                （静的）とペアのままGorokuTeaserの直後に配置している。 */}
             {showExtras && (
               <div
                 className="home-minitools-mobile"
@@ -776,20 +803,8 @@ export default function HomeClient({
               </div>
             )}
 
-            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。
-                引用カード風の独自デザインのため、グリッド化はせず単独の横長カードの
-                まま残している。PC（960px以上）ではPcSidebar側（.home-goroku-side）に
-                出すため、こちらはモバイル専用。 */}
-            {showExtras && (
-              <div className="home-goroku-mobile">
-                <GorokuTeaser />
-              </div>
-            )}
-
-            {/* 「注目の学び場」ランキング・「よく読まれている相談」・「見守り力タイプ診断」
-                バナー・「専門家一覧」。2026-12-02、「みんなの投稿がもっと上に来た方が
-                いい」との指摘を受けて、相談一覧（viewtabs-card、＝みんなの投稿）の
-                直後・最下部に配置（相談一覧より上にはしない）。 */}
+            {/* 「注目の学び場」ランキング・「よく読まれている相談」ランキング。
+                件数・閲覧数という動く数値のため、静的カードより上に配置。 */}
             {showExtras && (
               <div className="home-featuredgakko-mobile">
                 <FeaturedGakkoRanking />
@@ -843,18 +858,8 @@ export default function HomeClient({
               </div>
             )}
 
-            {showExtras && (
-              <div className="home-mimamori-mobile">
-                <MimamoriShindanTeaser />
-              </div>
-            )}
-
-            {/* 「最新の専門家・経験者の回答」フィード（2026-12-04追加）。直後の
-                ExpertsTeaser（専門家・経験者"本人"のプロフィール紹介）とは別物で、
-                こちらは実際についた回答そのものを新しい順に見せる。せっかく
-                書いてもらった回答を埋もれさせないための導線。 */}
-            {showExtras && <LatestAnswersTeaser className="home-experts-mobile home-experts--compact" />}
-
+            {/* 専門家一覧。更新頻度自体は低いが、人の情報として地域登録・本音翻訳・
+                見守り力診断ほど完全に静的ではないため、それらより上に配置。 */}
             {showExtras && (
               <ExpertsTeaser
                 experts={initialExperts}
@@ -863,6 +868,21 @@ export default function HomeClient({
                 className="home-experts-mobile home-experts--compact"
                 compact
               />
+            )}
+
+            {/* 「自分の地域登録」カード（2026-11-01追加）。登録済みならその地域の
+                学びの場をここに優先表示する（components/MyRegionCard.tsx参照。
+                ログイン不要・localStorageのみ）。絞り込み中（showExtrasがfalseの時）
+                でも地域登録・確認はできた方がよいため、showExtrasのゲートに関わらず
+                常に表示する。PC（960px以上）では右コラム（PcSidebar内、
+                .home-myregion-side）に同じものを出すので、ここはモバイル専用にした。
+                2026-12-07、完全に静的なコンテンツとしてセクション後方に移動。 */}
+            <MyRegionCard className="home-myregion-mobile" />
+
+            {showExtras && (
+              <div className="home-mimamori-mobile">
+                <MimamoriShindanTeaser />
+              </div>
             )}
           </div>
 
