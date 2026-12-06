@@ -268,19 +268,20 @@ export default function Header({
           ため、同じ見た目で2つ並べると一般ユーザー（大多数）にとって選択の手間が
           増えてしまう。一方で「専門家が増えてくるので、最初から入り口を見せて
           おいた方がログインの機会につながるのでは」との指摘も踏まえ、見た目は
-          控えめなボタンにして追加した。専門家としてログイン中なら、未回答バッジと
-          同じ情報をアカウントページで確認できるよう/accountへ、未ログインなら
-          /expert/loginへ。2026-12-07、「ログインのちょうど下になるくらいに配置
-          して」との指摘を受けて、.header-right（ロゴ行と同じ場所でラップされる
+          控えめなボタンにして追加した。2026-12-07、「ログインのちょうど下になるくらい
+          に配置して」との指摘を受けて、.header-right（ロゴ行と同じ場所でラップされる
           通常のflow）から.account-tabと同じposition: fixedに変更し、常にその
           すぐ下に固定表示されるようにした（位置の計算式はglobals.cssの
-          .expert-entry-tab参照）。 */}
-      <Link
-        href={expertStatus?.loggedIn ? '/account' : '/expert/login'}
-        className="expert-entry-tab expert-entry-link"
-      >
-        専門家・経験者はこちら
-      </Link>
+          .expert-entry-tab参照）。これはあくまで未ログインの専門家・経験者向けの
+          「ログイン入り口」なので、すでに専門家としてログイン中はaccount-tab側
+          （バッジ付きの「アカウント」）が同じ役割を果たしており二重表示になって
+          しまうため、専門家ログイン中は非表示にする（2026-12-07、「経験者でログイン
+          してるときもでてくるのはいいのかな？」との指摘を受けて対応）。 */}
+      {!expertStatus?.loggedIn && (
+        <Link href="/expert/login" className="expert-entry-tab expert-entry-link">
+          専門家・経験者はこちら
+        </Link>
+      )}
 
       <span className="supervision-note">
         {supervised ? '専門家監修済み' : '専門家監修：準備中・ベータ版・無料でお試しいただけます'}
