@@ -38,7 +38,9 @@ export default async function EditorialPolicyPage() {
           <div>
             <div style={{ fontWeight: 700, fontSize: 13 }}>運営者</div>
             <div className="qtext">
-              教育情報メディア「manapri」の運営者が個人で企画・開発・運営しています。教育・子育て分野を中心に、複数の仕事を並行して行っています。くわしい経歴は<Link href="/about">「どうする先生とは」ページ</Link>をご覧ください。運営者情報（屋号・所在地・連絡先）は<Link href="/tokushoho">特定商取引法に基づく表記</Link>に記載しています。
+              教育情報メディア「
+              <a href="https://manapri.net/" target="_blank" rel="noopener noreferrer">manapri</a>
+              」の運営者が個人で企画・開発・運営しています。教育・子育て分野を中心に、複数の仕事を並行して行っています。くわしい経歴は<Link href="/about">「どうする先生とは」ページ</Link>をご覧ください。運営者情報（屋号・所在地・連絡先）は<Link href="/tokushoho">特定商取引法に基づく表記</Link>に記載しています。
             </div>
           </div>
 
