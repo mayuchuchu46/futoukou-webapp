@@ -1,0 +1,312 @@
+// 不登校関連の「イベント・セミナー情報」。
+//
+// 2026-12-07追加。助成金・支援制度タブ（josei）と同じ「都道府県選択→一覧表示」の
+// パターンを踏襲しつつ、イベント特有の事情（対象が保護者／専門職・支援者で分かれる、
+// 開催形式がオンライン・会場・オンデマンドで分かれる、開催日を過ぎたら実害になる）に
+// 対応したデータ構造にしている。
+//
+// 助成金データ（freeschoolSubsidies.ts）と違い、イベントは開催日・申込締切を過ぎたら
+// 「申し込めない情報」になってしまうため、このファイルは定期的な手動キュレーションが
+// 前提（週1回程度を目安）。表示側（lib/events.ts の isEventCurrent）で、
+// eventDate・applicationDeadlineのいずれかが過去日になったものは自動的に一覧から除外する。
+//
+// 2026-12-07時点でWeb検索・WebFetchにより自治体公式サイト・大学公式サイト等の一次情報で
+// 確認した内容のみを掲載。推測による補完はしていない（詳細はプロジェクトの
+// futoukou-event-page-content-plan.md参照）。
+export type EventTarget = 'parent' | 'professional' | 'both';
+export type EventFormat = 'online' | 'venue' | 'ondemand';
+
+export type FutokoEvent = {
+  id: string;
+  title: string;
+  organizer: string;
+  target: EventTarget;
+  format: EventFormat;
+  prefecture: string | null; // 会場開催の場合のみ。オンライン・オンデマンドはnull（全国扱い）
+  eventDate: string | null; // 'YYYY-MM-DD'。オンデマンド（期間無制限）はnull
+  eventDateLabel: string; // 表示用（日時・曜日・時間帯）
+  applicationDeadline: string | null; // 'YYYY-MM-DD'
+  fee: number; // 円。無料は0
+  feeLabel: string; // 表示用（「無料」「5,500円（税込）」等）
+  description: string;
+  url: string;
+  sourceLabel: string; // 出典（裏取り用）
+  note?: string;
+};
+
+export const EVENTS: FutokoEvent[] = [
+  // ── 保護者向け ──────────────────────────
+  {
+    id: 'tokyo-hiroba-2027-01-30',
+    title: '不登校の子供を支える保護者のひろば（多摩地域・対面）',
+    organizer: '東京都（生活文化局・子供政策連携室）',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-01-30',
+    eventDateLabel: '2027年1月30日(土) 13:30〜16:15',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（託児サービスあり・予約制）',
+    description:
+      '都内在住の不登校または不登校傾向の小中学生の保護者を対象に、公的支援機関・フリースクール等のブースを回って情報収集できるイベント。東京たま未来メッセで開催。',
+    url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
+    sourceLabel: '東京都報道発表資料（2026-11-06）',
+  },
+  {
+    id: 'tokyo-hiroba-2027-02-07',
+    title: '不登校の子供を支える保護者のひろば（区部・対面）',
+    organizer: '東京都（生活文化局・子供政策連携室）',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-02-07',
+    eventDateLabel: '2027年2月7日(日) 13:30〜16:15',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（託児サービスあり・予約制）',
+    description:
+      '都内在住の不登校または不登校傾向の小中学生の保護者を対象に、公的支援機関・フリースクール等のブースを回って情報収集できるイベント。東京国際フォーラムで開催。',
+    url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
+    sourceLabel: '東京都報道発表資料（2026-11-06）',
+  },
+  {
+    id: 'tokyo-hiroba-2027-02-20',
+    title: '不登校の子供を支える保護者のひろば（都内全域・オンライン）',
+    organizer: '東京都（生活文化局・子供政策連携室）',
+    target: 'parent',
+    format: 'online',
+    prefecture: null,
+    eventDate: '2027-02-20',
+    eventDateLabel: '2027年2月20日(土) 13:30〜16:15',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      '対面開催と同内容を、都内全域を対象にオンラインで実施。公的支援機関・フリースクール等のブースをオンラインで回れる。',
+    url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
+    sourceLabel: '東京都報道発表資料（2026-11-06）',
+  },
+  {
+    id: 'suginami-ibasho-2026-12-20',
+    title: '保護者の居場所「#不登校は不幸じゃない in 杉並」(12月)',
+    organizer: '杉並区教育委員会後援',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2026-12-20',
+    eventDateLabel: '2026年12月20日(日) 10:30〜11:30',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（定員6名）',
+    description:
+      'テーマ「2026年、子どもの『できていること』を見つける会」。不登校や行き渋りのある子をもつ保護者同士で話す対話の場。明光フリースクール南阿佐ヶ谷新高円寺校にて。',
+    url: 'mailto:futoukouhafukoujanai@gmail.com',
+    sourceLabel: '杉並区公式PDF',
+    note: '電話対応なし。メールでの問合せのみ。',
+  },
+  {
+    id: 'suginami-ibasho-2027-01-17',
+    title: '保護者の居場所「#不登校は不幸じゃない in 杉並」(1月)',
+    organizer: '杉並区教育委員会後援',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-01-17',
+    eventDateLabel: '2027年1月17日(日) 10:30〜11:30',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（定員6名）',
+    description:
+      'テーマ「頑張りすぎる親のためのおしゃべり会」。不登校や行き渋りのある子をもつ保護者同士で話す対話の場。',
+    url: 'mailto:futoukouhafukoujanai@gmail.com',
+    sourceLabel: '杉並区公式PDF',
+  },
+  {
+    id: 'suginami-ibasho-2027-02-21',
+    title: '保護者の居場所「#不登校は不幸じゃない in 杉並」(2月)',
+    organizer: '杉並区教育委員会後援',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-02-21',
+    eventDateLabel: '2027年2月21日(日) 10:30〜11:30',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（定員6名）',
+    description: 'テーマ「不登校と進路〜中学卒業後を考える〜」。',
+    url: 'mailto:futoukouhafukoujanai@gmail.com',
+    sourceLabel: '杉並区公式PDF',
+  },
+  {
+    id: 'fukuoka-hanashiai-2026-12-19',
+    title: '不登校の悩み語り合いませんか(12月)',
+    organizer: '福岡市教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '福岡県',
+    eventDate: '2026-12-19',
+    eventDateLabel: '2026年12月19日(土) 10:00〜12:00',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（定員10名程度・要事前申込）',
+    description:
+      '不登校で悩む保護者が集まり、わが子との向き合い方を共に考える継続講座。福岡市立健康づくりサポートセンター（あいれふ）にて。毎月第4土曜開催（12月は第3土曜）。',
+    url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
+    sourceLabel: '福岡市教育委員会公式PDF',
+  },
+  {
+    id: 'fukuoka-hanashiai-2027-01-23',
+    title: '不登校の悩み語り合いませんか(1月)',
+    organizer: '福岡市教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '福岡県',
+    eventDate: '2027-01-23',
+    eventDateLabel: '2027年1月23日(土) 10:00〜12:00',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料（定員10名程度・要事前申込）',
+    description: '前項と同じ継続講座の1月回。',
+    url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
+    sourceLabel: '福岡市教育委員会公式PDF',
+  },
+
+  // ── 専門職・支援者向け ──────────────────────────
+  {
+    id: 'shinri-office-k-3step',
+    title: '3ステップで学ぶ不登校支援 -知っておきたい援助の実際-',
+    organizer: '（株）心理オフィスK',
+    target: 'professional',
+    format: 'ondemand',
+    prefecture: null,
+    eventDate: null,
+    eventDateLabel: 'オンデマンド配信（視聴期間無期限）・視聴時間約5時間',
+    applicationDeadline: null,
+    fee: 5500,
+    feeLabel: '5,500円（税込）',
+    description:
+      '講師：八巻絢子先生（こころの相談室はたご）、大迫元祐希先生（臨床心理士・公認心理師）。臨床心理士更新ポイント有。',
+    url: 'https://s-office-k.com',
+    sourceLabel: 'ユーザー提供スクリーンショット（X投稿）',
+  },
+  {
+    id: 'fukuoka-pu-freeschool-kenshu-2',
+    title: 'フリースクール職員等研修会（第2回）',
+    organizer: '福岡県（福岡県立大学「不登校・ひきこもりサポートセンター」委託）',
+    target: 'professional',
+    format: 'venue',
+    prefecture: '福岡県',
+    eventDate: '2026-12-17',
+    eventDateLabel: '2026年12月17日(木) 13:30〜14:30（個別相談会14:40〜15:30）',
+    applicationDeadline: '2026-12-15',
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      'フリースクール関係者等（開設予定・立ち上げたばかりの団体含む）向け。会場（福岡県立大学）・Zoom選択可。テーマ「フリースクールの役割」。',
+    url: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
+    sourceLabel: '福岡県公式サイト',
+  },
+  {
+    id: 'fukuoka-pu-freeschool-kenshu-3',
+    title: 'フリースクール職員等研修会（第3回）',
+    organizer: '福岡県（福岡県立大学「不登校・ひきこもりサポートセンター」委託）',
+    target: 'professional',
+    format: 'venue',
+    prefecture: '福岡県',
+    eventDate: '2027-01-22',
+    eventDateLabel: '2027年1月22日(金) 13:30〜14:30（個別相談会14:40〜15:30）',
+    applicationDeadline: '2027-01-20',
+    fee: 0,
+    feeLabel: '無料',
+    description: 'テーマ「フリースクールにおける連携支援」。会場（福岡県立大学）・Zoom選択可。',
+    url: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
+    sourceLabel: '福岡県公式サイト',
+  },
+  {
+    id: 'aichi-ondemand-training',
+    title: '不登校支援オンデマンド研修動画',
+    organizer: '愛知県総合教育センター',
+    target: 'professional',
+    format: 'ondemand',
+    prefecture: null,
+    eventDate: null,
+    eventDateLabel: 'オンデマンド配信（視聴期限なし）・各9〜11分×3本',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      '講師：跡見学園女子大学 小栗貴弘氏。「見守る」と「放置」の違い、ゲーム・ネットとの付き合い方等。教員研修eラーニングとしても利用可能。',
+    url: 'https://www.pref.aichi.jp/soshiki/sogokyoiku-c/sr-on-demand.html',
+    sourceLabel: '愛知県公式サイト（2026年6月24日更新）',
+  },
+  {
+    id: 'ritsumeikan-online-training-2026',
+    title: '2026年度オンライン教職員研修講座「学校風土という視点からの不登校予防」ほか',
+    organizer: '独立行政法人教職員支援機構 立命館大学センター',
+    target: 'professional',
+    format: 'ondemand',
+    prefecture: null,
+    eventDate: null,
+    eventDateLabel: '配信期間：2026年6月15日〜2027年2月15日',
+    applicationDeadline: '2027-02-01',
+    fee: 0,
+    feeLabel: '無料（自由に申込可）',
+    description:
+      '講師：大阪大学大学院 西村倫子准教授。不登校予防を学校風土づくりの視点から考える講座。他8講座と合わせて計9講座をオンデマンド配信。',
+    url: 'https://www.ritsumei.ac.jp/kyoken-n/news/detail/?id=38',
+    sourceLabel: '立命館大学センター公式サイト',
+  },
+  {
+    id: 'apca-nishizawa-2026-12-12',
+    title: '西澤哲先生特別セミナー「子どもの思いを聴くこと」',
+    organizer: '認定NPO法人 児童虐待防止協会（APCA）',
+    target: 'professional',
+    format: 'venue',
+    prefecture: '大阪府',
+    eventDate: '2026-12-12',
+    eventDateLabel: '2026年12月12日(土) 13:30〜16:30',
+    applicationDeadline: '2026-12-09',
+    fee: 3000,
+    feeLabel: '3,000円',
+    description:
+      '子どもと保護者に関わる支援者・専門職の方対象。会場開催のみ（オンライン配信なし）。エル・おおさか 本館7階708室。',
+    url: 'https://2026special-seminar.peatix.com',
+    sourceLabel: 'ユーザー提供スクリーンショット（X投稿）',
+    note: '申込締切が近いため、締切後は一覧から自動的に除外される。',
+  },
+];
+
+const TARGET_LABEL: Record<EventTarget, string> = {
+  parent: '保護者向け',
+  professional: '専門職・支援者向け',
+  both: '保護者・専門職どちらも',
+};
+
+const FORMAT_LABEL: Record<EventFormat, string> = {
+  online: 'オンライン',
+  venue: '会場開催',
+  ondemand: 'オンデマンド（いつでも視聴可）',
+};
+
+export function eventTargetLabel(target: EventTarget): string {
+  return TARGET_LABEL[target];
+}
+
+export function eventFormatLabel(format: EventFormat): string {
+  return FORMAT_LABEL[format];
+}
+
+// 開催日・申込締切のいずれかが過去日（JST基準）になったイベントは一覧から除外する
+// （futoukou-event-feature-concept.mdで指摘した「終了済みイベントを載せ続けると実害に
+// なる」という課題への対応）。オンデマンド（eventDateがnull）は、申込締切も無ければ
+// 常に表示対象とする。
+export function isEventCurrent(event: FutokoEvent, todayJst: string): boolean {
+  const deadlineOk = !event.applicationDeadline || event.applicationDeadline >= todayJst;
+  const dateOk = !event.eventDate || event.eventDate >= todayJst;
+  return deadlineOk && dateOk;
+}
+
+export function getCurrentEvents(todayJst: string): FutokoEvent[] {
+  return EVENTS.filter((e) => isEventCurrent(e, todayJst));
+}

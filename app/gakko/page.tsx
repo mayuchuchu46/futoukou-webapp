@@ -29,7 +29,10 @@ import ShienExplorer from './ShienExplorer';
 import TsushinExplorer from './TsushinExplorer';
 import TeijiExplorer from './TeijiExplorer';
 import JoseiExplorer from './JoseiExplorer';
+import EventExplorer from './EventExplorer';
 import RelatedConsultations from './RelatedConsultations';
+import { EVENTS } from '@/lib/data/events';
+import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // 「学びの多様化学校」（旧：不登校特例校）と「フリースクール（民間施設）」の
 // 全国検索ページ。前者は文部科学省の指定校一覧（MANABI_TAYOUKA_GAKKO）を、
@@ -44,7 +47,7 @@ import RelatedConsultations from './RelatedConsultations';
 // データはいずれも公的機関の公開情報で著作権上の問題がなく、更新頻度も低いため、
 // Supabaseにテーブルを作らずアプリ内の静的データとして持つ（「時間をかけたくない」との
 // 方針に合わせた最小実装）。
-export type GakkoType = 'gakko' | 'free' | 'online' | 'shien' | 'tsushin' | 'josei' | 'teiji' | 'alternative' | 'innovative';
+export type GakkoType = 'gakko' | 'free' | 'online' | 'shien' | 'tsushin' | 'josei' | 'teiji' | 'alternative' | 'innovative' | 'event';
 
 // 各タブに対応する、lib/searchTags.tsのテーマ語（実際の相談投稿を関連付けて表示する
 // ために使う）。「このページに学びの多様化学校に関する相談の投稿も載っているといい」
@@ -76,7 +79,9 @@ export function normalizeGakkoType(rawType?: string): GakkoType {
                 ? 'alternative'
                 : rawType === 'innovative'
                   ? 'innovative'
-                  : 'gakko';
+                  : rawType === 'event'
+                    ? 'event'
+                    : 'gakko';
 }
 
 // タブ（type）ごとのOGPタイトル・説明文・Xシェア文言。以前は全タブ共通の
@@ -166,6 +171,13 @@ const PAGE_CONTENT: Record<GakkoType, GakkoPageContent> = {
       '自由の森学園・シュタイナー学園・きのくに子どもの村学園・軽井沢風越学園など、独自の教育方針を掲げる認可私立学校（一条校）を全国から探せます。卒業すると公的な卒業資格が得られる、学校教育法上の「学校」です。',
     tweetText:
       '不登校のお子さんがいるご家庭へ。自由の森学園・シュタイナー学園・きのくに子どもの村学園など、独自の教育方針を掲げる認可私立学校を全国から探せます。',
+  },
+  event: {
+    title: `不登校関連のイベント・セミナー情報｜${SITE_NAME}`,
+    description:
+      '不登校の保護者向け座談会・相談会や、専門職・支援者向けの研修・セミナーなど、参加できるイベント情報をまとめて探せます。対象・開催形式・都道府県から絞り込めます。',
+    tweetText:
+      '不登校に関するイベント・セミナー情報をまとめました。保護者向けの座談会から専門職向け研修まで、今参加できるものを探せます。',
   },
 };
 
@@ -418,6 +430,20 @@ export default async function GakkoPage({
               >
                 助成金・支援制度
               </Link>
+
+              <span className="chip-group-divider" aria-hidden="true" />
+
+              {/* 単独：イベント・セミナー情報（2026-12-07追加）。保護者向け座談会・
+                  相談会から専門職・支援者向け研修まで、都道府県・会場開催有無を
+                  問わず横断的に探せる入口。助成金・支援制度と同じく性質が異なるため
+                  独立した区切りに置く。 */}
+              <Link
+                href="/gakko?type=event"
+                className={`chip chip-tag${type === 'event' ? ' active' : ''}`}
+                style={{ textDecoration: 'none' }}
+              >
+                イベント・セミナー情報
+              </Link>
             </div>
           </div>
           {/* 「学びの多様化学校とは」の説明は、都道府県を選んで絞り込んだ後の画面でも
@@ -552,6 +578,18 @@ export default async function GakkoPage({
               </div>
               <div className="muted" style={{ fontSize: 12 }}>
                 基本的にお住まいの都道府県・通える範囲の学校が対象です（通信制高校のような「広域」入学の仕組みはありません）。募集の有無・学科・入学条件は学校ごとに大きく異なるため、気になる学校が見つかったら学校または教育委員会に直接お問い合わせください。
+              </div>
+            </div>
+          )}
+
+          {type === 'event' && (
+            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+              <div className="answer-label" style={{ fontSize: 14 }}>イベント・セミナー情報とは</div>
+              <div className="qtext">
+                不登校の保護者向けの座談会・相談会・交流会や、臨床心理士・教員・フリースクール職員など専門職・支援者向けの研修・セミナー情報をまとめています。
+              </div>
+              <div className="muted" style={{ fontSize: 12 }}>
+                開催日・申込締切を過ぎたイベントは自動的に一覧から除外されます。それでも定員超過・内容変更等の可能性があるため、参加前に必ず公式ページでご確認ください。
               </div>
             </div>
           )}
@@ -706,6 +744,9 @@ export default async function GakkoPage({
               都道府県を選んでも一覧を見る手段が無かった（学び場UI/UX見直しの指摘）。
               他タブと同じ都道府県選択＋一覧パターンに統合。 */}
           {type === 'josei' && <JoseiExplorer initialPref={selected} initialCity={city ?? null} />}
+
+          {/* イベント・セミナー情報タブ（2026-12-07追加）。EventExplorer.tsx参照。 */}
+          {type === 'event' && <EventExplorer initialPref={selected} />}
 
           {/* オルタナティブスクール一覧（認可外施設のみ、2026-11-08より）。
               一条校タイプは「独自教育の私立学校」タブ（innovative）へ移動した。 */}
@@ -888,17 +929,17 @@ export default async function GakkoPage({
               「ボタン大きくおきたいね」との指摘を受けて）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>
-              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : '学びの多様化学校'}について相談してみませんか？
+              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : type === 'event' ? '不登校関連のイベント' : '学びの多様化学校'}について相談してみませんか？
             </div>
             <div className="qtext">
-              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : '学びの多様化学校'}が合うかどうかも含め、今のお子さんの状況からどうする先生が一緒に考えます。登録不要・匿名で利用できます。
+              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : type === 'event' ? '不登校関連のイベント' : '学びの多様化学校'}が合うかどうかも含め、今のお子さんの状況からどうする先生が一緒に考えます。登録不要・匿名で利用できます。
             </div>
             <Link
               href="/ask"
               className="btn-primary sidebar-ask-btn-pink"
               style={{ textDecoration: 'none', width: '100%' }}
             >
-              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : '学びの多様化学校'}について相談する →
+              {type === 'free' ? 'フリースクール' : type === 'online' ? 'オンラインフリースクール' : type === 'shien' ? '教育支援センター' : type === 'tsushin' ? '通信制高校' : type === 'teiji' ? '定時制高校' : type === 'josei' ? '助成金・支援制度' : type === 'alternative' ? 'オルタナティブスクール' : type === 'innovative' ? '独自教育の私立学校' : type === 'event' ? '不登校関連のイベント' : '学びの多様化学校'}について相談する →
             </Link>
           </div>
 

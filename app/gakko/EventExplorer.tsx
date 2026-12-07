@@ -1,0 +1,240 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  EVENTS,
+  eventFormatLabel,
+  eventTargetLabel,
+  getCurrentEvents,
+  type EventFormat,
+  type EventTarget,
+} from '@/lib/data/events';
+import { PREFECTURES } from '@/lib/data/prefectures';
+import { todayJstDateString } from '@/lib/dailyQuestions';
+
+// イベント・セミナー情報タブ（2026-12-07追加）。助成金・支援制度タブ（JoseiExplorer.tsx）
+// と同じ都道府県選択パターンを踏襲しつつ、助成金には無い2軸（対象：保護者／専門職、
+// 形式：オンライン／会場／オンデマンド）での絞り込みを追加している。
+//
+// イベントは助成金と違って鮮度要求が高く、開催日・申込締切を過ぎた情報を載せ続けると
+// 実害になる（futoukou-event-feature-concept.md参照）。そのため一覧には
+// getCurrentEvents（lib/data/events.ts）でフィルタ済みの「今まだ申し込める」ものだけを
+// 表示し、過去日になったものは表示側で自動的に除外する。
+const TARGET_OPTIONS: { value: EventTarget | 'all'; label: string }[] = [
+  { value: 'all', label: 'すべて' },
+  { value: 'parent', label: '保護者向け' },
+  { value: 'professional', label: '専門職・支援者向け' },
+];
+
+const FORMAT_OPTIONS: { value: EventFormat | 'all'; label: string }[] = [
+  { value: 'all', label: 'すべて' },
+  { value: 'online', label: 'オンライン' },
+  { value: 'venue', label: '会場開催' },
+  { value: 'ondemand', label: 'オンデマンド' },
+];
+
+function formatDeadlineNote(applicationDeadline: string | null, todayJst: string): string | null {
+  if (!applicationDeadline) return null;
+  const diffDays = Math.round(
+    (new Date(applicationDeadline).getTime() - new Date(todayJst).getTime()) / 86400000
+  );
+  if (diffDays <= 3) {
+    return `申込締切まであと${Math.max(diffDays, 0)}日（${applicationDeadline}まで）`;
+  }
+  return `申込締切：${applicationDeadline}`;
+}
+
+export default function EventExplorer({ initialPref }: { initialPref: string | null }) {
+  const [target, setTarget] = useState<EventTarget | 'all'>('all');
+  const [format, setFormat] = useState<EventFormat | 'all'>('all');
+  const [pref, setPref] = useState<string | null>(initialPref);
+
+  const todayJst = todayJstDateString();
+  const current = getCurrentEvents(todayJst);
+
+  const filtered = current
+    .filter((e) => target === 'all' || e.target === target || e.target === 'both')
+    .filter((e) => format === 'all' || e.format === format)
+    .filter((e) => !pref || e.prefecture === pref || e.prefecture === null)
+    .sort((a, b) => {
+      // オンデマンド（eventDate=null）は常に後ろ、日付があるものは開催が近い順
+      if (!a.eventDate && !b.eventDate) return 0;
+      if (!a.eventDate) return 1;
+      if (!b.eventDate) return -1;
+      return a.eventDate.localeCompare(b.eventDate);
+    });
+
+  const prefCounts = new Map<string, number>();
+  for (const e of current) {
+    if (e.prefecture) prefCounts.set(e.prefecture, (prefCounts.get(e.prefecture) ?? 0) + 1);
+  }
+
+  return (
+    <>
+      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>対象で絞り込む</div>
+        <div className="chip-row chip-row-wrap">
+          {TARGET_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => setTarget(opt.value)}
+              className={`chip chip-tag${target === opt.value ? ' active' : ''}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>開催形式で絞り込む</div>
+        <div className="chip-row chip-row-wrap">
+          {FORMAT_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => setFormat(opt.value)}
+              className={`chip chip-tag${format === opt.value ? ' active' : ''}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>{pref ? '都道府県を選び直す（会場開催のみ対象）' : '都道府県で絞り込む（会場開催のみ対象）'}</div>
+        <select
+          className="input"
+          value={pref || ''}
+          onChange={(e) => setPref(e.target.value || null)}
+        >
+          <option value="">都道府県を選択…（オンライン・オンデマンドは常に表示）</option>
+          {PREFECTURES.map((p) => (
+            <option key={p} value={p}>
+              {p}
+              {prefCounts.has(p) ? `（${prefCounts.get(p)}）` : ''}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>
+          今参加できるイベント・セミナー（{filtered.length}件）
+        </div>
+        {filtered.length === 0 ? (
+          <div className="muted">
+            条件に一致するイベントは見つかりませんでした。絞り込みを変えてお試しください。
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
+            {filtered.map((e) => {
+              const deadlineNote = formatDeadlineNote(e.applicationDeadline, todayJst);
+              return (
+                <a
+                  key={e.id}
+                  href={e.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'block',
+                    border: '1px solid var(--border)',
+                    borderRadius: 12,
+                    padding: '12px 14px',
+                    width: '100%',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: 999,
+                        background: e.target === 'professional' ? 'var(--slate-bg)' : 'var(--teal-bg)',
+                        color: e.target === 'professional' ? 'var(--slate-text)' : 'var(--teal-text)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {eventTargetLabel(e.target)}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: 999,
+                        background: 'var(--clay-bg)',
+                        color: 'var(--clay-text)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {eventFormatLabel(e.format)}
+                    </span>
+                    {e.fee === 0 && (
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                          background: 'var(--moss-bg)',
+                          color: 'var(--moss-text)',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        無料
+                      </span>
+                    )}
+                  </div>
+                  <div className="qtext" style={{ fontWeight: 700 }}>{e.title}</div>
+                  <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{e.organizer}</div>
+                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{e.eventDateLabel}</div>
+                  {deadlineNote && (
+                    <div
+                      className="muted"
+                      style={{
+                        fontSize: 12,
+                        marginTop: 2,
+                        fontWeight: e.applicationDeadline && e.applicationDeadline <= todayJst ? 700 : 400,
+                        color:
+                          e.applicationDeadline &&
+                          Math.round((new Date(e.applicationDeadline).getTime() - new Date(todayJst).getTime()) / 86400000) <= 3
+                            ? 'var(--clay-text)'
+                            : undefined,
+                      }}
+                    >
+                      {deadlineNote}
+                    </div>
+                  )}
+                  <div className="qtext" style={{ fontSize: 13, marginTop: 6 }}>{e.description}</div>
+                  <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
+                    参加費：{e.feeLabel}
+                    {e.prefecture ? `・会場：${e.prefecture}` : ''}
+                  </div>
+                  <div style={{ fontSize: 12, marginTop: 6, fontWeight: 700, color: 'var(--orange-text)' }}>
+                    詳細・申込みはこちら ›
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>このページのイベント情報について</div>
+        <div className="qtext">
+          不登校に関連するイベント・セミナー情報には全国統一の一覧が存在しないため、自治体・大学・NPO・民間団体等のWeb公開情報をもとに手動で収集しています。開催日・申込締切を過ぎたものは自動的に一覧から除外していますが、定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず各イベントの公式ページで最新情報をご確認ください。
+        </div>
+        <div className="muted" style={{ fontSize: 12 }}>
+          全{EVENTS.length}件のうち、現在申込可能なもの：{current.length}件（最終更新：2026年12月7日）
+        </div>
+      </div>
+    </>
+  );
+}

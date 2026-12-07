@@ -13,6 +13,7 @@ import PcSidebar from '@/components/PcSidebar';
 import TodayQuestionTeaser from '@/components/TodayQuestionTeaser';
 import NewsTeaser from '@/components/NewsTeaser';
 import FutoukouDataTeaser from '@/components/FutoukouDataTeaser';
+import EventsCalendarTeaser from '@/components/EventsCalendarTeaser';
 import KotobaTeaser from '@/components/KotobaTeaser';
 import GohoubiTeaser from '@/components/GohoubiTeaser';
 import GorokuTeaser from '@/components/GorokuTeaser';
@@ -535,6 +536,13 @@ export default function HomeClient({
                 <FutoukouDataTeaser />
               </div>
             )}
+
+            {/* 「参加できるイベント・セミナー」カレンダー（2026-12-07追加）。
+                「イベントページができたらTOPにも出したい、カレンダー形式で色々参加
+                できる感じにしたい」との要望を受けて、ニュース・データと同じ「毎日
+                中身が変わりうる」系コンテンツとしてこの位置に設置。イベントが1件も
+                無い時はEventsCalendarTeaser内部でnullを返す。 */}
+            {showExtras && <EventsCalendarTeaser />}
 
             {/* PCではサイド側に同じものを出すので、ここはモバイル専用（960px以上では非表示）。
                 見出しテキスト「気になるテーマから探す」は、スマホでは無くても
