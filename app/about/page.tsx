@@ -142,6 +142,12 @@ export default async function AboutPage() {
           <div className="qtext">
             <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ・どうする先生語録</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
           </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <Link href="/shindan/mimamori" className="btn-secondary">見守り力タイプ診断</Link>
+            <Link href="/kotoba" className="btn-secondary">子どもの本音翻訳</Link>
+            <Link href="/gohoubi" className="btn-secondary">親のご褒美クラブ</Link>
+            <Link href="/goroku" className="btn-secondary">どうする先生語録</Link>
+          </div>
           <div className="qtext">
             <strong>子どもとの関わり方 実践プログラム（有料）</strong>：現役スクールカウンセラーである公認心理師が、オンラインワークショップ・個別カウンセリング・オンラインコミュニティで3ヶ月間伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。
           </div>
