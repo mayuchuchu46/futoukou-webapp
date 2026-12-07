@@ -20,6 +20,9 @@ export default function Footer() {
         <Link href="/terms">利用規約・免責事項</Link>
         <Link href="/privacy">プライバシーポリシー</Link>
         <Link href="/tokushoho">特定商取引法に基づく表記</Link>
+        {/* 編集方針ページ（2026-12-08追加）。運営者情報・情報の確認方法への導線を
+            フッターからも張っておく。 */}
+        <Link href="/editorial-policy">編集方針・情報の正確性について</Link>
       </nav>
       {/* 専門家・経験者としてすでに登録した人が、自分のダッシュボード・
           プロフィール編集にたどり着く入り口がURLを知っている人しか使えない状態

@@ -71,6 +71,22 @@ export default async function AboutPage() {
           </div>
         </div>
 
+        {/* 運営者プロフィール（2026-12-08追加）。もしもアフィリエイトのメディア登録審査で
+            「運営者自身の考察・実体験が含まれているか判断し難い」という理由で削除された
+            ことを受けて追加（claude/futoukou-moshimo-affiliate-saishinsei-plan.md参照）。
+            noteで実名・実体験ベースの発信をしている内容（note.com/manaprimayumin）を
+            このサイト向けに要約して掲載している。 */}
+        <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>運営者について</div>
+          <div className="qtext">
+            「どうする先生」は、森 真弓（屋号：manapri）が個人で企画・開発・運営しています。2007〜2011年、株式会社gumiの創業メンバーとしてWebデザイナー・クリエイティブディレクターを務めた後、独立。オンラインフリースクール「aini school」の立ち上げ・運営、教育情報メディア「manapri」の運営など、教育・子育て分野の仕事を複数並行して続けています。
+          </div>
+          <div className="qtext">
+            manapriの運営を通じて、不登校に関する保護者の方からのご相談や声に日々接する中で、「今すぐ誰かに話を聞いてほしい」というときに、登録や予約なしですぐに相談できる場所が少ないと感じたことがこのサイトを作ったきっかけです。
+          </div>
+          <Link href="/editorial-policy" className="btn-secondary">運営者情報・情報の確認方法をもっと見る</Link>
+        </div>
+
         {/* 「どうする先生とは」の一文だけではサービス全体像が伝わりにくいとの指摘を
             受けて、できること・対応する悩み・使い方の流れの3点を追加した
             （2026-10-13）。 */}

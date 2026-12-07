@@ -35,6 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 無くsitemapにも含めていなかったが、metadataを追加したのに合わせて
     // 追加した（2026-10-14、SEO対策の一環）。
     { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    // 編集方針・情報の正確性についてのページ（2026-12-08追加）。
+    { url: `${SITE_URL}/editorial-policy`, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${SITE_URL}/support`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE_URL}/theme`, changeFrequency: 'weekly', priority: 0.5 },
     // 不登校に関する最新ニュースまとめページ（2026-10-29追加）。
