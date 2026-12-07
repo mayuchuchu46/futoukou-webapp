@@ -235,7 +235,11 @@ export default function HomeClient({
     initialSort === 'views' || initialSort === 'senpai' || initialSort === 'expert' ? initialSort : 'new'
   );
   const [items, setItems] = useState<Consultation[]>(initialItems);
-  const PAGE_SIZE = 8;
+  // 「スマホで下までいくのが長い、みんなの投稿の表示をもうちょい短くしたい」との
+  // 指摘を受けて、初期表示件数を8→5に減らした（2026-12-07）。これに伴い
+  // AUTO_LOAD_MAX（PAGE_SIZEの3倍）も24→15に下がり、自動読み込みから
+  // 「もっと見る」ボタン切り替えまでの長さも短縮される。
+  const PAGE_SIZE = 5;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // 「読み込み中…」での出し入れで一覧末尾のsentinel要素が一度消えて作り直される
   // （loadingがtrueの間はDOMから外れる）ため、useRefではなくstateで持ち、
