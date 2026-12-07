@@ -537,13 +537,6 @@ export default function HomeClient({
               </div>
             )}
 
-            {/* 「参加できるイベント・セミナー」カレンダー（2026-12-07追加）。
-                「イベントページができたらTOPにも出したい、カレンダー形式で色々参加
-                できる感じにしたい」との要望を受けて、ニュース・データと同じ「毎日
-                中身が変わりうる」系コンテンツとしてこの位置に設置。イベントが1件も
-                無い時はEventsCalendarTeaser内部でnullを返す。 */}
-            {showExtras && <EventsCalendarTeaser />}
-
             {/* PCではサイド側に同じものを出すので、ここはモバイル専用（960px以上では非表示）。
                 見出しテキスト「気になるテーマから探す」は、スマホでは無くても
                 チップ列だけで用途がわかるとのことで省略した（2026-10-15）。 */}
@@ -732,6 +725,21 @@ export default function HomeClient({
               )}
             </div>
             </div>{/* /viewtabs-card */}
+
+            {/* 「参加できるイベント・セミナー」カレンダー（2026-12-07追加）。
+                「イベントページができたらTOPにも出したい、カレンダー形式で色々参加
+                できる感じにしたい」との要望を受けて設置。当初は相談一覧（みんなの
+                投稿）より上に置いていたが、「みんなの投稿の下において、スマホの
+                場合」との指摘を受けてこの位置（相談一覧の直後）に移動した
+                （2026-12-07）。PC（960px以上）では右サイド（PcSidebar内、
+                .home-events-side）に同じものを出すので、こちらはモバイル専用
+                （.home-events-mobile、app/globals.css参照）。イベントが1件も
+                無い時はEventsCalendarTeaser内部でnullを返す。 */}
+            {showExtras && (
+              <div className="home-events-mobile">
+                <EventsCalendarTeaser />
+              </div>
+            )}
 
             {/* 以下、各種誘導バナー類。検索・絞り込み・学び場マッチングは「今すぐ使う
                 機能」として上に残し、こちらは相談一覧（viewtabs-card、＝みんなの投稿）

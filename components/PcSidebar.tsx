@@ -15,6 +15,7 @@ import KotobaTeaser from './KotobaTeaser';
 import GohoubiTeaser from './GohoubiTeaser';
 import GorokuTeaser from './GorokuTeaser';
 import MyRegionCard from './MyRegionCard';
+import EventsCalendarTeaser from './EventsCalendarTeaser';
 import { Consultation } from '@/lib/types';
 import { getUid } from '@/lib/uid';
 import { TOTAL_FACILITY_COUNT, FACILITY_COUNT_BREAKDOWN } from '@/lib/facilityCount';
@@ -267,6 +268,20 @@ export default function PcSidebar({
           （常にスクロールせず見える位置）に置いている。モバイル側はHomeClient.tsxに
           同じコンポーネントを設置している。 */}
       {!hideExperts && <LatestAnswersTeaser className="home-experts-side" />}
+
+      {/* 「参加できるイベント・セミナー」カレンダー（2026-12-07追加）。本文側
+          （HomeClient.tsx）は「みんなの投稿の下において、スマホの場合」との
+          指摘を受けてモバイル専用（.home-events-mobile）にしたため、PC
+          （960px以上）ではこちらの右コラムに同じものを表示する。期限や開催日が
+          近づくと自動的に表示されなくなる＝中身が定期的に入れ替わるコンテンツ
+          のため、語録・ご褒美クラブと同じ「更新性が高い」グループに置いた。
+          PC配置はユーザーからの明示的な指定がなかったため、この並び順の方針
+          （更新頻度順）に沿って自分で決めた。 */}
+      {isDesktop && (
+        <div className="home-events-side">
+          <EventsCalendarTeaser />
+        </div>
+      )}
 
       {/* 「どうする先生語録」の誘導バナー（2026-11-29追加）。最新の語録1件を
           プレビュー表示するため（/api/goroku/latest）、新しい語録が追加される
