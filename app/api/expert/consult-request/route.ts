@@ -58,6 +58,8 @@ export async function POST(req: NextRequest) {
 
   // メール通知（2026-11-02追加）。送信に失敗しても、記録自体は完了しているので
   // リクエスト自体は成功として返す（ダッシュボードの件数表示でフォールバックできる）。
+  // 2026-12-07、expert-pending-digestと同じ理由でリンク先を/accountから
+  // /expert/loginに修正（専門家ログインは会員とは別クッキーのため）。
   if (expert.email) {
     const role = answererName(expert.credential);
     const name = expertDisplayName(expert);
@@ -68,8 +70,8 @@ export async function POST(req: NextRequest) {
 
 ${SITE_NAME}で、あなたに相談したいという方からリクエストが届きました。
 
-アカウントページから内容を確認できます：
-${SITE_URL}/account
+ログインして内容を確認できます：
+${SITE_URL}/expert/login
 
 ${role}としてのプロフィールに、オンライン相談の受付方法（Zoomリンク等）を
 設定しておくと、相談したい方が直接そちらに進めるようになります。
