@@ -146,6 +146,19 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'saitama-asomana-woods-freeschool-happyoukai-2026-12',
+    date: '2026-12-02',
+    addedAt: '2026-12-07',
+    title: 'フリースクール2校が初の合同「活動発表会」、さいたま市浦和区で12月11〜13日開催',
+    summary:
+      'さいたま市でフリースクール「アソマナ学園」を運営するNPO法人アソマナと、東京都文京区の特例認定NPO法人Woods（新座市でフリースクール「ムササビルーム」を運営）は、2026年12月11日から13日まで、さいたま市浦和区の複合施設「コムナーレ」で「フリースクール活動発表会」を共同開催すると発表しました。会場では子どもたちの活動の様子や作品を紹介するほか、不登校や仕事・家庭の悩みについて心理士やソーシャルワーカーに無料で相談できる時間も設けられるとしています。アソマナ学園はこの発表会を毎年開いてきましたが、他団体との合同開催は今回が初めてだとしています。',
+    sourceName: 'NPO法人アソマナ（PR TIMES、Koubo.jp転載）',
+    sourceUrl: 'https://koubo.jp/press-release/prtimes/c130229_r9',
+    category: 'other',
+    // タイトル・summaryに「フリースクール」と明記されているため設定（2026-12-07）。
+    relatedThemeWord: 'フリースクール',
+  },
+  {
     id: 'tokushima-futoko-1782nin-9nenburi-gensho-2026-12',
     date: '2026-12-01',
     addedAt: '2026-12-02',
