@@ -79,7 +79,7 @@ export default async function AboutPage() {
         <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
           <div className="answer-label" style={{ fontSize: 14 }}>運営者について</div>
           <div className="qtext">
-            「どうする先生」は、教育情報メディア「manapri」の運営者が個人で企画・開発・運営しています。ITベンチャーの創業期にWebデザイナー・クリエイティブディレクターとして携わった後に独立し、オンラインフリースクール「aini school」の立ち上げ・運営、教育情報メディア「manapri」の運営など、教育・子育て分野の仕事を複数並行して続けています。
+            「どうする先生」は、教育情報メディア「manapri」の運営者が個人で企画・開発・運営しています。ITベンチャーの創業期にWebデザイナー・クリエイティブディレクターとして携わった後に独立し、教育情報メディア「manapri」の運営をはじめ、教育・子育て分野の仕事を複数並行して続けています。
           </div>
           <div className="qtext">
             manapriの運営を通じて、不登校に関する保護者の方からのご相談や声に日々接する中で、「今すぐ誰かに話を聞いてほしい」というときに、登録や予約なしですぐに相談できる場所が少ないと感じたことがこのサイトを作ったきっかけです。
