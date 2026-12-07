@@ -115,6 +115,38 @@ export default async function AboutPage() {
           <Link href="/" className="btn-secondary">みんなの相談を見る</Link>
         </div>
 
+        {/* 「サービス内容の箇所、今の提供内容と整合性あるか確認して」との指摘を受けて
+            追加（2026-12-08）。/gakko（学校・居場所データベース）・/data/futoukou
+            （データで見る不登校）・/news（不登校ニュース）・/shindan/mimamori
+            （見守り力診断）・/kotoba（本音翻訳）・/gohoubi（ご褒美クラブ）・
+            /goroku（語録）・/oyako-program（有料の親子プログラム）は、いずれも
+            既に公開済みの機能だが、上の「できること」カード（相談・伴走ノート・
+            みんなのデータ・みんなの相談のみ）には含まれておらず、/editorial-policy
+            側では「学校・施設データ」「データで見る不登校」に言及しているのに
+            /about側に対応する説明が無い、という不整合があったため追加した。 */}
+        <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>その他のコンテンツ</div>
+          <div className="qtext">
+            <strong>学校・居場所をさがす</strong>：学びの多様化学校・フリースクール・通信制高校・教育支援センターなど、全国の学校や居場所の情報を都道府県から探せます。
+          </div>
+          <Link href="/gakko" className="btn-secondary">学校・居場所をさがす</Link>
+          <div className="qtext">
+            <strong>データで見る不登校</strong>：文部科学省などの公的統計をもとに、不登校にまつわるデータをグラフでまとめています。
+          </div>
+          <Link href="/data/futoukou" className="btn-secondary">データで見る不登校を見る</Link>
+          <div className="qtext">
+            <strong>不登校ニュース</strong>：不登校に関連する国の発表・自治体の取り組み・報道などの最新ニュースをまとめています。
+          </div>
+          <Link href="/news" className="btn-secondary">不登校ニュースを見る</Link>
+          <div className="qtext">
+            <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ・どうする先生語録</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
+          </div>
+          <div className="qtext">
+            <strong>子どもとの関わり方 実践プログラム（有料）</strong>：公認心理師が伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。
+          </div>
+          <Link href="/oyako-program" className="btn-secondary">プログラムの詳細を見る</Link>
+        </div>
+
         <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
           <div className="answer-label" style={{ fontSize: 14 }}>どんな悩みに対応していますか</div>
           <div className="qtext">
