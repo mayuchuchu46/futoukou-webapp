@@ -48,6 +48,7 @@ import {
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
+  FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -874,6 +875,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.priorYear.budgetOku, unit: '億円' },
         { label: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.label, value: FUTOUKOU_BUDGET_REQUEST_R9_TOTAL.requestYear.budgetOku, unit: '億円' },
       ],
+    },
+  },
+  {
+    // 2026-12-08追加。既存の'chouki'カード（FUTOUKOU_ABSENCE_OVER_90DAYS）は欠席日数
+    // 90日以上の割合の経年推移（小中合計のみ）だったが、こちらはR6単年について
+    // 小学校・中学校それぞれの欠席日数の内訳を比較し、「長期化」の深刻さが中学校で
+    // より際立っていることを見せるカード（出典・検証経緯はfutoukouStats.tsのコメント
+    // 参照）。
+    slug: 'kessekikikan',
+    addedAt: '2026-12-08',
+    title: '欠席90日以上、中学校は6割・小学校は4割強',
+    headlineValue: `${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].juniorHighPercent}%`,
+    headlineLabel: `中学校の不登校生徒のうち欠席日数90日以上の者の割合（${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.label}、小学校は${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].elementaryPercent}%）`,
+    description: `不登校児童生徒のうち欠席日数90日以上（ほぼ通えていない状態）の割合は、小中合計では${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].totalPercent}%ですが、学校種別に見ると中学校${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].juniorHighPercent}%に対し小学校は${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].elementaryPercent}%と、中学校の方がはっきり高くなっています。逆に欠席日数30〜49日（比較的短期）の割合は小学校${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[0].elementaryPercent}%・中学校${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[0].juniorHighPercent}%と逆転しており、学年が上がるほど不登校が長期化しやすい傾向がうかがえます。`,
+    tweetText: `不登校の子のうち欠席90日以上（ほぼ通えていない状態）の割合は、中学校${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].juniorHighPercent}%・小学校${FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].elementaryPercent}%。学年が上がるほど長期化しやすい傾向がうかがえます。`,
+    chart: {
+      type: 'bars',
+      caption: '不登校児童生徒の欠席日数の内訳（学校種別、令和6年度）。',
+      stats: FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories.flatMap((c) => [
+        { label: `${c.range}（小学校）`, value: c.elementaryPercent, unit: '%' },
+        { label: `${c.range}（中学校）`, value: c.juniorHighPercent, unit: '%' },
+      ]),
     },
   },
 ];

@@ -42,6 +42,7 @@ import {
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
+  FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -187,6 +188,26 @@ export default function FutoukouDataPage() {
             <YearTrendChart data={over90TrendData} unit="%" />
             <Link href="/data/futoukou/chouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-08追加。上の「欠席90日以上の割合は55%前後で高止まり」カードは
+              小中合計のみだったが、こちらは小学校・中学校別の内訳を見せ、「長期化」の
+              深刻さが中学校でより際立っていることを示すカード（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>欠席90日以上、中学校は6割・小学校は4割強</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              不登校児童生徒のうち欠席日数90日以上の割合は、小中合計では{FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].totalPercent}%ですが、学校種別に見ると中学校{FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].juniorHighPercent}%に対し小学校は{FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[2].elementaryPercent}%と、中学校の方がはっきり高くなっています。逆に欠席30〜49日（比較的短期）は小学校{FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[0].elementaryPercent}%・中学校{FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories[0].juniorHighPercent}%と逆転しており、学年が上がるほど不登校が長期化しやすい傾向がうかがえます。
+            </div>
+            <NewsStatsChart
+              stats={FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6.categories.flatMap((c) => [
+                { label: `${c.range}（小学校）`, value: c.elementaryPercent, unit: '%' },
+                { label: `${c.range}（中学校）`, value: c.juniorHighPercent, unit: '%' },
+              ])}
+            />
+            <Link href="/data/futoukou/kessekikikan" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
             </Link>
           </div>
 
