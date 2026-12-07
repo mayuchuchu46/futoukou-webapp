@@ -381,7 +381,15 @@ export default function HomeClient({
   // ただし自動で増やし続けると、特にスマホで「みんなの相談」がどこまでも長くなり
   // 終わりが見えないとの指摘（2026-10-18）があったため、AUTO_LOAD_MAXまでは
   // スクロールで自動読み込みし、それ以降は手動の「もっと見る」ボタンに切り替える。
-  const AUTO_LOAD_MAX = PAGE_SIZE * 3; // 24件まではスクロールで自動読み込み
+  // 2026-12-07、PAGE_SIZEを3まで減らした結果、下端検知用のsentinel要素が
+  // rootMargin:400pxの判定範囲に初期表示の時点で入ってしまい、ページを開いた
+  // 瞬間に自動読み込みが連鎖してAUTO_LOAD_MAXの9件まで一気に表示される不具合が
+  // 発生した（「見る感じ10個のってるよね？」との指摘で発覚）。PAGE_SIZEが
+  // 小さいほどこの連鎖が起きやすいため、自動読み込み自体をやめ、初期表示分を
+  // 超えたら常に手動の「もっと見る」ボタンで増やす方式に変更した
+  // （AUTO_LOAD_MAX = PAGE_SIZEとして、下のuseEffectの自動読み込み条件が
+  // 最初から成立しないようにしている）。
+  const AUTO_LOAD_MAX = PAGE_SIZE; // 自動読み込みはせず、初期表示分のみで「もっと見る」に切り替える
   useEffect(() => {
     if (!loadMoreEl) return;
     const observer = new IntersectionObserver(
