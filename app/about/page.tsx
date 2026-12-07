@@ -127,9 +127,10 @@ export default async function AboutPage() {
         <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
           <div className="answer-label" style={{ fontSize: 14 }}>その他のコンテンツ</div>
           <div className="qtext">
-            <strong>学校・居場所をさがす</strong>：学びの多様化学校・フリースクール・通信制高校・教育支援センターなど、全国の学校や居場所の情報を都道府県から探せます。
+            <strong>学校・居場所をさがす</strong>：学びの多様化学校・フリースクール・通信制高校・教育支援センターなど、全国の学校や居場所の情報を都道府県から探せます。不登校に関連するイベント・セミナー情報もあわせて探せます。
           </div>
           <Link href="/gakko" className="btn-secondary">学校・居場所をさがす</Link>
+          <Link href="/gakko?type=event" className="btn-secondary">イベント・セミナー情報を見る</Link>
           <div className="qtext">
             <strong>データで見る不登校</strong>：文部科学省などの公的統計をもとに、不登校にまつわるデータをグラフでまとめています。
           </div>
@@ -142,7 +143,7 @@ export default async function AboutPage() {
             <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ・どうする先生語録</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
           </div>
           <div className="qtext">
-            <strong>子どもとの関わり方 実践プログラム（有料）</strong>：公認心理師が伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。
+            <strong>子どもとの関わり方 実践プログラム（有料）</strong>：現役スクールカウンセラーである公認心理師が、オンラインワークショップ・個別カウンセリング・オンラインコミュニティで3ヶ月間伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。
           </div>
           <Link href="/oyako-program" className="btn-secondary">プログラムの詳細を見る</Link>
         </div>
