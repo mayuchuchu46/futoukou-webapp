@@ -76,6 +76,10 @@ export default function TodayQuestionTeaser() {
 
   // キューの用意ができ、かつ今の質問に回答済みになったら、少し間を置いて次の
   // 未回答質問に自動で切り替える。キューが空なら出し切ったものとして終了扱いにする。
+  // 2026-12-07、一度「続けて出すのは1問だけ」に制限したが、「次々出てくるのは
+  // 楽しいからそれは残していい」とのことで、連続して出す仕様自体は元に戻した。
+  // 問題だったのは「結果がどこで見られるか分からない」点だったので、そちらは
+  // 下の途中状態カードに/todayへのリンクを足すことで対応している。
   useEffect(() => {
     if (!myAnswer || queue === null || exhausted) return;
     const timer = setTimeout(() => {
@@ -154,6 +158,12 @@ export default function TodayQuestionTeaser() {
 
   // 回答済みだが、まだ回答していない次のお題への切り替えを待っている間（最長
   // 900ms）は、選んだことが伝わる短い案内をこのカードのまま表示する。
+  // 2026-12-07、「次々でてくるけど、結果どこで見るの？ってなってる」との指摘を
+  // 受けて修正。以前はここに/todayへのリンクが無く、全19問を答え終えるまで
+  // 集計結果を見る導線が無かった（/todayには今答えた分も含め、これまで回答した
+  // 全質問の集計が「過去の質問」セクションに出るため、1問答えるたびに見に
+  // 行けるはずだった）。今回、この途中状態のカードにも/todayへのリンクを
+  // 常に出すようにした。
   if (!exhausted) {
     return (
       <div className="today-teaser">
@@ -163,7 +173,10 @@ export default function TodayQuestionTeaser() {
         </div>
         <div className="today-teaser-q">{questionLabel}</div>
         <div className="muted" style={{ fontSize: 12 }}>
-          回答ありがとうございます。次のお題を表示します…
+          回答ありがとうございます。次のお題を表示します…{' '}
+          <Link href="/today" style={{ textDecoration: 'underline' }}>
+            結果を見る →
+          </Link>
         </div>
       </div>
     );
