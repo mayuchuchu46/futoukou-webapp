@@ -592,17 +592,11 @@ export default async function GakkoPage({
             </div>
           )}
 
-          {type === 'event' && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-              <div className="answer-label" style={{ fontSize: 14 }}>イベント・セミナー情報とは</div>
-              <div className="qtext">
-                不登校の保護者向けの座談会・相談会・交流会や、臨床心理士・教員・フリースクール職員など専門職・支援者向けの研修・セミナー情報をまとめています。
-              </div>
-              <div className="muted" style={{ fontSize: 12 }}>
-                開催日・申込締切を過ぎたイベントは自動的に一覧から除外されます。それでも定員超過・内容変更等の可能性があるため、参加前に必ず公式ページでご確認ください。
-              </div>
-            </div>
-          )}
+          {/* 2026-12-08、UI改善：「イベント・セミナー情報とは」カードは、EventExplorer.tsx
+              末尾の「このページのイベント情報について」カードと内容が重複していた
+              （特に「過ぎたものは除外／公式ページで確認を」の注意書き）ため撤去し、
+              ここにしかなかった「対象となる情報の種類」の一文は下の説明カードへ統合した
+              （「ここもいらなくない？それか下にうつすとか」との指摘を受けて）。 */}
 
           {type === 'josei' && (
             <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
