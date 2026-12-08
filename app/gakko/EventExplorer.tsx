@@ -73,6 +73,16 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
 
   return (
     <>
+      {/* 2026-12-08、カレンダー形式の俯瞰表示をこのページ自体にも設置
+          （「カレンダーのせたい、ここにも」）。当初はフィルターと一覧の間に置いたが、
+          「最初にカレンダー持ってくるのがなんかいい気がした」との指摘を受け、
+          ページ冒頭（フィルターより前）に移動した。PC（960px以上）では
+          PcSidebar.tsx（.home-events-side）に同じものが既に出ているため、
+          .home-events-mobileで重複を避けスマホのみに表示する。 */}
+      <div className="home-events-mobile">
+        <EventsCalendarTeaser hideViewAllLink />
+      </div>
+
       {/* 2026-12-08、UI改善：対象／開催形式／都道府県の3枚に分かれていた絞り込みカードを
           1枚にまとめた。スマホで一覧にたどり着くまでが長いという過去の指摘
           （「スマホさ、下にいくまですごくながいから」）を踏まえ、.cardのpadding×2回分＋
@@ -130,15 +140,6 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
             ))}
           </select>
         </div>
-      </div>
-
-      {/* 2026-12-08、カレンダー形式の俯瞰表示をこのページ自体にも設置
-          （「カレンダーのせたい、ここにも」）。PC（960px以上）ではPcSidebar.tsx
-          （.home-events-side）に同じものが既に出ているため、.home-events-mobile
-          で重複を避けスマホのみに表示する。フィルターと一覧の間に置き、
-          日付から探すか・絞り込んで探すかを選べるようにした。 */}
-      <div className="home-events-mobile">
-        <EventsCalendarTeaser hideViewAllLink />
       </div>
 
       <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
