@@ -331,23 +331,33 @@ export default async function GakkoPage({
               「診断」ワードを使った名称「学校タイプ診断」に変更（2026-11-03）→さらに
               「学び場マッチング」に変更（2026-11-09）。選択式で絞り込むだけで個別最適化
               まではしていないため、「ぴったり」等の言い過ぎは避けた。 */}
-          <Link href="/gakko/shindan" className="card" style={{ textDecoration: 'none', color: 'inherit', alignItems: 'flex-start', gap: 4 }}>
-            <div className="answer-label" style={{ fontSize: 14 }}>学び場マッチング ›</div>
-            <div className="muted" style={{ fontSize: 12 }}>
-              学年・好きなこと・通う頻度から、お子さんに合う学校を絞り込めます。
-            </div>
-          </Link>
+          {/* 2026-12-08、UI改善：「学び場マッチング」「都道府県からまとめて探す」は
+              いずれも学校探しの入口であり、イベント・セミナー情報タブ（type=event）
+              の利用目的（開催中のイベントを探す）とは噛み合わない。このタブでは
+              ページ上部からフィルター・一覧にたどり着くまでが長いとの指摘
+              （「ここら辺がページトップに来てるのを変えたい」）を受け、イベントタブ
+              でのみこの2枚を非表示にした（他タブでは従来通り表示）。 */}
+          {type !== 'event' && (
+            <>
+              <Link href="/gakko/shindan" className="card" style={{ textDecoration: 'none', color: 'inherit', alignItems: 'flex-start', gap: 4 }}>
+                <div className="answer-label" style={{ fontSize: 14 }}>学び場マッチング ›</div>
+                <div className="muted" style={{ fontSize: 12 }}>
+                  学年・好きなこと・通う頻度から、お子さんに合う学校を絞り込めます。
+                </div>
+              </Link>
 
-          {/* 都道府県を1回選ぶだけで、助成金を含む全カテゴリをまとめて見られる
-              /gakko/matomeへの入口（2026-11-01追加）。以前からこのページ自体は存在して
-              いたが、トップから一切リンクされておらず発見できなかった（学び場UI/UX
-              見直しの指摘）。 */}
-          <Link href="/gakko/matome" className="card" style={{ textDecoration: 'none', color: 'inherit', alignItems: 'flex-start', gap: 4 }}>
-            <div className="answer-label" style={{ fontSize: 14 }}>都道府県からまとめて探す ›</div>
-            <div className="muted" style={{ fontSize: 12 }}>
-              都道府県を1つ選ぶだけで、全カテゴリをまとめて一覧できます。
-            </div>
-          </Link>
+              {/* 都道府県を1回選ぶだけで、助成金を含む全カテゴリをまとめて見られる
+                  /gakko/matomeへの入口（2026-11-01追加）。以前からこのページ自体は存在して
+                  いたが、トップから一切リンクされておらず発見できなかった（学び場UI/UX
+                  見直しの指摘）。 */}
+              <Link href="/gakko/matome" className="card" style={{ textDecoration: 'none', color: 'inherit', alignItems: 'flex-start', gap: 4 }}>
+                <div className="answer-label" style={{ fontSize: 14 }}>都道府県からまとめて探す ›</div>
+                <div className="muted" style={{ fontSize: 12 }}>
+                  都道府県を1つ選ぶだけで、全カテゴリをまとめて一覧できます。
+                </div>
+              </Link>
+            </>
+          )}
 
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>探したいものを選ぶ</div>
