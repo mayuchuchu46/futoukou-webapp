@@ -8,6 +8,7 @@ import { SITE_URL, SITE_NAME } from '@/lib/site';
 import { EVENTS, eventFormatLabel, eventTargetLabel, isEventCurrent } from '@/lib/data/events';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import PrefectureRelatedCard from '@/components/PrefectureRelatedCard';
 
 // イベント・セミナー個別詳細ページ（2026-12-08追加）。
 //
@@ -258,6 +259,12 @@ export default async function EventDetailPage({
               自治体・大学・NPO・民間団体等のWeb公開情報をもとに手動で収集しています。定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず主催者の公式ページで最新情報をご確認ください。
             </div>
           </div>
+
+          {/* 2026-12-08、「福岡のイベントだったら、福岡のスクールだったり、ニュース
+              だったりを掲載したい」との要望を受けて追加。会場開催で都道府県が
+              わかっているイベントにのみ表示する（オンライン・オンデマンドで
+              prefectureが無いイベントでは出さない）。 */}
+          {event.prefecture && <PrefectureRelatedCard prefecture={event.prefecture} />}
 
           <Link href="/gakko?type=event" className="btn-secondary">ほかのイベント・セミナーを見る</Link>
         </div>

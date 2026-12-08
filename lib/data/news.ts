@@ -1389,3 +1389,14 @@ export function getRelatedNews(currentId: string, limit = 3): NewsItem[] {
   const rest = others.filter((n) => n.category !== current.category);
   return [...sameCategory, ...rest].slice(0, limit);
 }
+
+// 指定した都道府県に関連するニュースを返す（2026-12-08、イベント個別詳細ページ
+// （/gakko/event/[id]）の下に、同じ都道府県のスクール・ニュースを関連情報として
+// 載せたいとの要望を受けて追加、components/PrefectureRelatedCard.tsx参照）。
+// relatedMunicipalityは自治体の取組記事（category: 'local'）にのみ市区町村単位で
+// 設定されているが、ここではイベント側が都道府県の情報しか持たないため、
+// 市区町村までは絞らずprefectureの一致のみで判定する。該当が無い記事が大半の
+// ため、0件を返すことも多い（その場合は呼び出し側で非表示にする）。
+export function getNewsByPrefecture(prefecture: string, limit = 3): NewsItem[] {
+  return NEWS_ITEMS.filter((n) => n.relatedMunicipality?.prefecture === prefecture).slice(0, limit);
+}
