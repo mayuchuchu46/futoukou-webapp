@@ -31,7 +31,7 @@ import TeijiExplorer from './TeijiExplorer';
 import JoseiExplorer from './JoseiExplorer';
 import EventExplorer from './EventExplorer';
 import RelatedConsultations from './RelatedConsultations';
-import { EVENTS } from '@/lib/data/events';
+import { EVENTS, EVENT_PAGE_TITLE } from '@/lib/data/events';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // 「学びの多様化学校」（旧：不登校特例校）と「フリースクール（民間施設）」の
@@ -173,7 +173,7 @@ const PAGE_CONTENT: Record<GakkoType, GakkoPageContent> = {
       '不登校のお子さんがいるご家庭へ。自由の森学園・シュタイナー学園・きのくに子どもの村学園など、独自の教育方針を掲げる認可私立学校を全国から探せます。',
   },
   event: {
-    title: `不登校関連のイベント・セミナー情報｜${SITE_NAME}`,
+    title: `${EVENT_PAGE_TITLE}｜${SITE_NAME}`,
     description:
       '不登校の保護者向け座談会・相談会や、専門職・支援者向けの研修・セミナーなど、参加できるイベント情報をまとめて探せます。対象・開催形式・都道府県から絞り込めます。',
     tweetText:

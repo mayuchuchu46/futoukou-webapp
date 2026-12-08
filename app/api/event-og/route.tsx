@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { getCurrentEvents } from '@/lib/data/events';
+import { getCurrentEvents, EVENT_PAGE_TITLE } from '@/lib/data/events';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // イベント・セミナー情報タブ（/gakko?type=event）専用のXシェア用OGP画像
@@ -47,7 +47,7 @@ export async function GET() {
   const logoSrc = `data:image/png;base64,${logoData}`;
 
   const fontData = await loadGoogleFont(
-    `どうする先生不登校編イベント・セミナー情報futoko-dosuru.com保護者向けの座談会から専門職・支援者向けの研修まで${countText}`
+    `${EVENT_PAGE_TITLE}どうする先生不登校編futoko-dosuru.com保護者向けの座談会から専門職・支援者向けの研修まで${countText}`
   );
 
   return new ImageResponse(
@@ -102,14 +102,14 @@ export async function GET() {
           <div
             style={{
               display: 'flex',
-              fontSize: 60,
+              fontSize: 56,
               fontWeight: 800,
               lineHeight: 1.4,
               color: '#2B2B28',
               maxWidth: 1020,
             }}
           >
-            不登校関連のイベント・セミナー
+            {EVENT_PAGE_TITLE}
           </div>
 
           <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: '#6B6B63', lineHeight: 1.6, maxWidth: 980 }}>

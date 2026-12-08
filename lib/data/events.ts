@@ -13,6 +13,13 @@
 // 2026-12-07時点でWeb検索・WebFetchにより自治体公式サイト・大学公式サイト等の一次情報で
 // 確認した内容のみを掲載。推測による補完はしていない（詳細はプロジェクトの
 // futoukou-event-page-content-plan.md参照）。
+// イベントタブ（/gakko?type=event）のページタイトル（サイト名の接尾辞を除いた部分）。
+// 2026-12-08、「このページのタイトルなんかいれて」との指摘を受け、Xシェア用OGP画像
+// （app/api/event-og/route.tsx）の見出しにこのページの実際のタイトルを使うように
+// した。app/gakko/page.tsxのmetadata用タイトルとOGP画像の見出しが別々に手打ちされて
+// 乖離しないよう、ここに1つだけ定義して両方から参照する。
+export const EVENT_PAGE_TITLE = '不登校関連のイベント・セミナー情報';
+
 export type EventTarget = 'parent' | 'professional' | 'both';
 export type EventFormat = 'online' | 'venue' | 'ondemand';
 
