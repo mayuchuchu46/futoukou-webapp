@@ -42,12 +42,20 @@ export default async function Image({ params }: { params: Promise<{ no: string }
 
   const fullName = school ? `${school.name}${school.branchName ? `（${school.branchName}）` : ''}` : '';
   const location = school ? `${school.prefecture}${school.city}` : '';
+  // ページ本文の「基本情報」表（学校種／設置形態／公立・私立／指定年度）と同じ4項目を
+  // チップとしてOGP画像にも載せる（2026-10-19公開時は学校名・所在地のみだったが、
+  // 「シェアする時、もうちょい情報のせたいね」との指摘を受けて2026-12-08追加）。
+  const infoChips = school
+    ? [school.schoolType, school.type, school.publicPrivate, `${school.designatedYear}指定`]
+    : [];
 
   const logoData = await readFile(join(process.cwd(), 'public/assets/sensei_logo.png'), 'base64');
   const logoSrc = `data:image/png;base64,${logoData}`;
 
-  // フォントは実際に描画する文字だけに絞って取得する（ブランド名＋バッジ文言＋学校名＋所在地）。
-  const fontData = await loadGoogleFont(`どうする先生不登校編学びの多様化学校${fullName}${location}`);
+  // フォントは実際に描画する文字だけに絞って取得する（ブランド名＋バッジ文言＋学校名＋所在地＋チップ文言）。
+  const fontData = await loadGoogleFont(
+    `どうする先生不登校編学びの多様化学校${fullName}${location}${infoChips.join('')}指定`
+  );
 
   return new ImageResponse(
     (
@@ -95,6 +103,27 @@ export default async function Image({ params }: { params: Promise<{ no: string }
           </div>
           {location && (
             <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, color: '#6B6B63' }}>{location}</div>
+          )}
+          {infoChips.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+              {infoChips.map((chip) => (
+                <div
+                  key={chip}
+                  style={{
+                    display: 'flex',
+                    background: '#FFFFFF',
+                    border: '2px solid #DDEEE8',
+                    color: '#3D7E65',
+                    fontSize: 26,
+                    fontWeight: 700,
+                    padding: '8px 22px',
+                    borderRadius: 999,
+                  }}
+                >
+                  {chip}
+                </div>
+              ))}
+            </div>
           )}
         </div>
 
