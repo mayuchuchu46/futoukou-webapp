@@ -22,7 +22,9 @@ function toDateKey(y: number, m: number, d: number): string {
   return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
-export default function EventsCalendarTeaser() {
+export default function EventsCalendarTeaser({
+  hideViewAllLink = false,
+}: { hideViewAllLink?: boolean } = {}) {
   const todayJst = todayJstDateString();
   const current = getCurrentEvents(todayJst);
   const dated = current.filter((e) => e.eventDate);
@@ -77,9 +79,15 @@ export default function EventsCalendarTeaser() {
     <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         <div className="answer-label" style={{ fontSize: 14 }}>📅 参加できるイベント・セミナー</div>
-        <Link href="/gakko?type=event" className="muted" style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange-text)', textDecoration: 'none' }}>
-          すべて見る ›
-        </Link>
+        {/* 2026-12-08、イベント一覧ページ（/gakko?type=event）自体にもこのカレンダーを
+            設置したため（「カレンダーのせたい、ここにも」）、そのページ上では
+            自分自身へのリンクになってしまう「すべて見る」を隠せるようにした。
+            TOPページ（app/HomeClient.tsx、PcSidebar.tsx）側は従来通り表示。 */}
+        {!hideViewAllLink && (
+          <Link href="/gakko?type=event" className="muted" style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange-text)', textDecoration: 'none' }}>
+            すべて見る ›
+          </Link>
+        )}
       </div>
       <div className="muted" style={{ fontSize: 12 }}>
         保護者向けの座談会・相談会から、専門職・支援者向けの研修まで。今{current.length}件、参加を受け付けています。
@@ -151,10 +159,15 @@ export default function EventsCalendarTeaser() {
             <div className="muted" style={{ fontSize: 11 }}>
               {selectedDate ? `${selectedDate}のイベント` : '直近のイベント（いろいろ参加できます）'}
             </div>
+            {/* 2026-12-08、以前は一覧ページ（/gakko?type=event）へのリンクだったが、
+                個別詳細ページ（/gakko/event/[id]）新設にあわせて内部リンクを修正
+                （EventExplorer.tsxのカード側は既に修正済みだった）。イベント一覧
+                ページ自体にこのカレンダーを置くようになったことで、自分自身への
+                リンクという不自然さも合わせて解消される。 */}
             {(selectedDate ? selectedEvents : upcomingPreview).map((e) => (
               <Link
                 key={e.id}
-                href="/gakko?type=event"
+                href={`/gakko/event/${e.id}`}
                 style={{
                   display: 'block',
                   border: '1px solid var(--border)',

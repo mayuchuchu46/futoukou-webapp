@@ -12,6 +12,7 @@ import {
 } from '@/lib/data/events';
 import { PREFECTURES } from '@/lib/data/prefectures';
 import { todayJstDateString } from '@/lib/dailyQuestions';
+import EventsCalendarTeaser from '@/components/EventsCalendarTeaser';
 
 // イベント・セミナー情報タブ（2026-12-07追加）。助成金・支援制度タブ（JoseiExplorer.tsx）
 // と同じ都道府県選択パターンを踏襲しつつ、助成金には無い2軸（対象：保護者／専門職、
@@ -129,6 +130,15 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
             ))}
           </select>
         </div>
+      </div>
+
+      {/* 2026-12-08、カレンダー形式の俯瞰表示をこのページ自体にも設置
+          （「カレンダーのせたい、ここにも」）。PC（960px以上）ではPcSidebar.tsx
+          （.home-events-side）に同じものが既に出ているため、.home-events-mobile
+          で重複を避けスマホのみに表示する。フィルターと一覧の間に置き、
+          日付から探すか・絞り込んで探すかを選べるようにした。 */}
+      <div className="home-events-mobile">
+        <EventsCalendarTeaser hideViewAllLink />
       </div>
 
       <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
