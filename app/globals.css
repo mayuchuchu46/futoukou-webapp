@@ -2258,35 +2258,29 @@ details[open] > .free-directory-toggle::after { content: '閉じる ‹'; }
    チャッピー（ChatGPT）に描いてもらった写真調バナー（静的jpg）だが、このタブだけ
    内容が「カード化した一覧＋全国904件ディレクトリ」という一覧性の刷新がメインの
    ため、画像を新規に用意する代わりにコードで組んだバナーにした。サイトの
-   ブランドカラー（--main）とチェックリストの見た目（他タブの写真バナーと共通の
-   意匠）を踏襲しつつ、「全国○件」の実数をビルド時点のデータからそのまま出せる
-   （画像だと更新のたびに作り直しが要る）。 */
+   ブランドカラー（--main）を踏襲しつつ、「全国○件」の実数をビルド時点のデータ
+   からそのまま出せる（画像だと更新のたびに作り直しが要る）。
+   2026-12-08、当初は56pxアイコン＋タイトル＋3行の説明文という構成だったが、
+   実機（iPhone Safari）で見ると画面の2割近くを占め、本来の目的である下の検索・
+   都道府県選択にたどり着くまでが逆に遠くなるとの指摘を受け、説明文を削って
+   1行の帯に大幅に縮小した。 */
 .free-hero {
   display: flex;
   align-items: center;
-  gap: 18px;
-  background: linear-gradient(135deg, var(--teal-bg) 0%, var(--bg) 70%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
+  gap: 8px;
+  background: var(--teal-bg);
+  border-radius: 10px;
+  padding: 8px 12px;
 }
 .free-hero-icon {
   flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: var(--card);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
-.free-hero-body { flex: 1 1 auto; min-width: 0; }
-.free-hero-eyebrow { font-size: 11px; font-weight: 700; color: var(--main); }
-.free-hero-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.4; margin-top: 2px; }
-.free-hero-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
-@media (max-width: 420px) {
-  .free-hero { padding: 16px; gap: 12px; }
-  .free-hero-icon { width: 44px; height: 44px; }
-  .free-hero-title { font-size: 16px; }
-}
+.free-hero-title { font-size: 13px; font-weight: 700; color: var(--teal-text); }
+.free-hero-count { margin-left: auto; flex: 0 0 auto; font-size: 11px; color: var(--teal-text); opacity: 0.8; }

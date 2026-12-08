@@ -449,22 +449,20 @@ export default async function GakkoPage({
           {/* フリースクール（地域）タブ専用の冒頭ビジュアル（2026-12-08追加、
               globals.css「.free-hero」参照）。他タブの静的jpgバナーと違い、このタブは
               一覧のカード化・全国ディレクトリの見直しとセットでの刷新のため、実件数
-              （FREE_SCHOOLS.length）をそのまま出せるコード製バナーにした。 */}
+              （FREE_SCHOOLS.length）をそのまま出せるコード製バナーにした。
+              2026-12-08、実機（iPhone）で見ると3行の説明文込みで画面の2割近くを
+              占め、本来の目的（下の検索・都道府県選択）にたどり着くまでが逆に
+              遠くなっているとの指摘を受けて、説明文を削り1行の帯に大幅に縮小した。 */}
           {type === 'free' && (
             <div className="free-hero" style={{ margin: '0 0 12px' }}>
               <div className="free-hero-icon" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 10.5 12 4l9 6.5" stroke="#3D7E65" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5a2 2 0 0 1 2-2v0a2 2 0 0 1 2 2v5h4a1 1 0 0 0 1-1V9.5" stroke="#3D7E65" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10.5 12 4l9 6.5" stroke="#3D7E65" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5a2 2 0 0 1 2-2v0a2 2 0 0 1 2 2v5h4a1 1 0 0 0 1-1V9.5" stroke="#3D7E65" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <div className="free-hero-body">
-                <div className="free-hero-eyebrow">全国{FREE_SCHOOLS.length}件を掲載</div>
-                <div className="free-hero-title">お住まいの地域のフリースクールを探す</div>
-                <div className="free-hero-desc">
-                  都道府県教育委員会等が公開している情報をもとに、住所・連絡先・対象年齢をカードでまとめています。
-                </div>
-              </div>
+              <div className="free-hero-title">フリースクールを探す</div>
+              <div className="free-hero-count">全国{FREE_SCHOOLS.length}件</div>
             </div>
           )}
 
