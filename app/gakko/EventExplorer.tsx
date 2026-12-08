@@ -72,53 +72,63 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
 
   return (
     <>
-      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>対象で絞り込む</div>
-        <div className="chip-row chip-row-wrap">
-          {TARGET_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setTarget(opt.value)}
-              className={`chip chip-tag${target === opt.value ? ' active' : ''}`}
-            >
-              {opt.label}
-            </button>
-          ))}
+      {/* 2026-12-08、UI改善：対象／開催形式／都道府県の3枚に分かれていた絞り込みカードを
+          1枚にまとめた。スマホで一覧にたどり着くまでが長いという過去の指摘
+          （「スマホさ、下にいくまですごくながいから」）を踏まえ、.cardのpadding×2回分＋
+          カード間のgap×2回分を節約し、結果一覧までの距離を縮めている。 */}
+      <div className="card" style={{ alignItems: 'flex-start', gap: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, width: '100%' }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>対象で絞り込む</div>
+          <div className="chip-row chip-row-wrap">
+            {TARGET_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setTarget(opt.value)}
+                className={`chip chip-tag${target === opt.value ? ' active' : ''}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>開催形式で絞り込む</div>
-        <div className="chip-row chip-row-wrap">
-          {FORMAT_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setFormat(opt.value)}
-              className={`chip chip-tag${format === opt.value ? ' active' : ''}`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div style={{ borderTop: '1px solid var(--border)', width: '100%' }} />
+
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, width: '100%' }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>開催形式で絞り込む</div>
+          <div className="chip-row chip-row-wrap">
+            {FORMAT_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setFormat(opt.value)}
+                className={`chip chip-tag${format === opt.value ? ' active' : ''}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>{pref ? '都道府県を選び直す（会場開催のみ対象）' : '都道府県で絞り込む（会場開催のみ対象）'}</div>
-        <select
-          className="input"
-          value={pref || ''}
-          onChange={(e) => setPref(e.target.value || null)}
-        >
-          <option value="">都道府県を選択…（オンライン・オンデマンドは常に表示）</option>
-          {PREFECTURES.map((p) => (
-            <option key={p} value={p}>
-              {p}
-              {prefCounts.has(p) ? `（${prefCounts.get(p)}）` : ''}
-            </option>
-          ))}
-        </select>
+        <div style={{ borderTop: '1px solid var(--border)', width: '100%' }} />
+
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, width: '100%' }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>{pref ? '都道府県を選び直す（会場開催のみ対象）' : '都道府県で絞り込む（会場開催のみ対象）'}</div>
+          <select
+            className="input"
+            value={pref || ''}
+            onChange={(e) => setPref(e.target.value || null)}
+          >
+            <option value="">都道府県を選択…（オンライン・オンデマンドは常に表示）</option>
+            {PREFECTURES.map((p) => (
+              <option key={p} value={p}>
+                {p}
+                {prefCounts.has(p) ? `（${prefCounts.get(p)}）` : ''}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
@@ -178,7 +188,7 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
                     >
                       {eventFormatLabel(e.format)}
                     </span>
-                    {e.fee === 0 && (
+                    {e.fee === 0 ? (
                       <span
                         style={{
                           fontSize: 11,
@@ -191,6 +201,25 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
                         }}
                       >
                         無料
+                      </span>
+                    ) : (
+                      // 2026-12-08、UI改善：有料イベントはこれまでバッジが無く、本文末尾の
+                      // 「参加費：◯◯円」まで読まないと有料だと分からなかった。一覧を
+                      // ざっと流し見るだけで無料／有料が判別できるよう、金額そのもの
+                      // （feeLabelは「（税込）」等の注記を含み長いことがあるため）ではなく
+                      // 「有料」バッジのみ追加（具体額はカード下部のfeeLabelで引き続き表示）。
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                          background: 'var(--orange-bg)',
+                          color: 'var(--orange-text)',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        有料
                       </span>
                     )}
                   </div>
