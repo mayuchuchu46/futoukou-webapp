@@ -40,6 +40,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
+  FUTOUKOU_FREESCHOOL_SURVEY,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
@@ -451,6 +452,29 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/tsushinsei" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-09追加。上の「教育支援センター利用規模」「出席扱い率」カードは
+              学校外の機関の利用状況・出席扱いの側面だったが、こちらは保護者が負担する
+              費用（フリースクール等の月謝・会費）という、本サイトでまだ扱っていない
+              角度のデータ。文部科学省が実施した現時点で唯一の全国調査（2015年・平成27年
+              3月時点）であり、古いデータである旨を明記する（出典・検証経緯はlib/data/
+              futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>フリースクールの月謝、平均は約3万3千円</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省が全国のフリースクール等の民間団体・施設（474団体・施設に送付、{FUTOUKOU_FREESCHOOL_SURVEY.responseCount}件から回答、回収率{FUTOUKOU_FREESCHOOL_SURVEY.responseRatePercent}%）を対象に行った、現時点で唯一の全国調査（{FUTOUKOU_FREESCHOOL_SURVEY.surveyDate}）によると、月謝（会費）の平均は{FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.averageText}（月謝を徴収している{FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.n}団体の平均）。「5万円超」の団体・施設も{FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown[4].percent}%あり、幅があります。同じ調査では、在籍する小・中学生{FUTOUKOU_FREESCHOOL_SURVEY.enrollment.total.total.toLocaleString()}人のうち、在籍校で「出席扱い」とされた人は{FUTOUKOU_FREESCHOOL_SURVEY.enrollment.total.attendanceCountedPercent}%でした。2015年の調査のため、現在の実態とは変化している可能性があります。
+            </div>
+            <NewsStatsChart
+              stats={FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown.map((b) => ({
+                label: b.range,
+                value: b.percent,
+                unit: '%',
+              }))}
+            />
+            <Link href="/data/futoukou/ryoukin" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

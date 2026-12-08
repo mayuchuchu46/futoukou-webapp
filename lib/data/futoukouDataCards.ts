@@ -49,6 +49,7 @@ import {
   FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
+  FUTOUKOU_FREESCHOOL_SURVEY,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -897,6 +898,30 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: `${c.range}（小学校）`, value: c.elementaryPercent, unit: '%' },
         { label: `${c.range}（中学校）`, value: c.juniorHighPercent, unit: '%' },
       ]),
+    },
+  },
+  {
+    // 2026-12-09追加。'shussekiritsu'カード（FUTOUKOU_SUPPORT_INSTITUTION_ATTENDANCE）は
+    // 学校側の統計（令和6年度）を使って教育支援センターとフリースクール等の「出席扱い」
+    // 率の差を見せていたが、こちらは保護者が負担する費用（月謝・会費）という、本サイトで
+    // まだ扱っていない角度のデータ。文部科学省が実施した現時点で唯一の全国調査（2015年・
+    // 平成27年3月時点）であり、古いデータである旨を本文・ページ上に明記する
+    // （出典・検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'ryoukin',
+    addedAt: '2026-12-09',
+    title: 'フリースクールの月謝、平均は約3万3千円',
+    headlineValue: FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.averageText,
+    headlineLabel: `フリースクール等の民間団体・施設の月謝（会費）平均額（文部科学省調査、${FUTOUKOU_FREESCHOOL_SURVEY.surveyDate}、n=${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.n}）`,
+    description: `文部科学省が全国のフリースクール等の民間団体・施設（474団体・施設に送付、${FUTOUKOU_FREESCHOOL_SURVEY.responseCount}件から回答、回収率${FUTOUKOU_FREESCHOOL_SURVEY.responseRatePercent}%）を対象に行った、現時点で唯一の全国調査（${FUTOUKOU_FREESCHOOL_SURVEY.surveyDate}）によると、月謝（会費）の平均は${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.averageText}（月謝を徴収している${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.n}団体の平均）。金額の分布を見ると「1万円超〜3万円以下」${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown[2].percent}%、「3万円超〜5万円以下」${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown[3].percent}%が多数を占める一方、「5万円超」も${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown[4].percent}%あり、幅があります。同じ調査では、在籍する小・中学生${FUTOUKOU_FREESCHOOL_SURVEY.enrollment.total.total.toLocaleString()}人のうち、在籍校で「出席扱い」とされた人は${FUTOUKOU_FREESCHOOL_SURVEY.enrollment.total.attendanceCounted.toLocaleString()}人（${FUTOUKOU_FREESCHOOL_SURVEY.enrollment.total.attendanceCountedPercent}%）でした。2015年の調査のため、現在の実態とは変化している可能性がある点に注意が必要です。`,
+    tweetText: `フリースクール等の月謝（会費）、文部科学省の調査（唯一の全国調査、2015年時点）では平均${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.averageText}。「5万円超」の団体・施設も${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown[4].percent}%ありました。`,
+    chart: {
+      type: 'bars',
+      caption: `フリースクール等の民間団体・施設の月謝（会費）の分布（文部科学省調査、${FUTOUKOU_FREESCHOOL_SURVEY.surveyDate}、n=${FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.n}）。`,
+      stats: FUTOUKOU_FREESCHOOL_SURVEY.monthlyFee.breakdown.map((b) => ({
+        label: b.range,
+        value: b.percent,
+        unit: '%',
+      })),
     },
   },
 ];

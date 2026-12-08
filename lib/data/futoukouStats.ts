@@ -1398,6 +1398,52 @@ export const FUTOUKOU_BUDGET_REQUEST_R9_TOTAL = {
   futoukouCountContextText: '約42万人',
 } as const;
 
+// ---- フリースクール等（民間団体・施設）の月謝（会費）と在籍者の出席扱い状況（2026-12-09追加） ----
+// 'shussekiritsu'カード（FUTOUKOU_SUPPORT_INSTITUTION_ATTENDANCE）は令和6年度の
+// 学校基本調査系データを使い、教育支援センターと民間団体・フリースクール等との
+// 「出席扱い」率の差を学校側の統計で見せていたが、こちらは保護者が負担する費用
+// （月謝・会費）という、本サイトでまだ扱っていない角度のデータ。
+//
+// 出典：文部科学省「小・中学校に通っていない義務教育段階の子供が通う民間の団体・
+// 施設に関する調査」（平成27年8月5日公表、調査時点：平成27年3月）
+// https://www.mext.go.jp/a_menu/shotou/tyousa/__icsFiles/afieldfile/2015/08/05/1360614_02.pdf
+// 文部科学省がフリースクール等の民間団体・施設を対象に実施した、現時点で唯一の
+// 全国調査（474団体・施設に送付、319件から回答、回収率67%）。2015年（平成27年）の
+// 調査であり、調査以降に実態が変化している可能性がある点に注意（ページ上にも
+// 調査時点を明記する）。
+//
+// 相互確認済み：このPDFを2回、別々のエージェントで独立して読み取り、月謝の平均額
+// （約3万3千円、n=262）・月謝の分布（25件/15件/100件/95件/27件、9.5%/5.7%/38.2%/
+// 36.3%/10.3%）・在籍者数（計4,196人、n=317）・「出席扱い」とされた人数（計2,341人・
+// 55.8%。小学生969人・52.9%／中学生1,372人・58.1%）のいずれも完全に一致することを
+// 確認した（2026-11-10インシデントの再発防止のため、割合は資料記載の数値をそのまま
+// 使用し、自前では計算し直していない）。
+export const FUTOUKOU_FREESCHOOL_SURVEY = {
+  surveyDate: '平成27年3月時点（公表：平成27年8月5日）',
+  sentCount: 474,
+  responseCount: 319,
+  responseRatePercent: 67,
+  monthlyFee: {
+    // 資料の表記「約３万３千円」をそのまま使う（n=262＝月謝を徴収している団体・
+    // 施設の数。月謝を徴収していない49団体は含まない）。
+    averageText: '約3万3千円',
+    n: 262,
+    breakdown: [
+      { range: '〜5,000円', count: 25, percent: 9.5 },
+      { range: '5,001〜10,000円', count: 15, percent: 5.7 },
+      { range: '10,001〜30,000円', count: 100, percent: 38.2 },
+      { range: '30,001〜50,000円', count: 95, percent: 36.3 },
+      { range: '50,001円以上', count: 27, percent: 10.3 },
+    ],
+  },
+  enrollment: {
+    n: 317,
+    elementary: { total: 1833, attendanceCounted: 969, attendanceCountedPercent: 52.9 },
+    juniorHigh: { total: 2363, attendanceCounted: 1372, attendanceCountedPercent: 58.1 },
+    total: { total: 4196, attendanceCounted: 2341, attendanceCountedPercent: 55.8 },
+  },
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',
