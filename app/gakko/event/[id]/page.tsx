@@ -1,0 +1,244 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Header from '@/components/Header';
+import BottomNav from '@/components/BottomNav';
+import PcSidebar from '@/components/PcSidebar';
+import { SITE_URL, SITE_NAME } from '@/lib/site';
+import { EVENTS, eventFormatLabel, eventTargetLabel, isEventCurrent } from '@/lib/data/events';
+import { todayJstDateString } from '@/lib/dailyQuestions';
+import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+
+// イベント・セミナー個別詳細ページ（2026-12-08追加）。
+//
+// 「どんどんイベント情報追加できる？SEOにも有効？」との質問を受けて追加。それまでは
+// 一覧（/gakko?type=event、EventExplorer.tsx）からイベントのカードを押すと、
+// いきなり外部の申込ページ（event.url）に飛ぶ構造だった。これだと
+// (1) イベントごとの個別URLがサイト内に存在しないため「◯◯ 不登校 セミナー
+//     2027年1月」のようなロングテール検索で拾える入口が無い、(2) schema.org/Event
+//     の構造化データを埋め込む場所も無い、という2点でSEO上もったいない状態だった。
+// そのため、他の施設系ページ（/gakko/school/[no]等）と同じ構成（generateMetadata +
+// JSON-LD + パンくず）でこのページを追加し、一覧側のカードリンクも外部URL直リンクから
+// この内部ページへのリンクに変更した（EventExplorer.tsx参照）。外部の申込先URLは、
+// このページ内の「申し込みはこちら」ボタンから引き続き開ける。
+//
+// 開催日・申込締切を過ぎたイベント（isEventCurrent=false）は、一覧には出さない方針
+// （lib/data/events.ts）と合わせてこのページもnoindexにする。URL自体は直リンクなら
+// 引き続き閲覧できる（過去の相談詳細ページ等と同じ考え方）。
+export const instant = false;
+
+function findEvent(id: string) {
+  return EVENTS.find((e) => e.id === id) || null;
+}
+
+function buildDescription(event: NonNullable<ReturnType<typeof findEvent>>): string {
+  const intro = `「${event.title}」（${event.organizer}・${eventTargetLabel(event.target)}）`;
+  const MAX_LENGTH = 160;
+  const budget = MAX_LENGTH - intro.length - 1;
+  const body = budget > 0 && event.description.length > budget
+    ? `${event.description.slice(0, Math.max(budget - 1, 0))}…`
+    : event.description;
+  return `${intro}。${body}`;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const event = findEvent(id);
+  if (!event) {
+    return { title: `ページが見つかりません | ${SITE_NAME}` };
+  }
+  const url = `${SITE_URL}/gakko/event/${event.id}`;
+  const title = `${event.title}｜不登校関連のイベント・セミナー - ${SITE_NAME}`;
+  const description = buildDescription(event);
+  const todayJst = todayJstDateString();
+  const current = isEventCurrent(event, todayJst);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    // 開催日・申込締切を過ぎたイベントは、一覧（EventExplorer）にも出さない方針と
+    // 合わせて検索結果にも出さない。ページ自体は直リンクなら引き続き閲覧できる。
+    ...(current ? {} : { robots: { index: false, follow: true } }),
+    openGraph: {
+      title: event.title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      type: 'website',
+      locale: 'ja_JP',
+    },
+    twitter: { card: 'summary', title: event.title, description },
+  };
+}
+
+export default async function EventDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const event = findEvent(id);
+  if (!event) notFound();
+
+  const url = `${SITE_URL}/gakko/event/${event.id}`;
+  const todayJst = todayJstDateString();
+  const current = isEventCurrent(event, todayJst);
+
+  // schema.org/Event構造化データ。Googleのイベント構造化データガイドラインでは
+  // startDateが必須のため、開催日が確定しているイベント（オンデマンド配信等、
+  // eventDateがnullのものを除く）にのみ付与する（/gakko/school/[no]のJSON-LDと
+  // 同じ「情報が十分な場合のみ出す」考え方）。
+  const eventAttendanceMode =
+    event.format === 'venue'
+      ? 'https://schema.org/OfflineEventAttendanceMode'
+      : 'https://schema.org/OnlineEventAttendanceMode';
+  const jsonLd = event.eventDate
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: event.title,
+        startDate: event.eventDate,
+        eventAttendanceMode,
+        eventStatus: 'https://schema.org/EventScheduled',
+        description: event.description,
+        organizer: { '@type': 'Organization', name: event.organizer },
+        ...(event.format === 'venue' && event.prefecture
+          ? { location: { '@type': 'Place', name: event.prefecture, address: { '@type': 'PostalAddress', addressRegion: event.prefecture, addressCountry: 'JP' } } }
+          : { location: { '@type': 'VirtualLocation', url: event.url } }),
+        offers: {
+          '@type': 'Offer',
+          price: event.fee,
+          priceCurrency: 'JPY',
+          url: event.url,
+          availability: 'https://schema.org/InStock',
+        },
+        url,
+      }
+    : null;
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'ホーム', url: SITE_URL },
+    { name: '不登校関連のイベント・セミナー', url: `${SITE_URL}/gakko?type=event` },
+    { name: event.title, url },
+  ]);
+
+  return (
+    <div className="app-shell">
+      {jsonLd && (
+        // eslint-disable-next-line react/no-danger
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      {/* eslint-disable-next-line react/no-danger */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <Header supervised={false} />
+      <div className="main page-with-sidebar">
+        <div className="page-main">
+          <Link href="/gakko?type=event" className="backlink">← 不登校関連のイベント・セミナー一覧に戻る</Link>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: event.target === 'professional' ? 'var(--slate-bg)' : 'var(--teal-bg)',
+                color: event.target === 'professional' ? 'var(--slate-text)' : 'var(--teal-text)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {eventTargetLabel(event.target)}
+            </span>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: 'var(--clay-bg)',
+                color: 'var(--clay-text)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {eventFormatLabel(event.format)}
+            </span>
+            {event.fee === 0 && (
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: 'var(--moss-bg)',
+                  color: 'var(--moss-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                無料
+              </span>
+            )}
+          </div>
+
+          <h1 className="pagetitle" style={{ marginBottom: 4 }}>{event.title}</h1>
+          <div className="muted" style={{ fontSize: 12 }}>{event.organizer}</div>
+
+          {!current && (
+            <div className="card" style={{ alignItems: 'flex-start', gap: 4, background: 'var(--clay-bg)', border: 'none' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--clay-text)' }}>
+                このイベントは開催日または申込締切を過ぎています
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--clay-text)' }}>
+                参考情報として残していますが、現在は申し込めません。
+              </div>
+            </div>
+          )}
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="qtext" style={{ fontWeight: 700 }}>{event.eventDateLabel}</div>
+            {event.applicationDeadline && (
+              <div className="muted" style={{ fontSize: 13 }}>申込締切：{event.applicationDeadline}</div>
+            )}
+            <div className="qtext">{event.description}</div>
+            <div className="muted" style={{ fontSize: 12 }}>
+              参加費：{event.feeLabel}
+              {event.prefecture ? `・会場：${event.prefecture}` : ''}
+            </div>
+            {event.note && <div className="muted" style={{ fontSize: 12 }}>{event.note}</div>}
+            <a
+              href={event.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ textDecoration: 'none', width: '100%', textAlign: 'center' }}
+            >
+              {current ? '申し込み・詳細はこちら ›' : '主催者サイトで確認する ›'}
+            </a>
+            <div className="muted" style={{ fontSize: 11 }}>出典：{event.sourceLabel}</div>
+          </div>
+
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>このイベント情報について</div>
+            <div className="qtext">
+              自治体・大学・NPO・民間団体等のWeb公開情報をもとに手動で収集しています。定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず主催者の公式ページで最新情報をご確認ください。
+            </div>
+          </div>
+
+          <Link href="/gakko?type=event" className="btn-secondary">ほかのイベント・セミナーを見る</Link>
+        </div>
+        <PcSidebar />
+      </div>
+      <BottomNav />
+    </div>
+  );
+}

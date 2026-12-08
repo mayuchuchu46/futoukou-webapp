@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   EVENTS,
   eventFormatLabel,
@@ -133,11 +134,13 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
             {filtered.map((e) => {
               const deadlineNote = formatDeadlineNote(e.applicationDeadline, todayJst);
               return (
-                <a
+                // 2026-12-08、以前は外部の申込ページ（e.url）に直接飛ぶリンクだったが、
+                // SEO対策として個別詳細ページ（/gakko/event/[id]）を新設したのに合わせて
+                // 内部リンクに変更した。外部の申込先は詳細ページ側の「申し込み・詳細は
+                // こちら」ボタンから開ける（app/gakko/event/[id]/page.tsx参照）。
+                <Link
                   key={e.id}
-                  href={e.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/gakko/event/${e.id}`}
                   style={{
                     display: 'block',
                     border: '1px solid var(--border)',
@@ -217,9 +220,9 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
                     {e.prefecture ? `・会場：${e.prefecture}` : ''}
                   </div>
                   <div style={{ fontSize: 12, marginTop: 6, fontWeight: 700, color: 'var(--orange-text)' }}>
-                    詳細・申込みはこちら ›
+                    詳細を見る ›
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>

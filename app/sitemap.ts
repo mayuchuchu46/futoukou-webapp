@@ -17,6 +17,8 @@ import { PREFECTURES } from '@/lib/data/prefectures';
 import { NEWS_ITEMS } from '@/lib/data/news';
 import { FUTOUKOU_DATA_CARDS } from '@/lib/data/futoukouDataCards';
 import { MIMAMORI_RESULTS } from '@/lib/mimamoriShindan';
+import { EVENTS, isEventCurrent } from '@/lib/data/events';
+import { todayJstDateString } from '@/lib/dailyQuestions';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = getSupabaseAdmin();
@@ -62,6 +64,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/senpailist`, changeFrequency: 'weekly', priority: 0.4 },
     // 学びの多様化学校（旧：不登校特例校）の都道府県別一覧ページ（2026-10-18追加）。
     { url: `${SITE_URL}/gakko`, changeFrequency: 'monthly', priority: 0.4 },
+    // イベント・セミナー一覧タブ（2026-12-07追加、2026-12-08にsitemap追加）。
+    // /gakko?type=eventはgenerateMetadata側でタブごとに一意なcanonical
+    // （/gakko?type=event）を持つ（app/gakko/page.tsx参照）ため、/gakko/matome
+    // 同様に個別URLとして追加する。なお、josei・innovative等/gakkoの他タブも
+    // 同じ仕組みで個別canonicalを持つがsitemapには未登録（既存の抜け漏れ、今回の
+    // 対応範囲外）。
+    { url: `${SITE_URL}/gakko?type=event`, changeFrequency: 'daily', priority: 0.4 },
     // 学校以外の学びの場・居場所のまとめページ（2026-10-21追加。/gakkoの各タブは
     // canonicalが常に/gakko自体を指すため個別にはインデックスされない設計だが、
     // このページは独立したcanonicalを持つため別途追加している）。
@@ -286,8 +295,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.3,
   }));
 
+  // イベント・セミナー個別詳細ページ（/gakko/event/[id]、2026-12-08追加）。
+  // 開催日・申込締切を過ぎたイベントはページ自体がnoindexになる
+  // （app/gakko/event/[id]/page.tsxのgenerateMetadata参照）ため、同じ条件
+  // （isEventCurrent）で絞り込んだものだけをsitemapにも含める。
+  const todayJstForEvents = todayJstDateString();
+  const eventEntries: MetadataRoute.Sitemap = EVENTS.filter((e) =>
+    isEventCurrent(e, todayJstForEvents)
+  ).map((e) => ({
+    url: `${SITE_URL}/gakko/event/${e.id}`,
+    changeFrequency: 'weekly',
+    priority: 0.3,
+  }));
+
   return [
     ...staticEntries,
+    ...eventEntries,
     ...dictionaryEntries,
     ...themeEntries,
     ...schoolEntries,
