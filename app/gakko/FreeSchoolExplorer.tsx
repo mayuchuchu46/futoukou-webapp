@@ -79,14 +79,10 @@ export default function FreeSchoolExplorer({
           {keywordResults.length === 0 ? (
             <div className="muted">「{trimmedKeyword}」に一致するフリースクールは見つかりませんでした。</div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
+            <div className="facility-card-grid">
               {keywordResults.map((s) => (
-                <Link
-                  key={s.no}
-                  href={`/gakko/free/${s.no}`}
-                  style={{ display: 'block', borderBottom: '1px solid var(--border)', paddingBottom: 10, textDecoration: 'none', color: 'inherit' }}
-                >
-                  <div className="qtext" style={{ fontWeight: 700 }}>
+                <Link key={s.no} href={`/gakko/free/${s.no}`} className="facility-card">
+                  <div className="facility-card-name">
                     {s.name}
                     {featuredSet.has(s.no) && (
                       <span className="chip chip-tag" style={{ fontSize: 10, fontWeight: 700, marginLeft: 6, background: '#FFE49A' }}>
@@ -94,10 +90,17 @@ export default function FreeSchoolExplorer({
                       </span>
                     )}
                   </div>
-                  <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-                    {s.prefecture}{s.city}
-                    {s.address ? `・${s.address}` : ''}
-                    {s.contact ? `・${s.contact}` : ''}
+                  <div className="facility-card-meta">
+                    <div className="facility-card-meta-row">
+                      <span className="facility-card-meta-label">所在地</span>
+                      <span>{s.prefecture}{s.city}{s.address ? `・${s.address}` : ''}</span>
+                    </div>
+                    {s.contact && (
+                      <div className="facility-card-meta-row">
+                        <span className="facility-card-meta-label">連絡先</span>
+                        <span>{s.contact}</span>
+                      </div>
+                    )}
                   </div>
                 </Link>
               ))}
@@ -163,24 +166,39 @@ export default function FreeSchoolExplorer({
       {!pref && (
         <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
           <div className="answer-label" style={{ fontSize: 14 }}>すべてのフリースクールを都道府県別に見る（{allSchools.length}件）</div>
-          {PREFECTURES.map((p) => {
-            const list = allSchools.filter((s) => s.prefecture === p);
-            if (list.length === 0) return null;
-            return (
-              <details key={p} style={{ width: '100%' }}>
-                <summary style={{ cursor: 'pointer', fontWeight: 700, padding: '6px 0' }}>
-                  {p}（{list.length}）
-                </summary>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '4px 0 8px' }}>
-                  {list.map((s) => (
-                    <Link key={s.no} href={`/gakko/free/${s.no}`} style={{ fontSize: 13, color: 'inherit' }}>
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-            );
-          })}
+          <div className="muted" style={{ fontSize: 12 }}>
+            都道府県名をタップすると、その中の施設が開きます。市区町村名も添えています。
+          </div>
+          <div style={{ width: '100%' }}>
+            {PREFECTURES.map((p) => {
+              const list = [...allSchools.filter((s) => s.prefecture === p)].sort(
+                (a, b) => Number(featuredSet.has(b.no)) - Number(featuredSet.has(a.no))
+              );
+              if (list.length === 0) return null;
+              return (
+                <details key={p} className="pref-directory-group">
+                  <summary className="pref-directory-summary">
+                    <span>{p}（{list.length}）</span>
+                  </summary>
+                  <div className="pref-directory-list">
+                    {list.map((s) => (
+                      <Link key={s.no} href={`/gakko/free/${s.no}`} className="pref-directory-item">
+                        <span>
+                          {s.name}
+                          {featuredSet.has(s.no) && (
+                            <span className="chip chip-tag" style={{ fontSize: 9, fontWeight: 700, marginLeft: 6, padding: '1px 6px', background: '#FFE49A' }}>
+                              PR
+                            </span>
+                          )}
+                        </span>
+                        {s.city && <span className="pref-directory-item-city">{s.city}</span>}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -200,14 +218,10 @@ export default function FreeSchoolExplorer({
                   ※ {coverage.note} すべてのフリースクールを網羅したものではありません。
                 </div>
               )}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
+              <div className="facility-card-grid">
                 {freeSchools.map((s) => (
-                  <Link
-                    key={s.no}
-                    href={`/gakko/free/${s.no}`}
-                    style={{ display: 'block', borderBottom: '1px solid var(--border)', paddingBottom: 10, textDecoration: 'none', color: 'inherit' }}
-                  >
-                    <div className="qtext" style={{ fontWeight: 700 }}>
+                  <Link key={s.no} href={`/gakko/free/${s.no}`} className="facility-card">
+                    <div className="facility-card-name">
                       {s.name}
                       {featuredSet.has(s.no) && (
                         <span className="chip chip-tag" style={{ fontSize: 10, fontWeight: 700, marginLeft: 6, background: '#FFE49A' }}>
@@ -215,11 +229,23 @@ export default function FreeSchoolExplorer({
                         </span>
                       )}
                     </div>
-                    <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-                      {s.city}
-                      {s.address ? `・${s.address}` : ''}
-                      {s.contact ? `・${s.contact}` : ''}
-                      {s.ageRange && s.ageRange !== '記載なし' ? `・対象：${s.ageRange}` : ''}
+                    <div className="facility-card-meta">
+                      <div className="facility-card-meta-row">
+                        <span className="facility-card-meta-label">所在地</span>
+                        <span>{s.city}{s.address ? `・${s.address}` : ''}</span>
+                      </div>
+                      {s.contact && (
+                        <div className="facility-card-meta-row">
+                          <span className="facility-card-meta-label">連絡先</span>
+                          <span>{s.contact}</span>
+                        </div>
+                      )}
+                      {s.ageRange && s.ageRange !== '記載なし' && (
+                        <div className="facility-card-meta-row">
+                          <span className="facility-card-meta-label">対象</span>
+                          <span>{s.ageRange}</span>
+                        </div>
+                      )}
                     </div>
                   </Link>
                 ))}

@@ -2157,3 +2157,104 @@ select.input {
   color: var(--text);
   line-height: 1.6;
 }
+
+/* フリースクール（地域）タブ（/gakko?type=free）の一覧カード化（2026-12-08、
+   「UI改善したい」との要望を受けて、住所・連絡先・対象年齢だけがテキストリンクで
+   並ぶ一覧から、1件ずつが枠付きカードになる表示に変更）。FreeSchoolExplorer.tsxで
+   都道府県別一覧・キーワード検索結果の両方に使う。960px以上では2カラムグリッドに
+   する（.app-shellが1080pxに広がるのに合わせて、カードが間延びして見えるのを防ぐ）。 */
+.facility-card-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+@media (min-width: 960px) {
+  .facility-card-grid { grid-template-columns: 1fr 1fr; }
+}
+.facility-card {
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+a.facility-card:hover {
+  border-color: var(--main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+.facility-card-name { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.facility-card-meta { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.facility-card-meta-row { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.facility-card-meta-label { flex: 0 0 auto; color: var(--main); font-weight: 700; font-size: 11px; }
+
+/* 都道府県未選択時の「全件ディレクトリ」（2026-12-08見直し）。施設名だけの
+   リンク羅列から、都道府県ごとのアコーディオンの中で市区町村名も添えるように
+   した（住所まで出すと長くなりすぎるため市区町村まで）。見出し行もチップ風の
+   見た目にして、件数の多さに埋もれず開閉箇所だと分かるようにした。 */
+.pref-directory-group { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.pref-directory-group + .pref-directory-group { margin-top: 8px; }
+.pref-directory-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--sub);
+  color: var(--text);
+}
+.pref-directory-summary::-webkit-details-marker { display: none; }
+.pref-directory-summary::after { content: '︾'; font-size: 11px; color: var(--muted); transform: rotate(180deg); display: inline-block; }
+details[open] > .pref-directory-summary::after { transform: rotate(0deg); }
+.pref-directory-list { display: flex; flex-direction: column; }
+.pref-directory-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  border-top: 1px solid var(--border);
+}
+.pref-directory-item:hover { background: var(--bg); }
+.pref-directory-item-city { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+/* フリースクール（地域）タブ専用の冒頭ビジュアル（2026-12-08追加）。他タブは
+   チャッピー（ChatGPT）に描いてもらった写真調バナー（静的jpg）だが、このタブだけ
+   内容が「カード化した一覧＋全国904件ディレクトリ」という一覧性の刷新がメインの
+   ため、画像を新規に用意する代わりにコードで組んだバナーにした。サイトの
+   ブランドカラー（--main）とチェックリストの見た目（他タブの写真バナーと共通の
+   意匠）を踏襲しつつ、「全国○件」の実数をビルド時点のデータからそのまま出せる
+   （画像だと更新のたびに作り直しが要る）。 */
+.free-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, var(--teal-bg) 0%, var(--bg) 70%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.free-hero-icon {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.free-hero-body { flex: 1 1 auto; min-width: 0; }
+.free-hero-eyebrow { font-size: 11px; font-weight: 700; color: var(--main); }
+.free-hero-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.4; margin-top: 2px; }
+.free-hero-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
+@media (max-width: 420px) {
+  .free-hero { padding: 16px; gap: 12px; }
+  .free-hero-icon { width: 44px; height: 44px; }
+  .free-hero-title { font-size: 16px; }
+}

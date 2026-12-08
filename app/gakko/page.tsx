@@ -121,7 +121,8 @@ const PAGE_CONTENT: Record<GakkoType, GakkoPageContent> = {
     tweetText:
       '不登校のお子さんがいるご家庭へ。お住まいの地域のフリースクールを都道府県から探せます。オンラインフリースクールや助成金情報も。',
     ogImage: '/og-image-free.jpg',
-    heroBanner: { src: '/assets/free_hero_banner_v1.jpg', alt: '全国のフリースクール一覧', width: 2103, height: 479 },
+    // 2026-12-08、UI改善の一環で静的jpgバナーをやめ、コード製の専用バナー
+    // （app/gakko/page.tsx内「.free-hero」ブロック、実件数を表示）に置き換えた。
   },
   online: {
     title: `オンラインフリースクールを探す｜${SITE_NAME}`,
@@ -443,6 +444,28 @@ export default async function GakkoPage({
               fetchPriority="high"
               style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 16, margin: '0 0 12px' }}
             />
+          )}
+
+          {/* フリースクール（地域）タブ専用の冒頭ビジュアル（2026-12-08追加、
+              globals.css「.free-hero」参照）。他タブの静的jpgバナーと違い、このタブは
+              一覧のカード化・全国ディレクトリの見直しとセットでの刷新のため、実件数
+              （FREE_SCHOOLS.length）をそのまま出せるコード製バナーにした。 */}
+          {type === 'free' && (
+            <div className="free-hero" style={{ margin: '0 0 12px' }}>
+              <div className="free-hero-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10.5 12 4l9 6.5" stroke="#3D7E65" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5a2 2 0 0 1 2-2v0a2 2 0 0 1 2 2v5h4a1 1 0 0 0 1-1V9.5" stroke="#3D7E65" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div className="free-hero-body">
+                <div className="free-hero-eyebrow">全国{FREE_SCHOOLS.length}件を掲載</div>
+                <div className="free-hero-title">お住まいの地域のフリースクールを探す</div>
+                <div className="free-hero-desc">
+                  都道府県教育委員会等が公開している情報をもとに、住所・連絡先・対象年齢をカードでまとめています。
+                </div>
+              </div>
+            </div>
           )}
 
           {/* 学校探しの入口を1ページに統合したので、冒頭でタブを切り替えられるようにした
