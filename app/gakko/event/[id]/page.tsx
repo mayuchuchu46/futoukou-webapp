@@ -64,6 +64,10 @@ export async function generateMetadata({
     // 開催日・申込締切を過ぎたイベントは、一覧（EventExplorer）にも出さない方針と
     // 合わせて検索結果にも出さない。ページ自体は直リンクなら引き続き閲覧できる。
     ...(current ? {} : { robots: { index: false, follow: true } }),
+    // 2026-12-08、「各イベントページもシェアできるといいなぁ、画像もそれ用に
+    // したい」との要望を受けて追加。他の施設系ページ（/gakko/school/[no]等）と
+    // 同じく、画像はファイルベースの仕組み（同階層のopengraph-image.tsx）に任せ、
+    // ここではimagesを指定しない。
     openGraph: {
       title: event.title,
       description,
@@ -72,7 +76,7 @@ export async function generateMetadata({
       type: 'website',
       locale: 'ja_JP',
     },
-    twitter: { card: 'summary', title: event.title, description },
+    twitter: { card: 'summary_large_image', title: event.title, description },
   };
 }
 
@@ -225,6 +229,27 @@ export default async function EventDetailPage({
               {current ? '申し込み・詳細はこちら ›' : '主催者サイトで確認する ›'}
             </a>
             <div className="muted" style={{ fontSize: 11 }}>出典：{event.sourceLabel}</div>
+          </div>
+
+          {/* シェアボタン（2026-12-08追加、「各イベントページもシェアできるといいなぁ」
+              との要望を受けて）。他の施設系ページ（/gakko/school/[no]等）と同じ
+              .facility-action-row + .share-btnクラスを使う。シェア時のカード画像は
+              同じく追加した同階層のopengraph-image.tsx（イベント名入りの動的OGP画像）
+              が使われる。 */}
+          <div className="facility-action-row">
+            <a
+              className="share-btn"
+              href={`https://twitter.com/intent/tweet?${new URLSearchParams({
+                text: `【不登校関連のイベント】「${event.title}」（${event.organizer}・${eventTargetLabel(event.target)}）`,
+                url,
+                hashtags: 'どうする先生,不登校',
+              })}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="share-btn-icon">𝕏</span>
+              シェア
+            </a>
           </div>
 
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
