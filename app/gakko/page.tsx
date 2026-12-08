@@ -278,6 +278,13 @@ export default async function GakkoPage({
   // 途中は従来どおり表示し、「type未指定かつ都道府県も未選択」の素のアクセス時だけ、
   // チップの選択肢を見せるにとどめる。
   const explicitType = rawType !== undefined;
+  // Xシェアボタン（下部、「このページをシェアする」）用のURL。これまで常に
+  // `${SITE_URL}/gakko`固定でハードコードされていたため、どのタブからシェアしても
+  // 既定タブ（学びの多様化学校）のURLが共有され、OGP画像・タイトルもそちらになって
+  // いた（2026-12-08、「Xでシェアした時リンクがまちがってたよ」との報告を受けて発覚）。
+  // generateMetadata側のcanonical/og:url（pageUrl）と同じロジックで、タブごとに
+  // 一意なURLにする。
+  const shareUrl = type === 'gakko' ? `${SITE_URL}/gakko` : `${SITE_URL}/gakko?type=${type}`;
   // このタブに関連する実際の相談投稿（lib/themeSummary.ts、/dictionary/theme/[word]と
   // 同じ仕組み）。「学びの多様化学校に関する相談の投稿も載っているといい」との指摘を
   // 受けて追加（2026-10-18）。対応するテーマ語が無いタブ（online・josei）ではundefined。
@@ -982,7 +989,7 @@ export default async function GakkoPage({
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '12px 0 4px' }}>
             <div className="muted" style={{ fontSize: 12 }}>このページをシェアする</div>
             <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(PAGE_CONTENT[type].tweetText)}&url=${encodeURIComponent(`${SITE_URL}/gakko`)}`}
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(PAGE_CONTENT[type].tweetText)}&url=${encodeURIComponent(shareUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
