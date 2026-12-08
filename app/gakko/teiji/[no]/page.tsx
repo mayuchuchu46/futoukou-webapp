@@ -15,6 +15,7 @@ import FacilityExperiencedParents from '@/components/FacilityExperiencedParents'
 import FacilityReviews from '@/components/FacilityReviews';
 import { Suspense } from 'react';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { TEIJI_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 
 // 定時制高校、1件ごとの紹介ページ（2026-10-29追加）。他カテゴリ
 // （app/gakko/free/[no]/page.tsx等）と同じ構成にしている。
@@ -66,7 +67,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: hasEnoughInfo ? { index: true, follow: true } : { index: false, follow: true },
+    robots: hasEnoughInfo && !TEIJI_ZERO_IMPRESSION_NOS.has(school.no) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
       description,

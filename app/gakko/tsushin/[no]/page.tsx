@@ -22,6 +22,7 @@ import FacilityExperiencedParents from '@/components/FacilityExperiencedParents'
 import FacilityReviews from '@/components/FacilityReviews';
 import SchoolQuotedReviews from '@/components/SchoolQuotedReviews';
 import { Suspense } from 'react';
+import { TSUSHIN_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 // 通信制高校（広域）、1校ごとの紹介ページ（2026-10-21、「学びの多様化学校と同じ仕組みで
 // 通信制高校も詳細ページにつなげたい」との要望を受けて、app/gakko/school/[no]/page.tsxと
 // 同じ考え方で追加）。
@@ -63,7 +64,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: url },
     // 公式サイトURLが確認できている学校のみindex（上記コメント参照）。
-    robots: { index: !!school.officialUrl, follow: true },
+    robots: { index: !!school.officialUrl && !TSUSHIN_ZERO_IMPRESSION_NOS.has(school.no), follow: true },
     openGraph: {
       title,
       description,

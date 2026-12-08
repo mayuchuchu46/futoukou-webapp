@@ -18,6 +18,7 @@ import FacilityCategoryInfo from '@/components/FacilityCategoryInfo';
 import { Suspense } from 'react';
 import { SPECIALTY_TAG_LABEL } from '@/lib/data/correspondenceHighSchools';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { ALTERNATIVE_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 
 // オルタナティブスクール、1件ごとの紹介ページ（2026-10-29追加）。
 // 一覧（/gakko?type=alternative）の施設名を押すとここに来る。
@@ -54,7 +55,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: hasEnoughInfo ? { index: true, follow: true } : { index: false, follow: true },
+    robots: hasEnoughInfo && !ALTERNATIVE_ZERO_IMPRESSION_NOS.has(school.no) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
       description,

@@ -18,6 +18,7 @@ import FacilityCategoryInfo from '@/components/FacilityCategoryInfo';
 import { Suspense } from 'react';
 import { SPECIALTY_TAG_LABEL } from '@/lib/data/correspondenceHighSchools';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { ONLINE_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 // オンラインフリースクール、1校ごとの紹介ページ（2026-10-21追加）。
 //
 // これまでオンラインフリースクールだけは、一覧（/gakko?type=online・/gakko/matome）の
@@ -72,7 +73,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: { index: !ONLINE_ZERO_IMPRESSION_NOS.has(school.no), follow: true },
     openGraph: {
       title,
       description,

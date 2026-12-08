@@ -17,6 +17,7 @@ import FacilityReviews from '@/components/FacilityReviews';
 import SchoolFitCard from './SchoolFitCard';
 import FacilityCategoryInfo from '@/components/FacilityCategoryInfo';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { SCHOOL_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 // 学びの多様化学校、1校ごとの紹介ページ。一覧（/gakko）の学校名を押すとここに来る
 // （2026-10-18、「学校名を押したらその学校の紹介ページに行くようにできる？」との
 // 指摘を受けて追加）。
@@ -98,7 +99,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: hasEnoughInfo ? { index: true, follow: true } : { index: false, follow: true },
+    robots: hasEnoughInfo && !SCHOOL_ZERO_IMPRESSION_NOS.has(school.no) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
       description,

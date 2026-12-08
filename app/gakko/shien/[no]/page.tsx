@@ -10,6 +10,7 @@ import { EDUCATION_SUPPORT_CENTERS } from '@/lib/data/educationSupportCenters';
 import FacilityConsultations from '@/components/FacilityConsultations';
 import { NoteParagraphs } from '@/components/NoteParagraphs';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { SHIEN_ZERO_IMPRESSION_NOS } from '@/lib/data/seoZeroImpressionNoindex';
 
 // 教育支援センター（適応指導教室）、1件ごとの紹介ページ（2026-11-02追加）。
 // 「（個別施設への直リンクして欲しかった）」との指摘を受けて追加した。
@@ -57,7 +58,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: hasEnoughInfo ? { index: true, follow: true } : { index: false, follow: true },
+    robots: hasEnoughInfo && !SHIEN_ZERO_IMPRESSION_NOS.has(center.no) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
       description,

@@ -220,6 +220,37 @@ export default async function ResultPage({
   const similarPool = await getConsultationsList({ category: item.category, limit: 9 });
   const similarItems = similarPool.filter((d) => d.id !== item.id).slice(0, 8);
 
+  // 同カテゴリ内の「前後の相談」への直接リンク（2026-12-08追加）。
+  // 「似たような相談」は常に新着順の数件しか出ないため、投稿が増えるにつれて
+  // 古い相談ほどどこからもリンクされなくなり、sitemap.xml経由でしか発見できなく
+  // なる問題があった（futoukou-seo-drop-2026-12.md参照）。created_atの前後1件への
+  // リンクを張ることで、カテゴリ内の全相談が新しい順・古い順いずれの方向からも
+  // たどれる一本の鎖になり、投稿がどれだけ増えても内部リンクが切れないようにする。
+  const [{ data: olderRows }, { data: newerRows }] = await Promise.all([
+    getSupabaseAdmin()
+      .from('consultations')
+      .select('id, question, category, created_at')
+      .eq('hidden', false)
+      .is('parent_id', null)
+      .or('crisis_detected.is.null,crisis_detected.eq.false')
+      .eq('category', item.category)
+      .lt('created_at', item.created_at)
+      .order('created_at', { ascending: false })
+      .limit(1),
+    getSupabaseAdmin()
+      .from('consultations')
+      .select('id, question, category, created_at')
+      .eq('hidden', false)
+      .is('parent_id', null)
+      .or('crisis_detected.is.null,crisis_detected.eq.false')
+      .eq('category', item.category)
+      .gt('created_at', item.created_at)
+      .order('created_at', { ascending: true })
+      .limit(1),
+  ]);
+  const olderConsultation = (olderRows || [])[0] || null;
+  const newerConsultation = (newerRows || [])[0] || null;
+
   // この相談に対する「その場での返信（ラリー）」の続き一覧（2026-10-16追加）。
   // AIの回答のみが対象（専門家回答・安全上書き回答には出さない）なので、ここでは
   // 常に取得しておき、表示するかどうかはJSX側でrequest_type/isCrisisを見て判断する。
@@ -858,6 +889,38 @@ export default async function ResultPage({
                   </Link>
                 );
               })}
+            </div>
+          </div>
+        )}
+
+        {(olderConsultation || newerConsultation) && (
+          <div className="card" style={{ alignItems: 'flex-start', gap: 8 }}>
+            <div className="muted" style={{ fontSize: 13 }}>
+              {cat.label}のほかの相談
+            </div>
+            <div className="similarq">
+              {newerConsultation && (
+                <Link href={`/result/${newerConsultation.id}`} className="similar-item">
+                  <div className="similar-item-main">
+                    <div className="similar-q">
+                      次の相談：{newerConsultation.question.slice(0, 60)}
+                      {newerConsultation.question.length > 60 ? '…' : ''}
+                    </div>
+                    <div className="similar-cta">続きを読む ›</div>
+                  </div>
+                </Link>
+              )}
+              {olderConsultation && (
+                <Link href={`/result/${olderConsultation.id}`} className="similar-item">
+                  <div className="similar-item-main">
+                    <div className="similar-q">
+                      前の相談：{olderConsultation.question.slice(0, 60)}
+                      {olderConsultation.question.length > 60 ? '…' : ''}
+                    </div>
+                    <div className="similar-cta">続きを読む ›</div>
+                  </div>
+                </Link>
+              )}
             </div>
           </div>
         )}

@@ -12,6 +12,15 @@ import { teijiseiHighSchools } from '@/lib/data/teijiseiHighSchools';
 import { EDUCATION_SUPPORT_CENTERS } from '@/lib/data/educationSupportCenters';
 import { ALTERNATIVE_SCHOOLS } from '@/lib/data/alternativeSchools';
 import { INNOVATIVE_SCHOOLS } from '@/lib/data/innovativeSchools';
+import {
+  FREE_ZERO_IMPRESSION_NOS,
+  SCHOOL_ZERO_IMPRESSION_NOS,
+  SHIEN_ZERO_IMPRESSION_NOS,
+  TEIJI_ZERO_IMPRESSION_NOS,
+  TSUSHIN_ZERO_IMPRESSION_NOS,
+  ALTERNATIVE_ZERO_IMPRESSION_NOS,
+  ONLINE_ZERO_IMPRESSION_NOS,
+} from '@/lib/data/seoZeroImpressionNoindex';
 import { SENPAI_CREDENTIAL } from '@/lib/config';
 import { PREFECTURES } from '@/lib/data/prefectures';
 import { NEWS_ITEMS } from '@/lib/data/news';
@@ -175,7 +184,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // officialUrl・addressのどちらも確認できていない学校はページ自体がnoindexになる
   // （app/gakko/school/[no]/page.tsx参照）ため、同じ条件でここも絞り込む。
   const schoolEntries: MetadataRoute.Sitemap = MANABI_TAYOUKA_GAKKO.filter(
-    (s) => s.officialUrl || s.address
+    (s) => (s.officialUrl || s.address) && !SCHOOL_ZERO_IMPRESSION_NOS.has(s.no)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/school/${s.no}`,
     changeFrequency: 'monthly',
@@ -187,7 +196,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 要望を受けて追加）。住所または公式サイトURLが確認できている施設のみindex対象
   // （app/gakko/free/[no]/page.tsxのhasEnoughInfoと同じ条件に合わせる。officialUrlだけ
   // 確認できた施設がここから漏れていたため2026-10-21に修正）。
-  const freeSchoolEntries: MetadataRoute.Sitemap = FREE_SCHOOLS.filter((s) => s.address || s.officialUrl).map((s) => ({
+  const freeSchoolEntries: MetadataRoute.Sitemap = FREE_SCHOOLS.filter(
+    (s) => (s.address || s.officialUrl) && !FREE_ZERO_IMPRESSION_NOS.has(s.no)
+  ).map((s) => ({
     url: `${SITE_URL}/gakko/free/${s.no}`,
     changeFrequency: 'monthly',
     priority: 0.3,
@@ -198,7 +209,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // [no]/page.tsxのhasEnoughInfoと同じ条件。2026-10-21、全校officialUrl調査完了に
   // 合わせて追加。それまでは確認できている情報が少なく全校noindexだった）。
   const tsushinSchoolEntries: MetadataRoute.Sitemap = CORRESPONDENCE_HIGH_SCHOOLS.filter(
-    (s) => s.officialUrl
+    (s) => s.officialUrl && !TSUSHIN_ZERO_IMPRESSION_NOS.has(s.no)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/tsushin/${s.no}`,
     changeFrequency: 'monthly',
@@ -209,7 +220,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ため、他カテゴリと異なりofficialUrl等の確認状況によるフィルターは不要（2026-10-21、
   // 「オンラインもまず内部ページで循環させたい」との指摘を受けて紹介ページを追加した際に
   // 合わせて追加）。
-  const onlineSchoolEntries: MetadataRoute.Sitemap = ONLINE_FREE_SCHOOLS.map((s) => ({
+  const onlineSchoolEntries: MetadataRoute.Sitemap = ONLINE_FREE_SCHOOLS.filter(
+    (s) => !ONLINE_ZERO_IMPRESSION_NOS.has(s.no)
+  ).map((s) => ({
     url: `${SITE_URL}/gakko/online/${s.no}`,
     changeFrequency: 'monthly',
     priority: 0.3,
@@ -225,7 +238,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // index対象の条件に追加した）。
   const TEIJI_MIN_NOTE_LENGTH = 25;
   const teijiSchoolEntries: MetadataRoute.Sitemap = teijiseiHighSchools.filter(
-    (s) => (s.municipality || s.officialUrl) && (s.note?.length ?? 0) >= TEIJI_MIN_NOTE_LENGTH
+    (s) =>
+      (s.municipality || s.officialUrl) &&
+      (s.note?.length ?? 0) >= TEIJI_MIN_NOTE_LENGTH &&
+      !TEIJI_ZERO_IMPRESSION_NOS.has(s.no)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/teiji/${s.no}`,
     changeFrequency: 'monthly',
@@ -237,7 +253,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // これまでsitemapへの追加自体が漏れていた（2026-11-08、「SEO最優先で」との
   // 指摘を受けて確認したところ発覚）。
   const alternativeSchoolEntries: MetadataRoute.Sitemap = ALTERNATIVE_SCHOOLS.filter(
-    (s) => s.officialUrl || s.address
+    (s) => (s.officialUrl || s.address) && !ALTERNATIVE_ZERO_IMPRESSION_NOS.has(s.no)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/alternative/${s.no}`,
     changeFrequency: 'monthly',
@@ -288,7 +304,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 無いテンプレート的な薄いページだったため、noteかofficialUrlのいずれかも必須の条件に
   // 強化した。詳細はpage.tsx側のコメントとfutoukou-seo-drop-2026-11.md参照）。
   const shienEntries: MetadataRoute.Sitemap = EDUCATION_SUPPORT_CENTERS.filter(
-    (s) => s.address && (s.note || s.officialUrl)
+    (s) => s.address && (s.note || s.officialUrl) && !SHIEN_ZERO_IMPRESSION_NOS.has(s.no)
   ).map((s) => ({
     url: `${SITE_URL}/gakko/shien/${s.no}`,
     changeFrequency: 'monthly',
