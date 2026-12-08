@@ -288,6 +288,111 @@ export default async function GakkoPage({
     type === 'innovative' ? await getFeaturedFacilityNos('innovative') : new Set<number>();
   const featuredOnlineNos = type === 'online' ? await getFeaturedFacilityNos('online') : new Set<number>();
   const featuredFreeNos = type === 'free' ? await getFeaturedFacilityNos('free') : new Set<number>();
+
+  // 「探したいものを選ぶ」カテゴリ切り替えチップ（全タブ共通）。2026-12-08、
+  // イベントタブでは「探したいものを選ぶってここにいる？？」との指摘を受け、
+  // 冒頭ではなく一覧の後ろ（他カテゴリへの導線として）に表示するよう変更した。
+  // 他タブは従来通り冒頭に表示するため、JSXを変数化して2箇所から参照する。
+  const categoryChipsCard = (
+    <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+      <div className="answer-label" style={{ fontSize: 14 }}>探したいものを選ぶ</div>
+      {/* 「学び場UI/UX見直し」の指摘（2026-11-01）を受け、8チップを3グループに
+          視覚的に区切った（グループA：学校以外の居場所・学び方／グループB：
+          学校（高校）の選択肢／単独：お金の支援）。過去に見出し付きセクションに
+          分けたところ分かりにくいと指摘された経緯があるため、チップ列自体は
+          1本のまま、グループの切れ目に細い縦線（.chip-group-divider）を挟む
+          だけの軽い対応にとどめた（2026-11-02）。 */}
+      <div className="chip-row chip-row-wrap">
+        {/* グループA：学校以外の居場所・学び方 */}
+        <Link
+          href={selected ? `/gakko?pref=${encodeURIComponent(selected)}` : '/gakko'}
+          className={`chip chip-tag${showGakkoContent ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          学びの多様化学校
+        </Link>
+        <Link
+          href={selected ? `/gakko?type=free&pref=${encodeURIComponent(selected)}` : '/gakko?type=free'}
+          className={`chip chip-tag${type === 'free' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          フリースクール
+        </Link>
+        <Link
+          href="/gakko?type=online"
+          className={`chip chip-tag${type === 'online' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          オンラインフリースクール
+        </Link>
+        <Link
+          href={selected ? `/gakko?type=shien&pref=${encodeURIComponent(selected)}` : '/gakko?type=shien'}
+          className={`chip chip-tag${type === 'shien' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          教育支援センター
+        </Link>
+        <Link
+          href="/gakko?type=alternative"
+          className={`chip chip-tag${type === 'alternative' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          オルタナティブスクール
+        </Link>
+        <Link
+          href="/gakko?type=innovative"
+          className={`chip chip-tag${type === 'innovative' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          独自教育の私立学校
+        </Link>
+
+        <span className="chip-group-divider" aria-hidden="true" />
+
+        {/* グループB：学校（高校）の選択肢 */}
+        <Link
+          href={selected ? `/gakko?type=tsushin&pref=${encodeURIComponent(selected)}` : '/gakko?type=tsushin'}
+          className={`chip chip-tag${type === 'tsushin' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          通信制高校（広域）
+        </Link>
+        <Link
+          href={selected ? `/gakko?type=teiji&pref=${encodeURIComponent(selected)}` : '/gakko?type=teiji'}
+          className={`chip chip-tag${type === 'teiji' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          定時制高校
+        </Link>
+
+        <span className="chip-group-divider" aria-hidden="true" />
+
+        {/* 単独：お金の支援 */}
+        <Link
+          href="/gakko?type=josei"
+          className={`chip chip-tag${type === 'josei' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          助成金・支援制度
+        </Link>
+
+        <span className="chip-group-divider" aria-hidden="true" />
+
+        {/* 単独：イベント・セミナー情報（2026-12-07追加）。保護者向け座談会・
+            相談会から専門職・支援者向け研修まで、都道府県・会場開催有無を
+            問わず横断的に探せる入口。助成金・支援制度と同じく性質が異なるため
+            独立した区切りに置く。 */}
+        <Link
+          href="/gakko?type=event"
+          className={`chip chip-tag${type === 'event' ? ' active' : ''}`}
+          style={{ textDecoration: 'none' }}
+        >
+          イベント・セミナー情報
+        </Link>
+      </div>
+    </div>
+  );
+
   return (
     <div className="app-shell">
       <Header supervised={false} showBack={false} />
@@ -359,103 +464,9 @@ export default async function GakkoPage({
             </>
           )}
 
-          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-            <div className="answer-label" style={{ fontSize: 14 }}>探したいものを選ぶ</div>
-            {/* 「学び場UI/UX見直し」の指摘（2026-11-01）を受け、8チップを3グループに
-                視覚的に区切った（グループA：学校以外の居場所・学び方／グループB：
-                学校（高校）の選択肢／単独：お金の支援）。過去に見出し付きセクションに
-                分けたところ分かりにくいと指摘された経緯があるため、チップ列自体は
-                1本のまま、グループの切れ目に細い縦線（.chip-group-divider）を挟む
-                だけの軽い対応にとどめた（2026-11-02）。 */}
-            <div className="chip-row chip-row-wrap">
-              {/* グループA：学校以外の居場所・学び方 */}
-              <Link
-                href={selected ? `/gakko?pref=${encodeURIComponent(selected)}` : '/gakko'}
-                className={`chip chip-tag${showGakkoContent ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                学びの多様化学校
-              </Link>
-              <Link
-                href={selected ? `/gakko?type=free&pref=${encodeURIComponent(selected)}` : '/gakko?type=free'}
-                className={`chip chip-tag${type === 'free' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                フリースクール
-              </Link>
-              <Link
-                href="/gakko?type=online"
-                className={`chip chip-tag${type === 'online' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                オンラインフリースクール
-              </Link>
-              <Link
-                href={selected ? `/gakko?type=shien&pref=${encodeURIComponent(selected)}` : '/gakko?type=shien'}
-                className={`chip chip-tag${type === 'shien' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                教育支援センター
-              </Link>
-              <Link
-                href="/gakko?type=alternative"
-                className={`chip chip-tag${type === 'alternative' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                オルタナティブスクール
-              </Link>
-              <Link
-                href="/gakko?type=innovative"
-                className={`chip chip-tag${type === 'innovative' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                独自教育の私立学校
-              </Link>
-
-              <span className="chip-group-divider" aria-hidden="true" />
-
-              {/* グループB：学校（高校）の選択肢 */}
-              <Link
-                href={selected ? `/gakko?type=tsushin&pref=${encodeURIComponent(selected)}` : '/gakko?type=tsushin'}
-                className={`chip chip-tag${type === 'tsushin' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                通信制高校（広域）
-              </Link>
-              <Link
-                href={selected ? `/gakko?type=teiji&pref=${encodeURIComponent(selected)}` : '/gakko?type=teiji'}
-                className={`chip chip-tag${type === 'teiji' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                定時制高校
-              </Link>
-
-              <span className="chip-group-divider" aria-hidden="true" />
-
-              {/* 単独：お金の支援 */}
-              <Link
-                href="/gakko?type=josei"
-                className={`chip chip-tag${type === 'josei' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                助成金・支援制度
-              </Link>
-
-              <span className="chip-group-divider" aria-hidden="true" />
-
-              {/* 単独：イベント・セミナー情報（2026-12-07追加）。保護者向け座談会・
-                  相談会から専門職・支援者向け研修まで、都道府県・会場開催有無を
-                  問わず横断的に探せる入口。助成金・支援制度と同じく性質が異なるため
-                  独立した区切りに置く。 */}
-              <Link
-                href="/gakko?type=event"
-                className={`chip chip-tag${type === 'event' ? ' active' : ''}`}
-                style={{ textDecoration: 'none' }}
-              >
-                イベント・セミナー情報
-              </Link>
-            </div>
-          </div>
+          {/* 2026-12-08、イベントタブでは下（一覧の後ろ）に表示するため、ここでは
+              イベントタブ以外でのみ表示する（categoryChipsCard参照）。 */}
+          {type !== 'event' && categoryChipsCard}
           {/* 「学びの多様化学校とは」の説明は、都道府県を選んで絞り込んだ後の画面でも
               毎回同じ説明が繰り返し表示されてしまっていた。説明自体は変わらないため、
               都道府県未選択（タブの最初の画面）のときだけ表示するようにした
@@ -751,6 +762,12 @@ export default async function GakkoPage({
 
           {/* イベント・セミナー情報タブ（2026-12-07追加）。EventExplorer.tsx参照。 */}
           {type === 'event' && <EventExplorer initialPref={selected} />}
+
+          {/* 2026-12-08、「探したいものを選ぶ」カテゴリ切り替えチップは、イベントタブ
+              では冒頭ではなくここ（カレンダー・フィルター・一覧の後ろ）に表示する。
+              「探したいものを選ぶってここにいる？？」との指摘を受け、他カテゴリへの
+              導線として一覧の後に移動した（他タブは引き続き冒頭に表示）。 */}
+          {type === 'event' && categoryChipsCard}
 
           {/* オルタナティブスクール一覧（認可外施設のみ、2026-11-08より）。
               一条校タイプは「独自教育の私立学校」タブ（innovative）へ移動した。 */}
