@@ -8,6 +8,46 @@ import { getFreeSchoolCoverage } from '@/lib/data/freeschoolCoverage';
 import { PREFECTURES } from '@/lib/data/prefectures';
 import { notFoundText } from '@/lib/emptyStateText';
 
+// 一覧カード1件分（2026-12-08、キーワード検索結果・都道府県別一覧の両方で使う
+// 共通部品として切り出した）。
+//
+// 「所在地」「連絡先」「対象」とラベルを行ごとに繰り返す旧案は、件数が多いと
+// ラベルの反復が情報量に対してノイズになるとの指摘を受け、所在地・連絡先は
+// 1行にまとめ、対象年齢だけ小さなチップにして視覚的な繰り返しを減らした。
+// PR（優先掲載）施設は、--sub／--sub-border（他のハイライトカードと共通の
+// トークン）で枠と背景を変え、「PR」チップにはtitle属性で「施設による申込みに
+// もとづく優先掲載です」という開示を添えた（不登校で悩む保護者という信頼が
+// 特に重要な層向けのため、チップだけで済ませず説明を持たせた）。
+function FacilityCard({ s, featured, showPrefecture = false }: { s: FreeSchool; featured: boolean; showPrefecture?: boolean }) {
+  const locationLine = [
+    `${showPrefecture ? s.prefecture : ''}${s.city}`,
+    s.address,
+  ]
+    .filter(Boolean)
+    .join('・');
+  const metaLine = [locationLine, s.contact].filter(Boolean).join('　/　');
+
+  return (
+    <Link href={`/gakko/free/${s.no}`} className={`facility-card${featured ? ' featured' : ''}`}>
+      <div className="facility-card-name">
+        {s.name}
+        {featured && (
+          <span
+            className="chip chip-tag facility-card-pr"
+            title="施設による申込みにもとづく優先掲載です"
+          >
+            PR
+          </span>
+        )}
+      </div>
+      {metaLine && <div className="facility-card-meta-line">{metaLine}</div>}
+      {s.ageRange && s.ageRange !== '記載なし' && (
+        <span className="chip chip-tag facility-card-age-chip">対象：{s.ageRange}</span>
+      )}
+    </Link>
+  );
+}
+
 // フリースクール（地域）タブの都道府県絞り込み＋結果一覧。
 //
 // 学びの多様化学校タブ（SchoolTypeExplorer.tsx、2026-10-19）で解決したのと同じ問題が
@@ -71,6 +111,11 @@ export default function FreeSchoolExplorer({
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
         />
+        {featuredSet.size > 0 && (
+          <div className="muted" style={{ fontSize: 11 }}>
+            「PR」表示は、施設による申込みにもとづく優先掲載です。
+          </div>
+        )}
       </div>
 
       {trimmedKeyword && (
@@ -81,28 +126,7 @@ export default function FreeSchoolExplorer({
           ) : (
             <div className="facility-card-grid">
               {keywordResults.map((s) => (
-                <Link key={s.no} href={`/gakko/free/${s.no}`} className="facility-card">
-                  <div className="facility-card-name">
-                    {s.name}
-                    {featuredSet.has(s.no) && (
-                      <span className="chip chip-tag" style={{ fontSize: 10, fontWeight: 700, marginLeft: 6, background: '#FFE49A' }}>
-                        PR
-                      </span>
-                    )}
-                  </div>
-                  <div className="facility-card-meta">
-                    <div className="facility-card-meta-row">
-                      <span className="facility-card-meta-label">所在地</span>
-                      <span>{s.prefecture}{s.city}{s.address ? `・${s.address}` : ''}</span>
-                    </div>
-                    {s.contact && (
-                      <div className="facility-card-meta-row">
-                        <span className="facility-card-meta-label">連絡先</span>
-                        <span>{s.contact}</span>
-                      </div>
-                    )}
-                  </div>
-                </Link>
+                <FacilityCard key={s.no} s={s} featured={featuredSet.has(s.no)} showPrefecture />
               ))}
             </div>
           )}
@@ -162,10 +186,18 @@ export default function FreeSchoolExplorer({
       </div>
 
       {/* 都道府県も検索語も未選択の初期状態で、個別ページへのリンクが一件も存在しない
-          状態を避けるための全件ディレクトリ（2026-11-10追加、TeijiExplorer.tsxと同じ理由）。 */}
+          状態を避けるための全件ディレクトリ（2026-11-10追加、TeijiExplorer.tsxと同じ理由）。
+          実際に使うのはほぼ上の検索・都道府県選択のため、ここはクローラー用の内部リンク
+          確保が主目的（コメント上記参照）。2026-12-08、ページ全体を初期状態で開いたまま
+          にすると一覧の存在感が強すぎて主役の検索・選択より目立ってしまうため、外側を
+          <details>でくるんで初期状態は折りたたみ、中のリンク自体はHTMLに残したまま
+          （クローラーのクロール自体には影響しない）にした。 */}
       {!pref && (
-        <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-          <div className="answer-label" style={{ fontSize: 14 }}>すべてのフリースクールを都道府県別に見る（{allSchools.length}件）</div>
+        <details className="card" style={{ alignItems: 'flex-start', gap: 10, padding: 0 }}>
+          <summary className="answer-label free-directory-toggle" style={{ fontSize: 14, padding: 18, cursor: 'pointer' }}>
+            すべてのフリースクールを都道府県別に見る（{allSchools.length}件）
+          </summary>
+          <div style={{ padding: '0 18px 18px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="muted" style={{ fontSize: 12 }}>
             都道府県名をタップすると、その中の施設が開きます。市区町村名も添えています。
           </div>
@@ -186,7 +218,11 @@ export default function FreeSchoolExplorer({
                         <span>
                           {s.name}
                           {featuredSet.has(s.no) && (
-                            <span className="chip chip-tag" style={{ fontSize: 9, fontWeight: 700, marginLeft: 6, padding: '1px 6px', background: '#FFE49A' }}>
+                            <span
+                              className="chip chip-tag"
+                              style={{ fontSize: 9, fontWeight: 700, marginLeft: 6, padding: '1px 6px', background: '#FFE49A' }}
+                              title="施設による申込みにもとづく優先掲載です"
+                            >
                               PR
                             </span>
                           )}
@@ -199,7 +235,8 @@ export default function FreeSchoolExplorer({
               );
             })}
           </div>
-        </div>
+          </div>
+        </details>
       )}
 
       {pref && (
@@ -220,34 +257,7 @@ export default function FreeSchoolExplorer({
               )}
               <div className="facility-card-grid">
                 {freeSchools.map((s) => (
-                  <Link key={s.no} href={`/gakko/free/${s.no}`} className="facility-card">
-                    <div className="facility-card-name">
-                      {s.name}
-                      {featuredSet.has(s.no) && (
-                        <span className="chip chip-tag" style={{ fontSize: 10, fontWeight: 700, marginLeft: 6, background: '#FFE49A' }}>
-                          PR
-                        </span>
-                      )}
-                    </div>
-                    <div className="facility-card-meta">
-                      <div className="facility-card-meta-row">
-                        <span className="facility-card-meta-label">所在地</span>
-                        <span>{s.city}{s.address ? `・${s.address}` : ''}</span>
-                      </div>
-                      {s.contact && (
-                        <div className="facility-card-meta-row">
-                          <span className="facility-card-meta-label">連絡先</span>
-                          <span>{s.contact}</span>
-                        </div>
-                      )}
-                      {s.ageRange && s.ageRange !== '記載なし' && (
-                        <div className="facility-card-meta-row">
-                          <span className="facility-card-meta-label">対象</span>
-                          <span>{s.ageRange}</span>
-                        </div>
-                      )}
-                    </div>
-                  </Link>
+                  <FacilityCard key={s.no} s={s} featured={featuredSet.has(s.no)} />
                 ))}
               </div>
               <a

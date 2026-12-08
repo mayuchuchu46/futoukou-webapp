@@ -2160,10 +2160,14 @@ select.input {
 
 /* フリースクール（地域）タブ（/gakko?type=free）の一覧カード化（2026-12-08、
    「UI改善したい」との要望を受けて、住所・連絡先・対象年齢だけがテキストリンクで
-   並ぶ一覧から、1件ずつが枠付きカードになる表示に変更）。FreeSchoolExplorer.tsxで
-   都道府県別一覧・キーワード検索結果の両方に使う。960px以上では2カラムグリッドに
-   する（.app-shellが1080pxに広がるのに合わせて、カードが間延びして見えるのを防ぐ）。 */
-.facility-card-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+   並ぶ一覧から、1件ずつが枠付きカードになる表示に変更）。FreeSchoolExplorer.tsxの
+   FacilityCardで、都道府県別一覧・キーワード検索結果の両方に使う。960px以上では
+   2カラムグリッドにする（.app-shellが1080pxに広がるのに合わせて、カードが間延びして
+   見えるのを防ぐ）。align-items: startは、カードの内容量がまちまちで高さが揃わない
+   際に、隣のカードに合わせて無理に引き伸ばさず各カードが自分の内容量どおりの高さに
+   なるようにするため（2026-12-08、ストレッチで中途半端にガタつく見た目になっていた
+   指摘を受けて明示指定）。 */
+.facility-card-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; align-items: start; }
 @media (min-width: 960px) {
   .facility-card-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -2182,10 +2186,30 @@ a.facility-card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transform: translateY(-1px);
 }
+/* 優先掲載（PR）施設のカード（2026-12-08追加）。学び場マッチングカード等と同じ
+   ハイライトカードのトークン（--sub／--sub-border）を流用し、PRチップだけでなく
+   カード自体の背景・枠線でも区別がつくようにした。 */
+.facility-card.featured {
+  background: var(--sub);
+  border-color: var(--sub-border);
+}
+a.facility-card.featured:hover { border-color: var(--main); }
 .facility-card-name { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.5; }
-.facility-card-meta { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
-.facility-card-meta-row { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-.facility-card-meta-label { flex: 0 0 auto; color: var(--main); font-weight: 700; font-size: 11px; }
+.facility-card-pr { font-size: 10px; font-weight: 700; margin-left: 6px; background: #FFE49A; cursor: help; }
+/* 所在地・連絡先を1行にまとめた省略表示（2026-12-08、「所在地」「連絡先」と
+   ラベルを件数分繰り返すのは情報量に対してノイズとの指摘を受けて統合）。長い
+   住所でもカードの高さが大きく膨らまないよう2行でクランプする。 */
+.facility-card-meta-line {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.facility-card-age-chip { margin-top: 8px; font-size: 10px; padding: 2px 8px; }
 
 /* 都道府県未選択時の「全件ディレクトリ」（2026-12-08見直し）。施設名だけの
    リンク羅列から、都道府県ごとのアコーディオンの中で市区町村名も添えるように
@@ -2208,6 +2232,14 @@ a.facility-card:hover {
 .pref-directory-summary::-webkit-details-marker { display: none; }
 .pref-directory-summary::after { content: '︾'; font-size: 11px; color: var(--muted); transform: rotate(180deg); display: inline-block; }
 details[open] > .pref-directory-summary::after { transform: rotate(0deg); }
+
+/* 904件ディレクトリ全体を包む外側の<details>（2026-12-08追加）。開閉マーカーを
+   Safari含めて消し、「開く›／閉じる‹」の文言で代える（.pref-directory-summaryと
+   同じ考え方だが、こちらは.answer-labelの見た目を保ったまま使うので別クラス）。 */
+.free-directory-toggle { list-style: none; }
+.free-directory-toggle::-webkit-details-marker { display: none; }
+.free-directory-toggle::after { content: '開く ›'; margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--muted); }
+details[open] > .free-directory-toggle::after { content: '閉じる ‹'; }
 .pref-directory-list { display: flex; flex-direction: column; }
 .pref-directory-item {
   display: flex;
