@@ -264,24 +264,6 @@ export const EVENTS: FutokoEvent[] = [
     url: 'https://www.ritsumei.ac.jp/kyoken-n/news/detail/?id=38',
     sourceLabel: '立命館大学センター公式サイト',
   },
-  {
-    id: 'apca-nishizawa-2026-12-12',
-    title: '西澤哲先生特別セミナー「子どもの思いを聴くこと」',
-    organizer: '認定NPO法人 児童虐待防止協会（APCA）',
-    target: 'professional',
-    format: 'venue',
-    prefecture: '大阪府',
-    eventDate: '2026-12-12',
-    eventDateLabel: '2026年12月12日(土) 13:30〜16:30',
-    applicationDeadline: '2026-12-09',
-    fee: 3000,
-    feeLabel: '3,000円',
-    description:
-      '子どもと保護者に関わる支援者・専門職の方対象。会場開催のみ（オンライン配信なし）。エル・おおさか 本館7階708室。',
-    url: 'https://2026special-seminar.peatix.com',
-    sourceLabel: 'ユーザー提供スクリーンショット（X投稿）',
-    note: '申込締切が近いため、締切後は一覧から自動的に除外される。',
-  },
 ];
 
 const TARGET_LABEL: Record<EventTarget, string> = {
