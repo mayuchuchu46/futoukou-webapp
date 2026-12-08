@@ -116,6 +116,37 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: 'research',
   },
   {
+    id: 'mext-futoko-taisaku-suishinhonbu-dai6kai-cocolo-shinchoku-2026-12',
+    date: '2026-12-03',
+    addedAt: '2026-12-08',
+    title:
+      '文科省「不登校対策推進本部」第6回開催――学びの多様化学校は35校から84校に、校内教育支援センターも拡大',
+    summary:
+      '文部科学省は2026年12月3日、「誰一人取り残されない学びの保障に向けた不登校対策推進本部」の第6回会合を開催しました。公表された資料によると、空き教室等を活用した校内の居場所「校内教育支援センター」の設置校数は令和6年度の12,712校から令和8年度には17,537校に、学びの多様化学校（旧・不登校特例校）は35校から84校に増えたとしています。同日の会合では、2025年度（令和7年度）の不登校調査結果についても取り上げられました。',
+    sourceName: '文部科学省',
+    sourceUrl:
+      'https://www.mext.go.jp/b_menu/shingi/chousa/shotou/185/kaisai/1422183_00006.htm',
+    category: 'policy',
+    stats: [
+      { label: '令和6年度', value: 35, unit: '校' },
+      { label: '令和8年度', value: 84, unit: '校' },
+    ],
+    statsCaption:
+      '学びの多様化学校（旧・不登校特例校）の設置校数の推移（文部科学省「COCOLOプラン」進捗資料より）。',
+    stats2: [
+      { label: '令和6年度', value: 12712, unit: '校' },
+      { label: '令和8年度', value: 17537, unit: '校' },
+    ],
+    statsCaption2:
+      '校内教育支援センター（空き教室等を活用した校内の居場所）の設置校数の推移（同資料より）。',
+    headline: {
+      value: '84校',
+      label: '学びの多様化学校（旧・不登校特例校）は令和8年度までに84校に増加',
+    },
+    // summaryに「校内教育支援センター」と明記されているため設定（2026-12-08）。
+    relatedThemeWord: '教育支援センター',
+  },
+  {
     id: 'kumamoto-futoko-5900ninamari-kashin-2026-12',
     date: '2026-12-02',
     addedAt: '2026-12-02',
