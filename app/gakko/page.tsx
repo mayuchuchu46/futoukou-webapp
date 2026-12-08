@@ -31,7 +31,7 @@ import TeijiExplorer from './TeijiExplorer';
 import JoseiExplorer from './JoseiExplorer';
 import EventExplorer from './EventExplorer';
 import RelatedConsultations from './RelatedConsultations';
-import { EVENTS, EVENT_PAGE_TITLE } from '@/lib/data/events';
+import { EVENTS, EVENT_PAGE_TITLE, getCurrentEvents } from '@/lib/data/events';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // 「学びの多様化学校」（旧：不登校特例校）と「フリースクール（民間施設）」の
@@ -192,8 +192,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { type: rawType } = await searchParams;
   const type = normalizeGakkoType(rawType);
-  const { title, description, ogImage } = PAGE_CONTENT[type];
+  const { title: baseTitle, description, ogImage } = PAGE_CONTENT[type];
   const image = ogImage ?? '/og-image.png';
+  // 2026-12-08、「ページのタイトルにもいれてほしい」との指摘を受け、イベントタブの
+  // <title>にも件数を入れた。ただし件数は保護者向け・専門職向けイベントを合算した
+  // ものなので、「心理職にとっては違和感？（＝専門職向けの件数だと誤解されないか）」
+  // との懸念を受け、「保護者向け・専門職向け計」と明記して合算値であることを
+  // 明確にした（OGP画像side=app/api/event-og/route.tsxの件数表記も同様に修正済み）。
+  // 件数は固定文言ではなく実データ（EVENTS）から出す。
+  const title =
+    type === 'event'
+      ? `${EVENT_PAGE_TITLE}（保護者向け・専門職向け計${getCurrentEvents(todayJstDateString()).length}件）｜${SITE_NAME}`
+      : baseTitle;
   // canonical/og:urlが常に素の/gakko固定だったため、クローラーがこのURLを
   // 参照してtype=を失い、どのタブでシェアしても「学びの多様化学校」タブの
   // 画像・タイトルで表示される不具合があった（2026-11-06、定時制ページを

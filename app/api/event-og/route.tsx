@@ -41,7 +41,10 @@ async function loadGoogleFont(text: string): Promise<ArrayBuffer | null> {
 export async function GET() {
   const todayJst = todayJstDateString();
   const count = getCurrentEvents(todayJst).length;
-  const countText = `今${count}件、参加を受け付けています`;
+  // 2026-12-08、「心理職にとっては違和感？（保護者向け・専門職向けの件数を合算して
+  // いる）」との指摘を受け、合算値であることを明記した（app/gakko/page.tsxの
+  // <title>側も同様に修正済み）。
+  const countText = `保護者向け・専門職向け計${count}件、参加を受け付けています`;
 
   const logoData = await readFile(join(process.cwd(), 'public/assets/sensei_logo.png'), 'base64');
   const logoSrc = `data:image/png;base64,${logoData}`;
