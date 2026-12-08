@@ -241,7 +241,26 @@ export default function HomeClient({
   // ランキング系コンポーネントと揃う3件まで再度減らした（同日）。これに伴い
   // AUTO_LOAD_MAX（PAGE_SIZEの3倍）も9に下がり、自動読み込みから
   // 「もっと見る」ボタン切り替えまでの長さも短縮される。
-  const PAGE_SIZE = 3;
+  //
+  // 【2026-12-08追記】上記の経緯はいずれもスマホでの「スクロールが長い」という
+  // 指摘によるもので、PC版について縮小してほしいという要望は無かった。PCは
+  // 画面が広く一覧性が高いため「PCではもっと載せてよい」との指摘を受け、
+  // サイト全体で使われているPC判定の分岐点（960px、他の箇所の
+  // @media (min-width: 960px) と合わせている）以上の画面幅では、この機能を
+  // 導入した当初の件数（8件。スマホ向けに5→3と縮小する前の値）をPC版の
+  // 標準件数として使う。SSR時はモバイル扱い（3件）にしておき、マウント後に
+  // 実際の画面幅を見てPC側ならvisibleCount/PAGE_SIZEを8件相当に切り替える。
+  const MOBILE_PAGE_SIZE = 3;
+  const PC_PAGE_SIZE = 8;
+  const [isPc, setIsPc] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 960px)');
+    setIsPc(mql.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsPc(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  const PAGE_SIZE = isPc ? PC_PAGE_SIZE : MOBILE_PAGE_SIZE;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // 「読み込み中…」での出し入れで一覧末尾のsentinel要素が一度消えて作り直される
   // （loadingがtrueの間はDOMから外れる）ため、useRefではなくstateで持ち、
@@ -373,9 +392,12 @@ export default function HomeClient({
   }, [category, q, viewTab]);
 
   // 絞り込み（カテゴリ・検索・タブ）が変わったら、表示件数を最初の分だけに戻す。
+  // isPcも依存配列に含めているのは、SSR直後はモバイル扱い（3件）で初期化している
+  // ため、マウント直後にPC判定（960px以上）が確定した時点で、PC標準の8件に
+  // 表示件数を引き上げるため（2026-12-08追加）。
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [category, q, viewTab]);
+  }, [category, q, viewTab, isPc]);
 
   // 一覧の下端に近づいたら、表示件数を少しずつ増やす（全件を一度に並べない）。
   // ただし自動で増やし続けると、特にスマホで「みんなの相談」がどこまでも長くなり
