@@ -30,6 +30,7 @@ import {
   FUTOUKOU_NO_PROFESSIONAL_SUPPORT_TEACHER_CONTACT,
   FUTOUKOU_SCHOOL_SUPPORT_STAFF_BUDGET,
   FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
+  FUTOUKOU_BUDGET_OUTREACH_R9,
   FUTOUKOU_SC_SSW_DEPLOYMENT,
   FUTOUKOU_LEARNING_OUTCOME_REFLECTED,
   FUTOUKOU_SUPPORT_NEEDS,
@@ -801,6 +802,29 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/gaisanyousei" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：教育支援センターの「アウトリーチ支援体制強化」予算（2026-12-10追加）。
+              不登校対策予算の内訳のうち、訪問型支援（アウトリーチ）にしぼったカード
+              （出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。
+              令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>「訪問支援」の予算、来年度は2.4倍の要求に</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              学校や教育支援センターに自分からは来られない児童生徒・家庭を訪問して支援する「アウトリーチ支援体制の強化」の予算は、{FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.label}の{FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku}億円から{FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label}には{FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku}億円へ、{FUTOUKOU_BUDGET_OUTREACH_R9.increaseRatio}倍（約{FUTOUKOU_BUDGET_OUTREACH_R9.increasePercent}%増）の要求となっています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku, unit: '億円' },
+                { label: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku, unit: '億円' },
+              ]}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/autorichshien" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

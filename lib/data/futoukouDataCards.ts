@@ -50,6 +50,7 @@ import {
   FUTOUKOU_BUDGET_REQUEST_R9_TOTAL,
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
   FUTOUKOU_FREESCHOOL_SURVEY,
+  FUTOUKOU_BUDGET_OUTREACH_R9,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -922,6 +923,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         value: b.percent,
         unit: '%',
       })),
+    },
+  },
+  {
+    // 2026-12-10追加。'gaisanyousei'カード（FUTOUKOU_BUDGET_REQUEST_R9_TOTAL）は
+    // 不登校対策予算「全体の総額」を見せていたが、こちらはその内訳のうち、学校や
+    // 教育支援センターに自分から来られない児童生徒・家庭への訪問型支援
+    // （アウトリーチ）を広げるための個別事業にしぼったカード（出典・検証経緯は
+    // futoukouStats.tsのコメント参照）。
+    slug: 'autorichshien',
+    addedAt: '2026-12-10',
+    title: '「訪問支援」の予算、来年度は2.4倍の要求に',
+    headlineValue: `${FUTOUKOU_BUDGET_OUTREACH_R9.increaseRatio}倍`,
+    headlineLabel: `教育支援センターの「アウトリーチ支援体制強化」予算（${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label}）。${FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku}億円→${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku}億円`,
+    description: `文部科学省の不登校対策（COCOLOプラン関連）予算の令和9年度概算要求のうち、「教育支援センターのアウトリーチ支援体制の強化」（学校や教育支援センターに自分からは来られない児童生徒・家庭を訪問して支援する体制づくりの予算）は、${FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.label}の${FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku}億円から${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label}は${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku}億円へと、${FUTOUKOU_BUDGET_OUTREACH_R9.increaseRatio}倍（+${FUTOUKOU_BUDGET_OUTREACH_R9.increaseOku}億円、約${FUTOUKOU_BUDGET_OUTREACH_R9.increasePercent}%増）の要求となっています。同じ資料では、不登校児童生徒の保護者等への相談支援体制強化にも2.1億円（令和7年度補正予算では1.7億円）が計上されるなど、「家庭から出てこられない・相談につながれない」ケースへの支援を広げる方向の予算要求が目立ちます。${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku}億円はあくまで${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label}であり、今後の予算編成・国会審議を経て変動する可能性がある未確定の金額です。`,
+    tweetText: `学校や教育支援センターに自分から来られない子・家庭への「訪問支援（アウトリーチ）」予算、来年度の概算要求では今年度の${FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku}億円から${FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku}億円へ、${FUTOUKOU_BUDGET_OUTREACH_R9.increaseRatio}倍の要求に（まだ未確定）。`,
+    chart: {
+      type: 'bars',
+      caption: '教育支援センターの「アウトリーチ支援体制強化」予算。令和9年度は概算要求（未確定）。',
+      stats: [
+        { label: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku, unit: '億円' },
+        { label: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku, unit: '億円' },
+      ],
     },
   },
 ];
