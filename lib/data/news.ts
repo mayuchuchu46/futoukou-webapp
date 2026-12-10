@@ -90,6 +90,53 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'nagoya-tsuzukeru-pj-oya-rishoku-boushi-2026-12',
+    date: '2026-12-10',
+    addedAt: '2026-12-11',
+    title: '不登校の子を持つ親の離職を防ぐ「つづけるPJ」、名古屋市で始動',
+    summary:
+      'NHKの報道によると、不登校の子どもを持つ親が仕事を辞めずに働き続けるために必要な支援について考えるプロジェクト「つづけるPJ」が名古屋市で始まり、企業や教育関係者、不登校の子を持つ親などが参加して意見を交わしたことが2026年12月10日に分かりました。プロジェクトの運営主体や、具体的にどのような支援策を検討しているかは、この報道からは確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261210de89727',
+    category: 'other',
+  },
+  {
+    id: 'shizuoka-futoko-12000nin-kashin-2026-12',
+    date: '2026-12-10',
+    addedAt: '2026-12-11',
+    title: '静岡県内の不登校、公立小中学校で1万2000人あまりとなり調査開始以降最多に',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、静岡県内の公立小中学校で30日以上欠席した不登校の状態にある子どもは2025年度（令和7年度）に1万2000人あまりとなり、調査開始以降で最も多くなったことが2026年12月10日に分かりました。前年度からの増減数や、小学校・中学校別の内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261210de89396',
+    category: 'research',
+    headline: {
+      value: '1万2000人あまり',
+      label: '静岡県内の公立小中学校の不登校の子どもは1万2000人あまりで、調査開始以降最多に（令和7年度）',
+    },
+  },
+  {
+    id: 'yamaguchi-futoko-3969nin-gensho-wariai-joushou-2026-12',
+    date: '2026-12-10',
+    addedAt: '2026-12-11',
+    title: '山口県内の不登校、3969人で前年度から62人減少も、割合は上昇',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、山口県内の小中学校と高校で不登校だった子どもは2025年度（令和7年度）に3969人となり、過去最多だった前年度より62人減少したことが2026年12月10日に分かりました。一方で、児童・生徒全体に占める不登校の子どもの割合は上昇しているといいます。学校種別の内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261210de89390',
+    category: 'research',
+    stats: [
+      { label: '前年度（令和6年度）', value: 4031, unit: '人' },
+      { label: '令和7年度', value: 3969, unit: '人' },
+    ],
+    statsCaption:
+      '山口県内（小中学校・高校）の不登校の子どもの数の推移。前年度の数値は、記事中の「過去最多だった前の年度より62人減少」という記述から算出（NHK報道より）。',
+    headline: {
+      value: '62人減',
+      label: '山口県内の不登校の子どもは3969人で、過去最多だった前年度より62人減少（令和7年度）',
+    },
+  },
+  {
     id: 'tottori-futoko-2093nin-11nenrenzoku-2026-12',
     date: '2026-12-04',
     addedAt: '2026-12-04',
