@@ -229,6 +229,25 @@ export const EVENTS: FutokoEvent[] = [
     note: '会場は福岡市立南市民センター。会場参加のほか録画視聴のみの開催になる場合あり。',
   },
 
+  {
+    id: 'edogawa-nichiyou-soudan-2027-02-21',
+    title: '日曜不登校相談',
+    organizer: '江戸川区教育委員会事務局（教育相談センター）',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-02-21',
+    eventDateLabel: '2027年2月21日(日) 9:00〜16:00',
+    applicationDeadline: '2027-02-18',
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      '平日は時間が取りにくい保護者のための日曜不登校相談。区内在住または在学の不登校・不登校傾向の小中学生とその保護者が対象（保護者のみでの相談も可能）。グリーンパレス教育相談室にて。',
+    url: 'https://www.city.edogawa.tokyo.jp/event/sodan0221.html',
+    sourceLabel: '江戸川区公式サイト（教育委員会事務局教育相談センター）',
+    note: '申込は電話のみ（グリーンパレス教育相談室 03-5662-7204）。申込期間は2027年1月18日〜2月18日。',
+  },
+
   // ── 専門職・支援者向け ──────────────────────────
   {
     id: 'shinri-office-k-3step',
