@@ -90,6 +90,36 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'wakayama-futoko-2400ninamari-kashin-2026-12',
+    date: '2026-12-11',
+    addedAt: '2026-12-12',
+    title: '和歌山県内の不登校、公立小中学校で2400人あまりとなり過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、和歌山県内の公立小学校・中学校で確認された不登校の児童・生徒はあわせて2025年度（令和7年度）に2400人あまりとなり、いずれもこれまでで最も多くなったことが2026年12月11日に分かりました。小学校・中学校別の内訳や前年度からの増減数は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261211de90046',
+    category: 'research',
+    headline: {
+      value: '2400人あまり',
+      label: '和歌山県内の公立小中学校の不登校の児童・生徒は2400人あまりで、これまでで最も多くなった（令和7年度）',
+    },
+  },
+  {
+    id: 'akita-futoko-2057nin-10nenrenzoku-2026-12',
+    date: '2026-12-11',
+    addedAt: '2026-12-12',
+    title: '秋田県内の不登校の小中学生、2057人で過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、秋田県内の国公立小中学校で不登校の状態だった児童・生徒は2025年度（令和7年度）に2057人となり、10年連続で増加して過去最多を更新したことが2026年12月11日に分かりました。前年度からの増減数や、小学校・中学校別の内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261211de90028',
+    category: 'research',
+    headline: {
+      value: '2057人',
+      label: '秋田県内の不登校の小中学生は2057人で、10年連続で増加し過去最多に（令和7年度）',
+    },
+  },
+  {
     id: 'nagoya-tsuzukeru-pj-oya-rishoku-boushi-2026-12',
     date: '2026-12-10',
     addedAt: '2026-12-11',
