@@ -51,6 +51,7 @@ import {
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
   FUTOUKOU_FREESCHOOL_SURVEY,
   FUTOUKOU_BUDGET_OUTREACH_R9,
+  FUTOUKOU_ELEMENTARY_SHARE_TREND,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -945,6 +946,26 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.priorYear.budgetOku, unit: '億円' },
         { label: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.label, value: FUTOUKOU_BUDGET_OUTREACH_R9.requestYear.budgetOku, unit: '億円' },
       ],
+    },
+  },
+  {
+    // 2026-12-12追加。既存カード群は「不登校児童生徒数」の総数・学年別・都道府県別
+    // などを扱っているが、こちらは文科省の公表している学校種別（小学校／中学校）の
+    // 人数（FUTOUKOU_YEARLY_TREND、相互確認済み）から本サイトが独自に算出した
+    // 「小学生の占める割合」の経年推移。本サイトでまだ扱っていない「低年齢化」の
+    // 角度（出典・計算式・「独自試算である」旨の注記はfutoukouStats.tsのコメント
+    // 参照）。
+    slug: 'teinenreika',
+    addedAt: '2026-12-12',
+    title: '不登校、小学生の割合が21%→39%に拡大',
+    headlineValue: `${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].elementarySharePercent}%`,
+    headlineLabel: `不登校児童生徒（小・中学校計）に占める小学生の割合（${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].label}、本サイトの独自試算）`,
+    description: `文部科学省の公表数値（学校種別の不登校児童生徒数）をもとに本サイトで算出した割合です。平成26年度は不登校児童生徒（小・中学校計）のうち小学生は${FUTOUKOU_ELEMENTARY_SHARE_TREND[0].elementarySharePercent}%でしたが、${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].label}には${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].elementarySharePercent}%まで上昇。全体の不登校が増え続ける中で、より低い学年での不登校が広がっていることがうかがえます（この割合自体は文科省の公表値ではなく独自試算です）。`,
+    tweetText: `不登校児童生徒（小・中学校計）に占める小学生の割合は、平成26年度の${FUTOUKOU_ELEMENTARY_SHARE_TREND[0].elementarySharePercent}%から${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].label}には${FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].elementarySharePercent}%に（本サイトの独自試算）。`,
+    chart: {
+      type: 'trend',
+      unit: '%',
+      data: FUTOUKOU_ELEMENTARY_SHARE_TREND.map((d) => ({ label: d.year, value: d.elementarySharePercent })),
     },
   },
 ];

@@ -45,6 +45,7 @@ import {
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
+  FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -250,6 +251,25 @@ export default function FutoukouDataPage() {
             />
             <Link href="/data/futoukou/koukouchouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-12追加。文科省の公表数値（学校種別の不登校児童生徒数、
+              FUTOUKOU_YEARLY_TREND）から本サイトが独自に算出した「小学生の占める
+              割合」の経年推移。この割合自体は文科省の公表値ではない独自試算である
+              旨を本文にも明記する（出典・計算式はlib/data/futoukouStats.tsの
+              コメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>不登校、小学生の割合が拡大（本サイト独自試算）</div>
+            <YearTrendChart
+              data={FUTOUKOU_ELEMENTARY_SHARE_TREND.map((d) => ({ label: d.year, value: d.elementarySharePercent }))}
+              unit="%"
+            />
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省の公表数値（学校種別の不登校児童生徒数）をもとに本サイトで算出した割合です。不登校児童生徒（小・中学校計）に占める小学生の割合は、平成26年度の{FUTOUKOU_ELEMENTARY_SHARE_TREND[0].elementarySharePercent}%から{FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].label}には{FUTOUKOU_ELEMENTARY_SHARE_TREND[FUTOUKOU_ELEMENTARY_SHARE_TREND.length - 1].elementarySharePercent}%まで上昇しました。全体の不登校が増え続ける中で、より低い学年での不登校が広がっていることがうかがえます（この割合自体は文科省の公表値ではなく独自試算です）。
+            </div>
+            <Link href="/data/futoukou/teinenreika" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
             </Link>
           </div>
 

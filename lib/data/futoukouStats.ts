@@ -1480,6 +1480,27 @@ export const FUTOUKOU_FREESCHOOL_SURVEY = {
   },
 } as const;
 
+// ---- 不登校児童生徒に占める「小学生」の割合の経年推移（独自試算、H26〜R7） ----
+// 2026-12-12追加。既存のFUTOUKOU_YEARLY_TREND（小学校・中学校別の不登校児童生徒数、
+// H26〜R7。相互確認済み＝「小学校+中学校=合計」が全年度で一致することを確認済みの
+// 一次データ）から、本サイトが独自に算出した「小学生の占める割合」の推移。
+//
+// 【これは文部科学省の公表数値ではなく、本サイトの独自試算です】文科省の公表資料は
+// 学校種別の人数は公表していますが、「小学生の割合」という指標そのものは公表して
+// いません。新たな一次資料の読み取りは行わず、既に確定している一次データ（上記の
+// elementary／total）から計算式のみで導出しているため、新規の数値誤読リスクは
+// ありません。
+//
+// 計算式：小学生の割合（%）＝小学校の不登校児童数 ÷（小学校＋中学校）の合計 × 100
+// （小数第1位まで）。2026-11-10インシデント（割合の×100忘れ）の再発防止のため、
+// 手計算の定数を置かず、FUTOUKOU_YEARLY_TREND の数値からその都度計算式で算出する
+// （このファイル内でFUTOUKOU_YEARLY_TRENDを直接参照しているため、二重管理にもならない）。
+export const FUTOUKOU_ELEMENTARY_SHARE_TREND = FUTOUKOU_YEARLY_TREND.map((d) => ({
+  year: d.year,
+  label: d.label,
+  elementarySharePercent: Math.round((d.elementary / d.total) * 1000) / 10,
+}));
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',
