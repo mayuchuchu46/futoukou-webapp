@@ -52,40 +52,111 @@ function ExpertPhotoUploader({ expertId, photoUrl }: { expertId: string; photoUr
   );
 }
 
-// 専門家の個別ページ（/experts/[id]）に「子どもとの関わり方3ヶ月実践プログラム」の
-// 案内バナーを出すかどうかを運営側で切り替える小さな部品（2026-12-13追加）。
-// 「田村さんのところに3ヶ月プログラムのリンクとバナーを貼りたい」という依頼を受けて
-// 追加。特定の専門家IDを決め打ちでコードに埋め込むのではなく、experts.show_oyako_banner
-// というON/OFFカラムにして、どの専門家のカードからでもこのボタンで切り替えられるように
-// した（将来ほかの専門家が別の企画を持った場合にも使い回せる）。
-function ExpertOyakoBannerToggle({ expertId, initialEnabled }: { expertId: string; initialEnabled: boolean | undefined }) {
-  const [enabled, setEnabled] = useState(!!initialEnabled);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
+// 専門家の個別ページ（/experts/[id]）に出す案内バナー（画像＋リンク先）を
+// 運営側から設定する小さな部品（2026-12-13追加）。
+// 最初は「田村さんのところに3ヶ月プログラムのリンクとバナーを貼りたい」という
+// 依頼を受けてON/OFFの専用フラグ（show_oyako_banner）として作ったが、「専門家が
+// 自分でリンク貼ったり、バナー貼ったりもできるようにしたい」という追加の依頼を
+// 受けて、本人の/expert/profileと同じpromo_banner_url・promo_link_urlの汎用欄に
+// 一本化した（本人が自分で設定できるのに加えて、運営側からも代行設定できるように、
+// 写真のExpertPhotoUploaderと同じ構成にしている）。
+function ExpertBannerEditor({
+  expertId,
+  bannerUrl,
+  linkUrl,
+}: {
+  expertId: string;
+  bannerUrl: string | null | undefined;
+  linkUrl: string | null | undefined;
+}) {
+  const [currentBannerUrl, setCurrentBannerUrl] = useState(bannerUrl || '');
+  const [file, setFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
 
-  async function toggle() {
-    setSaving(true);
-    setError('');
-    const res = await fetch('/api/admin/experts/oyako-banner', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ expert_id: expertId, enabled: !enabled }),
-    });
+  const [linkValue, setLinkValue] = useState(linkUrl || '');
+  const [savedLinkValue, setSavedLinkValue] = useState(linkUrl || '');
+  const [linkSaving, setLinkSaving] = useState(false);
+  const [linkSaved, setLinkSaved] = useState(false);
+  const [linkError, setLinkError] = useState('');
+
+  async function uploadBanner() {
+    if (!file) return;
+    setUploading(true);
+    setUploadError('');
+    const body = new FormData();
+    body.set('expert_id', expertId);
+    body.set('banner', file);
+    const res = await fetch('/api/admin/experts/banner', { method: 'POST', body });
     const data = await res.json();
-    setSaving(false);
+    setUploading(false);
     if (!res.ok) {
-      setError(data.error || '失敗しました');
+      setUploadError(data.error || 'アップロードに失敗しました');
       return;
     }
-    setEnabled(data.show_oyako_banner);
+    setCurrentBannerUrl(data.promo_banner_url);
+    setFile(null);
+  }
+
+  async function saveLink() {
+    setLinkSaving(true);
+    setLinkError('');
+    setLinkSaved(false);
+    const res = await fetch('/api/admin/experts/promo-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ expert_id: expertId, promo_link_url: linkValue }),
+    });
+    const data = await res.json();
+    setLinkSaving(false);
+    if (!res.ok) {
+      setLinkError(data.error || '失敗しました');
+      return;
+    }
+    setSavedLinkValue(data.promo_link_url);
+    setLinkSaved(true);
   }
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
-      <button className="btn-secondary" style={{ fontSize: 12, padding: '4px 10px' }} disabled={saving} onClick={toggle}>
-        {saving ? '更新中…' : enabled ? '3ヶ月プログラムのバナー：表示中（クリックで非表示に）' : '3ヶ月プログラムのバナーを表示する'}
-      </button>
-      {error && <span style={{ color: '#C0392B', fontSize: 12 }}>{error}</span>}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
+      <div className="muted" style={{ fontSize: 12, fontWeight: 700 }}>個別ページの案内バナー（本人も/expert/profileから設定可）</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        {currentBannerUrl && (
+          <img src={currentBannerUrl} alt="" style={{ width: 80, height: 'auto', borderRadius: 6, border: '1px solid var(--border)' }} />
+        )}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          style={{ fontSize: 12 }}
+        />
+        <button className="btn-secondary" style={{ fontSize: 12, padding: '4px 10px' }} disabled={!file || uploading} onClick={uploadBanner}>
+          {uploading ? 'アップロード中…' : 'バナー画像を設定'}
+        </button>
+      </div>
+      {uploadError && <span style={{ color: '#C0392B', fontSize: 12 }}>{uploadError}</span>}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <input
+          className="input"
+          style={{ fontSize: 12, padding: '4px 8px', flex: 1 }}
+          placeholder="バナーのリンク先 https://..."
+          value={linkValue}
+          onChange={(e) => {
+            setLinkValue(e.target.value);
+            setLinkSaved(false);
+          }}
+        />
+        <button
+          className="btn-secondary"
+          style={{ fontSize: 12, padding: '4px 10px' }}
+          disabled={linkSaving || linkValue === savedLinkValue}
+          onClick={saveLink}
+        >
+          {linkSaving ? '保存中…' : 'リンク先を保存'}
+        </button>
+      </div>
+      {linkError && <span style={{ color: '#C0392B', fontSize: 12 }}>{linkError}</span>}
+      {linkSaved && <span style={{ color: 'var(--main)', fontSize: 12 }}>保存しました</span>}
     </div>
   );
 }
@@ -125,7 +196,8 @@ type VerifiedExpert = {
   career_fields?: CareerField[];
   other_credentials?: string[];
   photo_url?: string | null;
-  show_oyako_banner?: boolean; // 2026-12-13追加（/experts/[id]に「子どもとの関わり方3ヶ月実践プログラム」バナーを出すかどうか）
+  promo_banner_url?: string | null; // 2026-12-13追加（/experts/[id]の案内バナー画像）
+  promo_link_url?: string | null; // 2026-12-13追加（案内バナーのリンク先）
   created_at: string;
   // 2026-12-04追加。実際の稼働状況が分かるように集計して渡す。
   answer_count: number;
@@ -1015,7 +1087,7 @@ export default function AdminClient({
                       : ''}
                 </div>
                 <ExpertPhotoUploader expertId={e.id} photoUrl={e.photo_url} />
-                <ExpertOyakoBannerToggle expertId={e.id} initialEnabled={e.show_oyako_banner} />
+                <ExpertBannerEditor expertId={e.id} bannerUrl={e.promo_banner_url} linkUrl={e.promo_link_url} />
                 {hasProfile && (
                   <details>
                     <summary className="muted" style={{ cursor: 'pointer' }}>

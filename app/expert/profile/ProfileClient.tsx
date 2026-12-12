@@ -15,6 +15,9 @@ type Expert = {
   photo_url: string | null;
   link_url?: string | null;
   online_consult_url?: string | null;
+  // 2026-12-13追加。本人が自分の個別ページ（/experts/[id]）に貼るバナー画像・リンク先。
+  promo_banner_url?: string | null;
+  promo_link_url?: string | null;
   license_doc_path?: string | null;
   verification_method?: 'upload' | 'call';
   verified?: boolean;
@@ -32,6 +35,7 @@ export default function ProfileClient({ expert, stripeConfigured }: { expert: Ex
     bio: expert.bio,
     link_url: expert.link_url || '',
     online_consult_url: expert.online_consult_url || '',
+    promo_link_url: expert.promo_link_url || '',
   });
   // 経歴確認（2026-11-03追加）：field -> years のマップとして編集し、保存時に
   // [{field, years}]の配列へ変換する（登録フォーム/expert/register/page.tsxと同じ方式）。
@@ -46,6 +50,13 @@ export default function ProfileClient({ expert, stripeConfigured }: { expert: Ex
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoError, setPhotoError] = useState('');
+
+  // 個別ページ用の案内バナー（2026-12-13追加）。写真と同じ考え方で、
+  // ファイル未選択時は何もしない（空文字での上書き事故を避ける）。
+  const [bannerUrl, setBannerUrl] = useState(expert.promo_banner_url || '');
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const [bannerError, setBannerError] = useState('');
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
 
@@ -88,6 +99,23 @@ export default function ProfileClient({ expert, stripeConfigured }: { expert: Ex
     }
     setPhotoUrl(data.photo_url);
     setPhotoFile(null);
+  }
+
+  async function uploadBanner() {
+    if (!bannerFile) return;
+    setBannerUploading(true);
+    setBannerError('');
+    const body = new FormData();
+    body.set('banner', bannerFile);
+    const res = await fetch('/api/expert/banner', { method: 'POST', body });
+    const data = await res.json();
+    setBannerUploading(false);
+    if (!res.ok) {
+      setBannerError(data.error || 'アップロードに失敗しました');
+      return;
+    }
+    setBannerUrl(data.promo_banner_url);
+    setBannerFile(null);
   }
 
   async function save() {
@@ -263,6 +291,16 @@ export default function ProfileClient({ expert, stripeConfigured }: { expert: Ex
             <br />
             どうする先生での質問回答は無料ですが、個別に有料で対応されたい場合（テキストでの個別相談も含む）は、このリンク先でご自身で料金・やり取りを設定してください。予約・決済・返信期限等はすべてそちらのサービス上で完結し、どうする先生は関与しません。
           </div>
+          <div className="muted">ご自身の個別ページに貼るバナーのリンク先（任意）</div>
+          <input
+            className="input"
+            value={form.promo_link_url}
+            onChange={(e) => setForm({ ...form, promo_link_url: e.target.value })}
+            placeholder="https://..."
+          />
+          <div className="muted" style={{ fontSize: 12, marginTop: -8 }}>
+            下の「個別ページの案内バナー」で画像を設定すると、このURLへのリンクとして表示されます。ご自身が開催している講座・イベント・販売ページなど、紹介したいページのURLを入れてください。
+          </div>
           {error && <div style={{ color: '#C0392B', fontSize: 13 }}>{error}</div>}
           {saved && <div style={{ color: 'var(--main)', fontSize: 13 }}>保存しました</div>}
           <button className="btn-primary" onClick={save}>保存する</button>
@@ -282,6 +320,34 @@ export default function ProfileClient({ expert, stripeConfigured }: { expert: Ex
           {photoError && <div style={{ color: '#C0392B', fontSize: 13 }}>{photoError}</div>}
           <button className="btn-secondary" onClick={uploadPhoto} disabled={!photoFile || photoUploading}>
             {photoUploading ? 'アップロード中…' : '写真をアップロードする'}
+          </button>
+        </div>
+
+        {/* 専門家本人が自分の個別ページ（/experts/[id]）に案内バナーを貼れるように
+            する欄（2026-12-13追加）。「専門家が自分でリンク貼ったり、バナー貼ったり
+            もできるようにしたい」との依頼を受けて追加。リンク先は上の
+            「ご自身の個別ページに貼るバナーのリンク先」欄で設定する。 */}
+        <div className="card" style={{ gap: 12 }}>
+          <div style={{ fontWeight: 700 }}>個別ページの案内バナー</div>
+          <div className="muted" style={{ fontSize: 13 }}>
+            ご自身の個別ページ（{expert.name}さんのプロフィールページ）に表示する、横長の画像バナーです。上の「ご自身の個別ページに貼るバナーのリンク先」で設定したURLへのリンクになります。リンク先が未入力の場合、バナーは表示されません。
+          </div>
+          {bannerUrl && (
+            <img
+              src={bannerUrl}
+              alt="設定中のバナー"
+              style={{ width: '100%', maxWidth: 360, height: 'auto', borderRadius: 8, border: '1px solid var(--border)' }}
+            />
+          )}
+          <input
+            className="input"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={(e) => setBannerFile(e.target.files?.[0] || null)}
+          />
+          {bannerError && <div style={{ color: '#C0392B', fontSize: 13 }}>{bannerError}</div>}
+          <button className="btn-secondary" onClick={uploadBanner} disabled={!bannerFile || bannerUploading}>
+            {bannerUploading ? 'アップロード中…' : bannerUrl ? 'バナーを差し替える' : 'バナーをアップロードする'}
           </button>
         </div>
 

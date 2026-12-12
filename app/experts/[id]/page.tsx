@@ -31,17 +31,18 @@ type ExpertProfile = {
   verified: boolean;
   career_fields: CareerField[] | null;
   other_credentials: string[] | null;
-  show_oyako_banner: boolean;
+  promo_banner_url: string | null;
+  promo_link_url: string | null;
 };
 
 async function getVerifiedExpert(id: string): Promise<ExpertProfile | null> {
   const supabase = getSupabaseAdmin();
   const { data } = await supabase
     .from('experts')
-    // show_oyako_banner: 「子どもとの関わり方3ヶ月実践プログラム」の案内バナーを
-    // この専門家のページに出すかどうか（2026-12-13追加、管理画面でON/OFFする。
-    // app/api/admin/experts/oyako-banner/route.ts参照）。
-    .select('id, name, display_name, credential, bio, photo_url, link_url, online_consult_url, verified, career_fields, other_credentials, show_oyako_banner')
+    // promo_banner_url・promo_link_url: この専門家が自分の個別ページに出す案内
+    // バナー画像・リンク先（2026-12-13追加）。本人が/expert/profileから自分で
+    // 設定でき、運営も/admin「確認済みの専門家」カードから代行設定できる。
+    .select('id, name, display_name, credential, bio, photo_url, link_url, online_consult_url, verified, career_fields, other_credentials, promo_banner_url, promo_link_url')
     .eq('id', id)
     .eq('verified', true)
     // 経験者はこの専門家向け個別ページの対象外（2026-10-31追加）。
@@ -112,6 +113,10 @@ export default async function ExpertProfilePublicPage({
   // 顔出しなし・チャットのみの選択は当日その予約先の通話内で行うため、ここでは
   // モードを分けず1つのリンクのみ用意する）。
   const onlineConsultLink = safeHttpUrl(expert.online_consult_url);
+  // 案内バナー（2026-12-13追加）。バナー画像・リンク先の両方がそろっている場合のみ
+  // 表示する（画像だけ・リンクだけが設定された中途半端な状態では出さない）。
+  const promoLink = safeHttpUrl(expert.promo_link_url);
+  const showPromoBanner = !!expert.promo_banner_url && !!promoLink;
 
   return (
     <div className="app-shell">
@@ -189,28 +194,32 @@ export default async function ExpertProfilePublicPage({
             )}
           </div>
 
-          {/* 「子どもとの関わり方3ヶ月実践プログラム」案内バナー（2026-12-13追加）。
-              田村さんのページにこのプログラムのリンクとバナーを貼りたいという依頼を
-              受けて追加。専門家ごとにON/OFFできる運営側フラグ（show_oyako_banner、
-              /admin「確認済みの専門家」カードから設定）が立っている場合のみ表示する。
-              画像はTOPの自動スライドバナーと同じ素材（home_hero_oyako.jpg／
-              home_hero_pc_oyako.jpg）を使い回し、960px以上ではPC向けの横長版に
-              切り替える。 */}
-          {expert.show_oyako_banner && (
+          {/* 案内バナー（2026-12-13追加）。専門家本人が/expert/profileから自分で
+              設定する、または運営が/admin「確認済みの専門家」カードから代行設定する
+              画像＋リンク先。最初は「田村さんのところに3ヶ月プログラムのリンクと
+              バナーを貼りたい」という依頼で作ったが、「専門家が自分でリンク貼ったり、
+              バナー貼ったりもできるようにしたい」という追加の依頼を受けて、特定の
+              企画専用ではなく、どの専門家でも任意の画像・リンク先を設定できる
+              汎用の仕組みにした。外部URLの可能性があるため、サイト内リンク
+              （Next.jsのLink）ではなく通常の<a>で開く。 */}
+          {showPromoBanner && (
             <div style={{ margin: '14px 0' }}>
-              <Link href="/oyako-program" className="backlink" style={{ fontSize: 13, display: 'inline-block', marginBottom: 6 }}>
-                {expert.name}さんが伴走する「子どもとの関わり方3ヶ月実践プログラム」はこちら →
-              </Link>
-              <Link href="/oyako-program" style={{ display: 'block' }}>
-                <picture>
-                  <source media="(min-width: 960px)" srcSet="/assets/home_hero_pc_oyako.jpg" />
-                  <img
-                    src="/assets/home_hero_oyako.jpg"
-                    alt="公認心理師が伴走する、子どもとの関わり方3ヶ月実践プログラム。全6回・個別カウンセリング付き。2027年2月開講、先着6名。詳しくはこちら。"
-                    style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }}
-                  />
-                </picture>
-              </Link>
+              <a
+                href={promoLink!}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="backlink"
+                style={{ fontSize: 13, display: 'inline-block', marginBottom: 6 }}
+              >
+                {expert.name}さんからのお知らせ →
+              </a>
+              <a href={promoLink!} target="_blank" rel="noopener noreferrer nofollow" style={{ display: 'block' }}>
+                <img
+                  src={expert.promo_banner_url!}
+                  alt={`${expert.name}さんからのお知らせ`}
+                  style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }}
+                />
+              </a>
             </div>
           )}
 

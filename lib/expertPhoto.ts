@@ -15,12 +15,15 @@ export function isAllowedPhotoType(type: string): boolean {
   return ALLOWED_TYPES.has(type);
 }
 
-// 写真をアップロードし、公開URLを返す。パスは専門家IDごとに固定（upsert）にすることで、
-// 差し替え時に古いファイルが残り続けないようにしている。
-export async function uploadExpertPhoto(expertId: string, file: File): Promise<string> {
+// 画像をアップロードし、公開URLを返す共通処理。パスは専門家IDごとに固定（upsert）に
+// することで、差し替え時に古いファイルが残り続けないようにしている。
+// kindでファイル名を分け、同じバケット内でプロフィール写真（photo）と、
+// 2026-12-13追加の個別ページ用バナー（banner、専門家本人が自分のリンク先に
+// 誘導するために設定する画像）を共存させている。
+async function uploadExpertImage(expertId: string, file: File, kind: 'photo' | 'banner'): Promise<string> {
   const supabase = getSupabaseAdmin();
   const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg';
-  const path = `${expertId}/photo.${ext}`;
+  const path = `${expertId}/${kind}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
   const { error } = await supabase.storage
@@ -36,4 +39,17 @@ export async function uploadExpertPhoto(expertId: string, file: File): Promise<s
   // わからない」との報告を受けて発覚）。アップロード時刻をクエリパラメータとして
   // 付け、差し替えるたびにURL自体が変わるようにしてキャッシュを回避する。
   return `${data.publicUrl}?v=${Date.now()}`;
+}
+
+export async function uploadExpertPhoto(expertId: string, file: File): Promise<string> {
+  return uploadExpertImage(expertId, file, 'photo');
+}
+
+// 専門家本人が自分の個別ページ（/experts/[id]）に、自分で用意したバナー画像と
+// リンク先を設定できるようにするためのアップロード関数（2026-12-13追加）。
+// 「専門家が自分でリンク貼ったり、バナー貼ったりもできるようにしたい」との
+// 依頼を受けて、運営のみが設定できたexperts.show_oyako_banner方式に加えて、
+// 本人が任意の画像・リンク先を自分で設定できる汎用の仕組みにした。
+export async function uploadExpertBanner(expertId: string, file: File): Promise<string> {
+  return uploadExpertImage(expertId, file, 'banner');
 }
