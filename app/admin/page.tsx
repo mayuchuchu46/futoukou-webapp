@@ -74,7 +74,12 @@ async function AdminPageContent() {
     supabase
       .from('experts')
       .select(
-        'id, name, display_name, email, credential, license_number, bio, specialty_categories, experienced_school_names, career_fields, other_credentials, photo_url, created_at'
+        // show_oyako_banner: 「子どもとの関わり方3ヶ月実践プログラム」の案内バナーを
+        // この専門家の個別ページ（/experts/[id]）に出すかどうかの運営側フラグ
+        // （2026-12-13追加。田村さんの個別ページにバナーを貼りたいという依頼を受けて、
+        // 将来ほかの専門家が別の企画を持った場合にも使い回せるよう、特定のID決め打ちでは
+        // なく汎用のON/OFFカラムにした）。
+        'id, name, display_name, email, credential, license_number, bio, specialty_categories, experienced_school_names, career_fields, other_credentials, photo_url, show_oyako_banner, created_at'
       )
       .eq('verified', true)
       .order('created_at', { ascending: true }),

@@ -52,6 +52,44 @@ function ExpertPhotoUploader({ expertId, photoUrl }: { expertId: string; photoUr
   );
 }
 
+// 専門家の個別ページ（/experts/[id]）に「子どもとの関わり方3ヶ月実践プログラム」の
+// 案内バナーを出すかどうかを運営側で切り替える小さな部品（2026-12-13追加）。
+// 「田村さんのところに3ヶ月プログラムのリンクとバナーを貼りたい」という依頼を受けて
+// 追加。特定の専門家IDを決め打ちでコードに埋め込むのではなく、experts.show_oyako_banner
+// というON/OFFカラムにして、どの専門家のカードからでもこのボタンで切り替えられるように
+// した（将来ほかの専門家が別の企画を持った場合にも使い回せる）。
+function ExpertOyakoBannerToggle({ expertId, initialEnabled }: { expertId: string; initialEnabled: boolean | undefined }) {
+  const [enabled, setEnabled] = useState(!!initialEnabled);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  async function toggle() {
+    setSaving(true);
+    setError('');
+    const res = await fetch('/api/admin/experts/oyako-banner', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ expert_id: expertId, enabled: !enabled }),
+    });
+    const data = await res.json();
+    setSaving(false);
+    if (!res.ok) {
+      setError(data.error || '失敗しました');
+      return;
+    }
+    setEnabled(data.show_oyako_banner);
+  }
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+      <button className="btn-secondary" style={{ fontSize: 12, padding: '4px 10px' }} disabled={saving} onClick={toggle}>
+        {saving ? '更新中…' : enabled ? '3ヶ月プログラムのバナー：表示中（クリックで非表示に）' : '3ヶ月プログラムのバナーを表示する'}
+      </button>
+      {error && <span style={{ color: '#C0392B', fontSize: 12 }}>{error}</span>}
+    </div>
+  );
+}
+
 type UnverifiedExpert = {
   id: string;
   name: string;
@@ -87,6 +125,7 @@ type VerifiedExpert = {
   career_fields?: CareerField[];
   other_credentials?: string[];
   photo_url?: string | null;
+  show_oyako_banner?: boolean; // 2026-12-13追加（/experts/[id]に「子どもとの関わり方3ヶ月実践プログラム」バナーを出すかどうか）
   created_at: string;
   // 2026-12-04追加。実際の稼働状況が分かるように集計して渡す。
   answer_count: number;
@@ -976,6 +1015,7 @@ export default function AdminClient({
                       : ''}
                 </div>
                 <ExpertPhotoUploader expertId={e.id} photoUrl={e.photo_url} />
+                <ExpertOyakoBannerToggle expertId={e.id} initialEnabled={e.show_oyako_banner} />
                 {hasProfile && (
                   <details>
                     <summary className="muted" style={{ cursor: 'pointer' }}>
