@@ -4,6 +4,53 @@ import { useState } from 'react';
 import { CATS } from '@/lib/categories';
 import type { CareerField } from '@/lib/careerFields';
 import { FACILITY_FEATURE_LABEL, type FacilityFeatureTag } from '@/lib/data/facilityFeatures';
+import ExpertAvatar from '@/components/ExpertAvatar';
+
+// 管理者が専門家本人に代わって写真をアップロードするための小さな部品
+// （2026-12-13追加、app/api/admin/experts/photo/route.ts参照）。本人用の
+// /expert/profileと同じアップロード処理を、運営側からexpert_idを指定して
+// 呼べるようにしたもの。確認済み専門家カード1人につき1つ置く想定のため、
+// ファイルの状態はこのコンポーネント内に閉じて持たせている。
+function ExpertPhotoUploader({ expertId, photoUrl }: { expertId: string; photoUrl: string | null | undefined }) {
+  const [currentUrl, setCurrentUrl] = useState(photoUrl || '');
+  const [file, setFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function upload() {
+    if (!file) return;
+    setUploading(true);
+    setError('');
+    const body = new FormData();
+    body.set('expert_id', expertId);
+    body.set('photo', file);
+    const res = await fetch('/api/admin/experts/photo', { method: 'POST', body });
+    const data = await res.json();
+    setUploading(false);
+    if (!res.ok) {
+      setError(data.error || 'アップロードに失敗しました');
+      return;
+    }
+    setCurrentUrl(data.photo_url);
+    setFile(null);
+  }
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+      <ExpertAvatar photoUrl={currentUrl} size={40} />
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        onChange={(e) => setFile(e.target.files?.[0] || null)}
+        style={{ fontSize: 12 }}
+      />
+      <button className="btn-secondary" style={{ fontSize: 12, padding: '4px 10px' }} disabled={!file || uploading} onClick={upload}>
+        {uploading ? 'アップロード中…' : '写真を設定'}
+      </button>
+      {error && <span style={{ color: '#C0392B', fontSize: 12 }}>{error}</span>}
+    </div>
+  );
+}
 
 type UnverifiedExpert = {
   id: string;
@@ -39,6 +86,7 @@ type VerifiedExpert = {
   experienced_school_names?: string[];
   career_fields?: CareerField[];
   other_credentials?: string[];
+  photo_url?: string | null;
   created_at: string;
   // 2026-12-04追加。実際の稼働状況が分かるように集計して渡す。
   answer_count: number;
@@ -927,6 +975,7 @@ export default function AdminClient({
                       ? '（まだ回答なし）'
                       : ''}
                 </div>
+                <ExpertPhotoUploader expertId={e.id} photoUrl={e.photo_url} />
                 {hasProfile && (
                   <details>
                     <summary className="muted" style={{ cursor: 'pointer' }}>

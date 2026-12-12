@@ -74,7 +74,7 @@ async function AdminPageContent() {
     supabase
       .from('experts')
       .select(
-        'id, name, display_name, email, credential, license_number, bio, specialty_categories, experienced_school_names, career_fields, other_credentials, created_at'
+        'id, name, display_name, email, credential, license_number, bio, specialty_categories, experienced_school_names, career_fields, other_credentials, photo_url, created_at'
       )
       .eq('verified', true)
       .order('created_at', { ascending: true }),
