@@ -14,7 +14,7 @@ const DESC = '今日あったこと・頑張ったことを一言書くと、今
 
 // generateMetadataがsearchParamsを読むようになった（2026-11-30、シェア画像対応）ため、
 // このルートはCache Componentsのinstant navigation validationの対象になる。
-// 他の動的ルート（app/goroku/[id]/page.tsx等）と同じくinstant=falseで対象外にする。
+// 他の動的ルート（app/result/[id]/page.tsx等）と同じくinstant=falseで対象外にする。
 export const instant = false;
 
 // Xシェア時のOGP画像を、共通の「どうする先生」バナーではなく、シェアした提案内容を

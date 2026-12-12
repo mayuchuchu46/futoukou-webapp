@@ -7,14 +7,6 @@
     {
       "path": "/api/cron/expert-pending-digest",
       "schedule": "0 1 * * 1"
-    },
-    {
-      "path": "/api/cron/post-goroku?slot=morning",
-      "schedule": "30 22 * * *"
-    },
-    {
-      "path": "/api/cron/post-goroku?slot=night",
-      "schedule": "30 12 * * *"
     }
   ]
 }

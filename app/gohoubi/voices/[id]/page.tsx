@@ -9,14 +9,14 @@ import { SITE_URL, SITE_NAME } from '@/lib/site';
 import { pickShareSuggestion, buildGohoubiOgParams } from '@/lib/gohoubiShare';
 import VoiceDetailClient from './VoiceDetailClient';
 
-// 「親のご褒美クラブ」個別投稿ページ（2026-11-30追加）。仕組みはapp/goroku/[id]/
+// 「親のご褒美クラブ」個別投稿ページ（2026-11-30追加）。仕組みはapp/result/[id]/
 // page.tsxと同じ（generateMetadata＋動的OGP画像＋Xシェアボタン）。
 // 「人の投稿もシェアできるようにしたい」「自分が投稿した内容を後から見たい」との
 // 要望を受けて新設。hidden=trueの投稿・存在しないidは404にする
 // （app/api/gohoubi-voices/route.tsxの一覧取得と同じ基準）。
 
 // 動的データ（Supabaseから取得する投稿内容）に依存するルートのため、他の動的ページ
-// （app/goroku/[id]/page.tsx等）と同じくinstant=falseでinstant navigation
+// （app/result/[id]/page.tsx等）と同じくinstant=falseでinstant navigation
 // validationの対象外にする。
 export const instant = false;
 

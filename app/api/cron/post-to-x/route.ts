@@ -26,8 +26,9 @@ import { postTweet } from '@/lib/xPost';
 // OAuth 1.0a（4つのキー）。環境変数：
 //   X_API_KEY, X_API_KEY_SECRET
 //   X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
-// 実際のOAuth実装・postTweet()は、app/api/cron/post-goroku/route.ts（どうする先生語録の
-// 自動投稿）と共有するため lib/xPost.ts に切り出した（2026-11-29）。
+// 実際のOAuth実装・postTweet()は lib/xPost.ts に切り出してある（2026-11-29。
+// 当初はどうする先生語録の自動投稿cronとも共有していたが、2026-12-13に
+// その機能自体を削除したため、現在はこのcronのみが使用）。
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://futoko-dosuru.vercel.app';
 const MAX_TWEET_LENGTH = 280;

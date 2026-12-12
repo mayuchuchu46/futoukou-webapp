@@ -1281,19 +1281,10 @@ create index if not exists experts_reset_token_idx on experts (reset_token);
 -- オリジナルの語録（ひとこと）を保存し、/gorokuページで一覧公開する。
 -- lib/goroku.ts（AI生成）・app/api/cron/post-goroku/route.ts（Vercel Cronから
 -- 1日2回起動し、生成→X投稿→ここへ保存までを行う）を参照。
--- jst_date + slot のunique制約で、同じ日・同じスロットの重複投稿を防ぐ
--- （cronの二重起動・手動再実行への保険）。
-create table if not exists goroku_posts (
-  id uuid primary key default gen_random_uuid(),
-  text text not null,
-  slot text not null check (slot in ('morning', 'night')),
-  jst_date date not null,
-  tweet_id text,
-  posted_to_x timestamptz,
-  created_at timestamptz not null default now(),
-  unique (jst_date, slot)
-);
-alter table goroku_posts enable row level security;
+-- [2026-12-13] どうする先生語録（goroku_posts）機能は「イマイチ」との指摘を受けて
+-- 削除した。このファイルへのテーブル定義も合わせて削除。本番Supabase側のテーブル
+-- 自体は手動管理のため残っている可能性があり、不要なら本人がSupabase側で
+-- `drop table if exists goroku_posts;` を実行して削除すること。
 
 -- 1つの相談に対して、専門家・経験者の回答を複数件（表示のみ）載せられるようにする
 -- 追加テーブル（2026-12-04追加）。「相談は何件でも掲載でいいよ」との指示を受けて導入。
@@ -1316,4 +1307,3 @@ create table if not exists consultation_extra_answers (
 alter table consultation_extra_answers enable row level security;
 create index if not exists consultation_extra_answers_consultation_id_idx on consultation_extra_answers (consultation_id);
 create index if not exists consultation_extra_answers_expert_id_idx on consultation_extra_answers (expert_id);
-create index if not exists goroku_posts_created_at_idx on goroku_posts (created_at desc);

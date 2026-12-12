@@ -16,7 +16,6 @@ import FutoukouDataTeaser from '@/components/FutoukouDataTeaser';
 import EventsCalendarTeaser from '@/components/EventsCalendarTeaser';
 import KotobaTeaser from '@/components/KotobaTeaser';
 import GohoubiTeaser from '@/components/GohoubiTeaser';
-import GorokuTeaser from '@/components/GorokuTeaser';
 import GohoubiFeedCard from '@/components/GohoubiFeedCard';
 import MimamoriShindanTeaser from '@/components/MimamoriShindanTeaser';
 import FeaturedGakkoRanking from '@/components/FeaturedGakkoRanking';
@@ -535,7 +534,7 @@ export default function HomeClient({
                 相談一覧（viewtabs-card、＝みんなの投稿）より下にまとめて移動した。
                 目印として下記を検索（home-news-data-row／home-datateaser-mobile／
                 home-myregion-mobile／home-kotoba-mobile／home-gohoubi-mobile／
-                home-goroku-mobile／home-featuredgakko-mobile／
+                home-featuredgakko-mobile／
                 home-viewsranking-mobile／home-mimamori-mobile／
                 home-experts-mobile）。 */}
 
@@ -799,8 +798,8 @@ export default function HomeClient({
                 「更新性の高いものを上に」で並べ替え済み）と同じ基準に揃えた。
                 具体的な更新性の分類：
                   - 最新の専門家・経験者の回答（実回答そのもの）＝最も更新性が高い
-                  - どうする先生語録・親のご褒美クラブ＝各々/api/goroku/latest・
-                    /api/gohoubi-voicesで最新プレビューを取得する「生きたコンテンツ」
+                  - 親のご褒美クラブ＝/api/gohoubi-voicesで最新プレビューを取得する
+                    「生きたコンテンツ」
                   - 注目の学び場・よく読まれている相談＝件数／閲覧数という動く数値の
                     ランキング
                   - 専門家一覧＝頻度は低いが人の情報として多少動きがある
@@ -824,23 +823,14 @@ export default function HomeClient({
                 このセクション内で最も更新性が高いコンテンツとして先頭に移動した。 */}
             {showExtras && <LatestAnswersTeaser className="home-experts-mobile home-experts--compact" />}
 
-            {/* 「どうする先生語録」（/goroku）への入口バナー（2026-11-29追加）。
-                引用カード風の独自デザインのため、グリッド化はせず単独の横長カードの
-                まま残している。PC（960px以上）ではPcSidebar側（.home-goroku-side）に
-                出すため、こちらはモバイル専用。 */}
-            {showExtras && (
-              <div className="home-goroku-mobile">
-                <GorokuTeaser />
-              </div>
-            )}
-
             {/* 子どもの本音翻訳・親のご褒美クラブ（どちらも「入力すると提案が返ってくる
                 ミニツール」で見た目も共通のCTA型カード、KotobaTeaser.tsx参照）を
                 2カラムグリッドに並べ、縦の占有を半分程度に圧縮した（2026-12-02）。
                 各カード内部（KotobaTeaser・GohoubiTeaser）には手を入れていないため、
                 PC側（PcSidebar内、別のラッパーdiv）の見た目には影響しない。
-                ご褒美クラブ側は最新プレビュー取得で更新性が高いため、本音翻訳
-                （静的）とペアのままGorokuTeaserの直後に配置している。 */}
+                ご褒美クラブ側は最新プレビュー取得で更新性が高い。
+                [2026-12-13] どうする先生語録（/goroku、GorokuTeaser）は「イマイチ」
+                との指摘を受けて機能ごと削除したため、ここにあった入口バナーも除去。 */}
             {showExtras && (
               <div
                 className="home-minitools-mobile"

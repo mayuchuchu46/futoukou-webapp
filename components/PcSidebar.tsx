@@ -13,7 +13,6 @@ import MimamoriShindanTeaser from './MimamoriShindanTeaser';
 import FeaturedGakkoRanking from './FeaturedGakkoRanking';
 import KotobaTeaser from './KotobaTeaser';
 import GohoubiTeaser from './GohoubiTeaser';
-import GorokuTeaser from './GorokuTeaser';
 import MyRegionCard from './MyRegionCard';
 import EventsCalendarTeaser from './EventsCalendarTeaser';
 import { Consultation } from '@/lib/types';
@@ -283,18 +282,7 @@ export default function PcSidebar({
         </div>
       )}
 
-      {/* 「どうする先生語録」の誘導バナー（2026-11-29追加）。最新の語録1件を
-          プレビュー表示するため（/api/goroku/latest）、新しい語録が追加される
-          たびに中身が変わる＝更新性が高い（2026-12-07、上位に移動）。子どもの
-          本音翻訳・親のご褒美クラブと同じPC／モバイル出し分けパターン。本文側
-          （app/HomeClient.tsx）はモバイル専用（.home-goroku-mobile）にした。 */}
-      {isDesktop && (
-        <div className="home-goroku-side">
-          <GorokuTeaser />
-        </div>
-      )}
-
-      {/* 「親のご褒美クラブ」の誘導バナー。GorokuTeaserと同様、「みんなのご褒美」の
+      {/* 「親のご褒美クラブ」の誘導バナー。「みんなのご褒美」の
           最新1件をプレビュー表示するため更新性が高い（2026-12-07、上位に移動）。
           以前はホーム本文（.home-main-col）にPC・モバイル共通で出していたが、
           「PCはこの２つはサイドにおくのでいいかも」との指摘を受けてこちらに移動。
@@ -389,7 +377,7 @@ export default function PcSidebar({
 
       {/* 「子どもの本音翻訳」の誘導バナー。中身が変わらない静的なCTAバナーのため、
           2026-12-07の並び順見直しで更新性の低いグループへ移動した（最新投稿を
-          プレビュー表示するGorokuTeaser・GohoubiTeaserとは異なり、こちらは
+          プレビュー表示するGohoubiTeaserとは異なり、こちらは
           常に同じ説明文）。以前はホーム本文（.home-main-col）にPC・モバイル共通で
           出していたが、「PCはこの２つはサイドにおくのでいいかも」との指摘を受けて
           こちらに移動。本文側（app/HomeClient.tsx）はモバイル専用

@@ -119,7 +119,7 @@ export default async function AboutPage() {
             追加（2026-12-08）。/gakko（学校・居場所データベース）・/data/futoukou
             （データで見る不登校）・/news（不登校ニュース）・/shindan/mimamori
             （見守り力診断）・/kotoba（本音翻訳）・/gohoubi（ご褒美クラブ）・
-            /goroku（語録）・/oyako-program（有料の親子プログラム）は、いずれも
+            /oyako-program（有料の親子プログラム）は、いずれも
             既に公開済みの機能だが、上の「できること」カード（相談・伴走ノート・
             みんなのデータ・みんなの相談のみ）には含まれておらず、/editorial-policy
             側では「学校・施設データ」「データで見る不登校」に言及しているのに
@@ -140,13 +140,12 @@ export default async function AboutPage() {
           </div>
           <Link href="/news" className="btn-secondary">不登校ニュースを見る</Link>
           <div className="qtext">
-            <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ・どうする先生語録</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
+            <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <Link href="/shindan/mimamori" className="btn-secondary">見守り力タイプ診断</Link>
             <Link href="/kotoba" className="btn-secondary">子どもの本音翻訳</Link>
             <Link href="/gohoubi" className="btn-secondary">親のご褒美クラブ</Link>
-            <Link href="/goroku" className="btn-secondary">どうする先生語録</Link>
           </div>
           <div className="qtext">
             <strong>子どもとの関わり方 実践プログラム（有料）</strong>：現役スクールカウンセラーである公認心理師が、オンラインワークショップ・個別カウンセリング・オンラインコミュニティで3ヶ月間伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。

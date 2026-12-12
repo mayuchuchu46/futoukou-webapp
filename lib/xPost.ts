@@ -1,8 +1,9 @@
 import crypto from 'crypto';
 
 // X（旧Twitter）へのツイート投稿共通処理（2026-11-29、app/api/cron/post-to-x/route.ts
-// に元々あったOAuth 1.0a実装をここへ切り出した。app/api/cron/post-goroku/route.ts
-// （どうする先生語録の自動投稿）と共有するため）。
+// に元々あったOAuth 1.0a実装をここへ切り出した。当初はどうする先生語録の自動投稿
+// cronとも共有していたが、2026-12-13にその機能自体を削除したため現在は
+// post-to-x cronのみが使用）。
 //
 // 認証：OAuth 1.0a（4つのキー）。環境変数：
 //   X_API_KEY, X_API_KEY_SECRET
