@@ -6,6 +6,8 @@ import {
   isAllowedFacilityPhotoType,
   uploadFacilityPhoto,
 } from '@/lib/facilityPhoto';
+import { notifyAdmin } from '@/lib/adminNotify';
+import { SITE_URL } from '@/lib/site';
 
 // 施設・学校の費用・特徴タグ・写真の提案フォーム送信先（2026-11-07追加、写真対応で
 // multipart/form-data に変更）。誰でも送信できる（ログイン不要）が、即時には公開
@@ -107,5 +109,19 @@ export async function POST(req: NextRequest) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+
+  // 「ユーザーからのアクションがあったら管理者に通知メールを送ってほしい」
+  // （2026-12-13追加）。失敗しても投稿自体は既に受理済みのため、レスポンスには影響しない。
+  await notifyAdmin(
+    '施設・学校からの情報提案があります',
+    `施設・学校からの費用・特徴タグ・写真の提案がありました。内容を確認してください。
+
+対象：${safeName || `(no.${no})`}（${facilityType}）
+提案者：${safeRole === 'staff' ? '施設・学校の運営関係者' : '利用者・保護者（利用経験者）'}
+
+管理画面で確認・承認する：
+${SITE_URL}/admin`
+  );
+
   return NextResponse.json({ ok: true });
 }

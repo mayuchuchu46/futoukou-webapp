@@ -3,6 +3,8 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 import { getCurrentExpert } from '@/lib/expertAuth';
 import { getCurrentMember } from '@/lib/memberAuth';
 import type { SubmitterRole } from '@/lib/eventSubmissions';
+import { notifyAdmin } from '@/lib/adminNotify';
+import { SITE_URL } from '@/lib/site';
 
 // イベント投稿フォーム（/gakko/event/submit）の送信先。ログイン済みの専門家・経験者
 // （experts）または一般会員（members）のみ投稿できる（未ログインは拒否）。送信しても
@@ -96,5 +98,20 @@ export async function POST(req: NextRequest) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+
+  // 「ユーザーからのアクションがあったら管理者に通知メールを送ってほしい」
+  // （2026-12-13追加）。失敗しても投稿自体は既に受理済みのため、レスポンスには影響しない。
+  await notifyAdmin(
+    '新しいイベント投稿があります',
+    `新しいイベント・セミナーの投稿がありました。内容を確認してください。
+
+タイトル：${title}
+主催者：${organizer}
+投稿者：${submitterName}（${submitterRole}）
+
+管理画面で確認・承認する：
+${SITE_URL}/admin`
+  );
+
   return NextResponse.json({ ok: true });
 }
