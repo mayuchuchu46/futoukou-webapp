@@ -79,6 +79,15 @@ export default function AccountPage() {
             </span>
             <span className="muted">›</span>
           </Link>
+          {/* 投稿したイベント・セミナーの一覧・編集（2026-12-13追加、「マイページには
+              でないの？」との指摘を受けて追加。専門家・経験者・一般会員のいずれかで
+              ログインしていれば表示する。未ログインの場合はリンク先でログインを促す
+              作りのため（app/gakko/event/submit/mine/page.tsx参照）、ここでの出し分けは
+              不要）。 */}
+          <Link href="/gakko/event/submit/mine" className="card" style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <span>投稿したイベント・セミナーを見る</span>
+            <span className="muted">›</span>
+          </Link>
 
           {/* サイト内の他のページへの導線をまとめたグループ（2026-12-07）。 */}
           <div className="account-section-label">サイトを見る</div>
