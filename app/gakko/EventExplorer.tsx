@@ -94,6 +94,13 @@ export default function EventExplorer({
         <EventsCalendarTeaser hideViewAllLink />
       </div>
 
+      {/* 2026-12-13、「このボタンはもっと最初にもいれたほうがいい？」との指摘を
+          受けて、投稿ボタンをページ冒頭にも設置した（一覧末尾のものはそのまま残し、
+          一覧を見たあとに投稿したくなった人向けの導線として残す）。 */}
+      <Link href="/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center', width: '100%' }}>
+        イベント・セミナーを投稿する
+      </Link>
+
       {/* 2026-12-08、UI改善：対象／開催形式／都道府県の3枚に分かれていた絞り込みカードを
           1枚にまとめた。スマホで一覧にたどり着くまでが長いという過去の指摘
           （「スマホさ、下にいくまですごくながいから」）を踏まえ、.cardのpadding×2回分＋
@@ -308,7 +315,7 @@ export default function EventExplorer({
           全{EVENTS.length + submittedEvents.length}件のうち、現在申込可能なもの：{current.length}件（最終更新：2026年12月7日）
         </div>
         <Link href="/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center', width: '100%' }}>
-          自分が関わるイベント・セミナーを投稿する
+          イベント・セミナーを投稿する
         </Link>
       </div>
     </>
