@@ -49,6 +49,37 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const dateLabel = event?.eventDateLabel ?? '';
   const organizer = event?.organizer ?? '';
 
+  // 会員投稿イベントにチラシ画像が添付されている場合は、それをそのままシェア画像に
+  // 使う（2026-12-13追加、「シェア画像は、登録した画像がよいかも」との指摘を受けて）。
+  // チラシ画像のほうが内容が一目で伝わりやすいため、文字情報だけの自動生成カードより
+  // こちらを優先する。取得に失敗した場合は、従来どおり自動生成カードにフォールバック。
+  if (event?.photoUrl) {
+    try {
+      const photoRes = await fetch(event.photoUrl);
+      if (photoRes.ok) {
+        const photoBuffer = await photoRes.arrayBuffer();
+        const photoContentType = photoRes.headers.get('content-type') || 'image/jpeg';
+        const photoSrc = `data:${photoContentType};base64,${Buffer.from(photoBuffer).toString('base64')}`;
+        return new ImageResponse(
+          (
+            <div style={{ width: '100%', height: '100%', display: 'flex', background: '#FAF8F3' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photoSrc}
+                width={size.width}
+                height={size.height}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </div>
+          ),
+          size
+        );
+      }
+    } catch {
+      // フォールバックして下の自動生成カードを使う
+    }
+  }
+
   const logoData = await readFile(join(process.cwd(), 'public/assets/sensei_logo.png'), 'base64');
   const logoSrc = `data:image/png;base64,${logoData}`;
 
