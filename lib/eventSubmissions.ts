@@ -115,18 +115,25 @@ export type OwnEventSubmissionListItem = {
 };
 
 // 投稿者本人（ログイン中のexpertまたはmember）の投稿一覧（全ステータス）。
+// 同じ人がexpertとmemberの両方にログインしている場合（app/account/AccountLinkForm.tsx
+// 参照）、どちらの立場で投稿したものも漏れなく表示する必要があるため、
+// 「expertIdがあればexpert側だけ、なければmember側だけ」ではなくOR条件で
+// 検索する（2026-12-13、「削除と編集ボタン出てこないよ」との報告を受けて、
+// 片方しか見ていなかった元の実装の不具合に気づき修正）。
 export async function getOwnEventSubmissions(
   expertId: string | null,
   memberId: string | null
 ): Promise<OwnEventSubmissionListItem[]> {
   if (!expertId && !memberId) return [];
   const supabase = getSupabaseAdmin();
-  let query = supabase
+  const conditions: string[] = [];
+  if (expertId) conditions.push(`submitter_expert_id.eq.${expertId}`);
+  if (memberId) conditions.push(`submitter_member_id.eq.${memberId}`);
+  const { data } = await supabase
     .from('event_submissions')
     .select('id, title, status, event_date_label, created_at, admin_note')
+    .or(conditions.join(','))
     .order('created_at', { ascending: false });
-  query = expertId ? query.eq('submitter_expert_id', expertId) : query.eq('submitter_member_id', memberId);
-  const { data } = await query;
   return (data || []) as OwnEventSubmissionListItem[];
 }
 

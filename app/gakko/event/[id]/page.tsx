@@ -208,7 +208,7 @@ export default async function EventDetailPage({
             <img
               src={event.photoUrl}
               alt={`${event.title}のチラシ画像`}
-              style={{ width: '100%', maxWidth: 480, borderRadius: 12, display: 'block' }}
+              style={{ width: '100%', borderRadius: 12, display: 'block' }}
             />
           )}
 
@@ -243,7 +243,16 @@ export default async function EventDetailPage({
             >
               {current ? '申し込み・詳細はこちら ›' : '主催者サイトで確認する ›'}
             </a>
-            <div className="muted" style={{ fontSize: 11 }}>出典：{event.sourceLabel}</div>
+            <div className="muted" style={{ fontSize: 11 }}>
+              出典：
+              {event.sourceUrl ? (
+                <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {event.sourceLabel}
+                </a>
+              ) : (
+                event.sourceLabel
+              )}
+            </div>
           </div>
 
           {/* シェアボタン（2026-12-08追加、「各イベントページもシェアできるといいなぁ」

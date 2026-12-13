@@ -38,6 +38,13 @@ export type FutokoEvent = {
   description: string;
   url: string;
   sourceLabel: string; // 出典（裏取り用）
+  // 出典のリンク先（2026-12-13追加、「出典は全部リンクつけたほうが良くない？」との
+  // 指摘を受けて）。確認に使った一次情報のURLが明確なものだけ設定し、出典が
+  // ユーザー提供のスクリーンショット等でURLが存在しないものは未設定のままにする
+  // （推測でURLを作らない）。会員投稿イベント（lib/eventSubmissions.ts）は、
+  // sourceLabelが「◯◯による投稿」であり裏取り済みの一次情報URLという性質の
+  // ものではないため、常にundefined。
+  sourceUrl?: string;
   note?: string;
   // チラシ画像（会員投稿イベントのみ。2026-12-13追加）。静的データ（手動収集分）は
   // 第三者制作のチラシ・バナー画像を無断で使わない方針のため、常にundefined。
@@ -62,6 +69,7 @@ export const EVENTS: FutokoEvent[] = [
       '都内在住の不登校または不登校傾向の小中学生の保護者を対象に、公的支援機関・フリースクール等のブースを回って情報収集できるイベント。東京たま未来メッセで開催。',
     url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
     sourceLabel: '東京都報道発表資料（2026-11-06）',
+    sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
   },
   {
     id: 'tokyo-hiroba-2027-02-07',
@@ -79,6 +87,7 @@ export const EVENTS: FutokoEvent[] = [
       '都内在住の不登校または不登校傾向の小中学生の保護者を対象に、公的支援機関・フリースクール等のブースを回って情報収集できるイベント。東京国際フォーラムで開催。',
     url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
     sourceLabel: '東京都報道発表資料（2026-11-06）',
+    sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
   },
   {
     id: 'tokyo-hiroba-2027-02-20',
@@ -96,6 +105,7 @@ export const EVENTS: FutokoEvent[] = [
       '対面開催と同内容を、都内全域を対象にオンラインで実施。公的支援機関・フリースクール等のブースをオンラインで回れる。',
     url: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
     sourceLabel: '東京都報道発表資料（2026-11-06）',
+    sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026110609',
   },
   {
     id: 'suginami-ibasho-2026-12-20',
@@ -113,6 +123,7 @@ export const EVENTS: FutokoEvent[] = [
       'テーマ「2026年、子どもの『できていること』を見つける会」。不登校や行き渋りのある子をもつ保護者同士で話す対話の場。明光フリースクール南阿佐ヶ谷新高円寺校にて。',
     url: 'mailto:futoukouhafukoujanai@gmail.com',
     sourceLabel: '杉並区公式PDF',
+    sourceUrl: 'https://www.city.suginami.tokyo.jp/documents/29107/hogosyanoibasyo.pdf',
     note: '電話対応なし。メールでの問合せのみ。',
   },
   {
@@ -131,6 +142,7 @@ export const EVENTS: FutokoEvent[] = [
       'テーマ「頑張りすぎる親のためのおしゃべり会」。不登校や行き渋りのある子をもつ保護者同士で話す対話の場。',
     url: 'mailto:futoukouhafukoujanai@gmail.com',
     sourceLabel: '杉並区公式PDF',
+    sourceUrl: 'https://www.city.suginami.tokyo.jp/documents/29107/hogosyanoibasyo.pdf',
   },
   {
     id: 'suginami-ibasho-2027-02-21',
@@ -147,6 +159,7 @@ export const EVENTS: FutokoEvent[] = [
     description: 'テーマ「不登校と進路〜中学卒業後を考える〜」。',
     url: 'mailto:futoukouhafukoujanai@gmail.com',
     sourceLabel: '杉並区公式PDF',
+    sourceUrl: 'https://www.city.suginami.tokyo.jp/documents/29107/hogosyanoibasyo.pdf',
   },
   {
     id: 'fukuoka-hanashiai-2026-12-19',
@@ -164,6 +177,7 @@ export const EVENTS: FutokoEvent[] = [
       '不登校で悩む保護者が集まり、わが子との向き合い方を共に考える継続講座。福岡市立健康づくりサポートセンター（あいれふ）にて。毎月第4土曜開催（12月は第3土曜）。',
     url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
     sourceLabel: '福岡市教育委員会公式PDF',
+    sourceUrl: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
   },
   {
     id: 'fukuoka-hanashiai-2027-01-23',
@@ -180,6 +194,7 @@ export const EVENTS: FutokoEvent[] = [
     description: '前項と同じ継続講座の1月回。',
     url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
     sourceLabel: '福岡市教育委員会公式PDF',
+    sourceUrl: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20261121hutoukousemina4.pdf',
   },
   {
     id: 'fukuoka-hanashiai-2027-02-27',
@@ -196,6 +211,7 @@ export const EVENTS: FutokoEvent[] = [
     description: '前項と同じ継続講座の2月回。',
     url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20270130hutoukousemina5.pdf',
     sourceLabel: '福岡市教育委員会公式PDF',
+    sourceUrl: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20270130hutoukousemina5.pdf',
   },
   {
     id: 'fukuoka-hanashiai-2027-03-20',
@@ -212,6 +228,7 @@ export const EVENTS: FutokoEvent[] = [
     description: '前項と同じ継続講座の3月回（通常は第4土曜だが、この回のみ第3土曜開催）。',
     url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20270130hutoukousemina5.pdf',
     sourceLabel: '福岡市教育委員会公式PDF',
+    sourceUrl: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20270130hutoukousemina5.pdf',
   },
   {
     id: 'fukuoka-futoko-seminar-5',
@@ -229,6 +246,7 @@ export const EVENTS: FutokoEvent[] = [
       '子どもの行き渋りや不登校に悩む保護者、その支援関係者向け。講師：長阿彌幹生氏（不登校よりそいネット実行委員会委員長）。会場参加（定員50名・先着順）のほか、録画視聴での参加も可能。',
     url: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/documents/20270130hutoukousemina5.pdf',
     sourceLabel: '福岡市教育委員会公式PDF（講座一覧ページ: https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/kouza.html）',
+    sourceUrl: 'https://www.city.fukuoka.lg.jp/kyoiku-iinkai/kyoikusodan/ed/kouza.html',
     note: '会場は福岡市立南市民センター。会場参加のほか録画視聴のみの開催になる場合あり。',
   },
 
@@ -248,6 +266,7 @@ export const EVENTS: FutokoEvent[] = [
       '平日は時間が取りにくい保護者のための日曜不登校相談。区内在住または在学の不登校・不登校傾向の小中学生とその保護者が対象（保護者のみでの相談も可能）。グリーンパレス教育相談室にて。',
     url: 'https://www.city.edogawa.tokyo.jp/event/sodan0221.html',
     sourceLabel: '江戸川区公式サイト（教育委員会事務局教育相談センター）',
+    sourceUrl: 'https://www.city.edogawa.tokyo.jp/event/sodan0221.html',
     note: '申込は電話のみ（グリーンパレス教育相談室 03-5662-7204）。申込期間は2027年1月18日〜2月18日。',
   },
 
@@ -285,6 +304,7 @@ export const EVENTS: FutokoEvent[] = [
       'フリースクール関係者等（開設予定・立ち上げたばかりの団体含む）向け。会場（福岡県立大学）・Zoom選択可。テーマ「フリースクールの役割」。',
     url: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
     sourceLabel: '福岡県公式サイト',
+    sourceUrl: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
   },
   {
     id: 'fukuoka-pu-freeschool-kenshu-3',
@@ -301,6 +321,7 @@ export const EVENTS: FutokoEvent[] = [
     description: 'テーマ「フリースクールにおける連携支援」。会場（福岡県立大学）・Zoom選択可。',
     url: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
     sourceLabel: '福岡県公式サイト',
+    sourceUrl: 'https://www.pref.fukuoka.lg.jp/press-release/freeschool-kenshu-r8.html',
   },
   {
     id: 'aichi-ondemand-training',
@@ -318,6 +339,7 @@ export const EVENTS: FutokoEvent[] = [
       '講師：跡見学園女子大学 小栗貴弘氏。「見守る」と「放置」の違い、ゲーム・ネットとの付き合い方等。教員研修eラーニングとしても利用可能。',
     url: 'https://www.pref.aichi.jp/soshiki/sogokyoiku-c/sr-on-demand.html',
     sourceLabel: '愛知県公式サイト（2026年6月24日更新）',
+    sourceUrl: 'https://www.pref.aichi.jp/soshiki/sogokyoiku-c/sr-on-demand.html',
   },
   {
     id: 'ritsumeikan-online-training-2026',
@@ -335,6 +357,7 @@ export const EVENTS: FutokoEvent[] = [
       '講師：大阪大学大学院 西村倫子准教授。不登校予防を学校風土づくりの視点から考える講座。他8講座と合わせて計9講座をオンデマンド配信。',
     url: 'https://www.ritsumei.ac.jp/kyoken-n/news/detail/?id=38',
     sourceLabel: '立命館大学センター公式サイト',
+    sourceUrl: 'https://www.ritsumei.ac.jp/kyoken-n/news/detail/?id=38',
   },
 ];
 
