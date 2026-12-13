@@ -183,6 +183,20 @@ export default function EventExplorer({
                     color: 'inherit',
                   }}
                 >
+                  <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                    {/* 一覧にもチラシ画像のサムネイルを表示する（2026-12-13追加、
+                        「一覧にもアイコン出せるといいよねー」との指摘を受けて）。
+                        静的データ（手動収集分）は常にphotoUrlが無いため、会員投稿の
+                        イベントにのみ表示される。 */}
+                    {e.photoUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={e.photoUrl}
+                        alt=""
+                        style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
+                      />
+                    )}
+                    <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
                     <span
                       style={{
@@ -272,6 +286,8 @@ export default function EventExplorer({
                   </div>
                   <div style={{ fontSize: 12, marginTop: 6, fontWeight: 700, color: 'var(--orange-text)' }}>
                     詳細を見る ›
+                  </div>
+                    </div>
                   </div>
                 </Link>
               );
