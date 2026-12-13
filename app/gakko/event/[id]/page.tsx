@@ -5,7 +5,8 @@ import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
 import PcSidebar from '@/components/PcSidebar';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
-import { EVENTS, eventFormatLabel, eventTargetLabel, isEventCurrent } from '@/lib/data/events';
+import { EVENTS, eventFormatLabel, eventTargetLabel, isEventCurrent, type FutokoEvent } from '@/lib/data/events';
+import { getApprovedEventSubmissionById } from '@/lib/eventSubmissions';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
 import PrefectureRelatedCard from '@/components/PrefectureRelatedCard';
@@ -28,11 +29,15 @@ import PrefectureRelatedCard from '@/components/PrefectureRelatedCard';
 // 引き続き閲覧できる（過去の相談詳細ページ等と同じ考え方）。
 export const instant = false;
 
-function findEvent(id: string) {
-  return EVENTS.find((e) => e.id === id) || null;
+// 静的データ（EVENTS）に無ければ、会員投稿（event_submissions、承認済み分）を見る。
+// 投稿由来のidは `sub-<uuid>` の形（lib/eventSubmissions.ts参照）。
+async function findEvent(id: string): Promise<FutokoEvent | null> {
+  const staticEvent = EVENTS.find((e) => e.id === id);
+  if (staticEvent) return staticEvent;
+  return getApprovedEventSubmissionById(id);
 }
 
-function buildDescription(event: NonNullable<ReturnType<typeof findEvent>>): string {
+function buildDescription(event: FutokoEvent): string {
   const intro = `「${event.title}」（${event.organizer}・${eventTargetLabel(event.target)}）`;
   const MAX_LENGTH = 160;
   const budget = MAX_LENGTH - intro.length - 1;
@@ -48,7 +53,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const event = findEvent(id);
+  const event = await findEvent(id);
   if (!event) {
     return { title: `ページが見つかりません | ${SITE_NAME}` };
   }
@@ -87,7 +92,7 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const event = findEvent(id);
+  const event = await findEvent(id);
   if (!event) notFound();
 
   const url = `${SITE_URL}/gakko/event/${event.id}`;

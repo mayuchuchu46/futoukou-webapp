@@ -32,6 +32,7 @@ import JoseiExplorer from './JoseiExplorer';
 import EventExplorer from './EventExplorer';
 import RelatedConsultations from './RelatedConsultations';
 import { EVENTS, EVENT_PAGE_TITLE, getCurrentEvents } from '@/lib/data/events';
+import { getApprovedEventSubmissions } from '@/lib/eventSubmissions';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // 「学びの多様化学校」（旧：不登校特例校）と「フリースクール（民間施設）」の
@@ -201,9 +202,16 @@ export async function generateMetadata({
   // との懸念を受け、「保護者向け・専門職向け計」と明記して合算値であることを
   // 明確にした（OGP画像side=app/api/event-og/route.tsxの件数表記も同様に修正済み）。
   // 件数は固定文言ではなく実データ（EVENTS）から出す。
+  // 2026-12-13、会員投稿イベント機能の追加に伴い、件数も静的データ＋承認済み投稿の
+  // 合計にする（EventExplorer.tsxの一覧件数表示と揃える）。
+  const eventCount =
+    type === 'event'
+      ? getCurrentEvents(todayJstDateString()).length +
+        (await getApprovedEventSubmissions(todayJstDateString())).length
+      : 0;
   const title =
     type === 'event'
-      ? `${EVENT_PAGE_TITLE}（保護者向け・専門職向け計${getCurrentEvents(todayJstDateString()).length}件）｜${SITE_NAME}`
+      ? `${EVENT_PAGE_TITLE}（保護者向け・専門職向け計${eventCount}件）｜${SITE_NAME}`
       : baseTitle;
   // canonical/og:urlが常に素の/gakko固定だったため、クローラーがこのURLを
   // 参照してtype=を失い、どのタブでシェアしても「学びの多様化学校」タブの
@@ -310,6 +318,9 @@ export default async function GakkoPage({
     type === 'innovative' ? await getFeaturedFacilityNos('innovative') : new Set<number>();
   const featuredOnlineNos = type === 'online' ? await getFeaturedFacilityNos('online') : new Set<number>();
   const featuredFreeNos = type === 'free' ? await getFeaturedFacilityNos('free') : new Set<number>();
+  // 会員投稿イベント（承認済み分）。eventタブ表示時のみ取得する（2026-12-13追加、
+  // lib/eventSubmissions.ts参照）。
+  const submittedEvents = type === 'event' ? await getApprovedEventSubmissions(todayJstDateString()) : [];
 
   // 「探したいものを選ぶ」カテゴリ切り替えチップ（全タブ共通）。2026-12-08、
   // イベントタブでは「探したいものを選ぶってここにいる？？」との指摘を受け、
@@ -803,7 +814,7 @@ export default async function GakkoPage({
           {type === 'josei' && <JoseiExplorer initialPref={selected} initialCity={city ?? null} />}
 
           {/* イベント・セミナー情報タブ（2026-12-07追加）。EventExplorer.tsx参照。 */}
-          {type === 'event' && <EventExplorer initialPref={selected} />}
+          {type === 'event' && <EventExplorer initialPref={selected} submittedEvents={submittedEvents} />}
 
           {/* 2026-12-08、「探したいものを選ぶ」カテゴリ切り替えチップは、イベントタブ
               では冒頭ではなくここ（カレンダー・フィルター・一覧の後ろ）に表示する。

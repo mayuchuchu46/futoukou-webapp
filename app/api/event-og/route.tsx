@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getCurrentEvents, EVENT_PAGE_TITLE } from '@/lib/data/events';
+import { getApprovedEventSubmissions } from '@/lib/eventSubmissions';
 import { todayJstDateString } from '@/lib/dailyQuestions';
 
 // イベント・セミナー情報タブ（/gakko?type=event）専用のXシェア用OGP画像
@@ -40,7 +41,9 @@ async function loadGoogleFont(text: string): Promise<ArrayBuffer | null> {
 
 export async function GET() {
   const todayJst = todayJstDateString();
-  const count = getCurrentEvents(todayJst).length;
+  // 2026-12-13、会員投稿イベント（承認済み分）も件数に合算する（app/gakko/page.tsxの
+  // <title>・EventExplorer.tsxの一覧件数表示と揃える）。
+  const count = getCurrentEvents(todayJst).length + (await getApprovedEventSubmissions(todayJst)).length;
   // 2026-12-08、「心理職にとっては違和感？（保護者向け・専門職向けの件数を合算して
   // いる）」との指摘を受け、合算値であることを明記した（app/gakko/page.tsxの
   // <title>側も同様に修正済み）。

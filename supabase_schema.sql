@@ -1307,3 +1307,53 @@ create table if not exists consultation_extra_answers (
 alter table consultation_extra_answers enable row level security;
 create index if not exists consultation_extra_answers_consultation_id_idx on consultation_extra_answers (consultation_id);
 create index if not exists consultation_extra_answers_expert_id_idx on consultation_extra_answers (expert_id);
+
+-- イベント・セミナー情報（/gakko?type=event）に、会員（専門家・経験者・一般会員）が
+-- 自分でイベントを投稿できるようにする機能（2026-12-13追加）。facility_info_submissions
+-- と同じ「投稿→pending→運営がapprove/reject」のパターンを踏襲。
+--
+-- 2026-12-08〜09に、ユーザー提供情報をもとに掲載した「APCA西澤哲先生特別セミナー」が
+-- 実際には不登校と無関係な内容だったことが判明し削除する事態になった。この教訓から、
+-- イベントは誰でも即時に一覧へ反映されるのではなく、運営が内容（不登校との関連・
+-- 開催日等）を確認してから公開する設計にしている（即時公開にはしない）。
+--
+-- 承認後の表示は lib/eventSubmissions.ts の getApprovedEventSubmissions() が
+-- status='approved' の行を lib/data/events.ts の FutokoEvent 互換の形に変換して返し、
+-- 既存の静的EVENTS配列とマージして一覧・個別ページに出す。
+create table if not exists event_submissions (
+  id uuid primary key default gen_random_uuid(),
+
+  -- イベント本体の情報（lib/data/events.tsのFutokoEvent型と同じ項目構成）
+  title text not null,
+  organizer text not null,
+  target text not null, -- 'parent' | 'professional' | 'both'
+  format text not null, -- 'online' | 'venue' | 'ondemand'
+  prefecture text, -- 会場開催の場合のみ
+  event_date date, -- オンデマンド（視聴期限なし）はnull
+  event_date_label text not null,
+  application_deadline date,
+  fee integer not null default 0,
+  fee_label text not null,
+  description text not null,
+  url text not null,
+
+  -- 投稿者情報（運営の確認・連絡用。既存のexperts／membersアカウントでログインした
+  -- 人だけが投稿できるため、どちらか一方のIDが入る）
+  submitter_expert_id uuid references experts(id),
+  submitter_member_id uuid references members(id),
+  -- 投稿者が選んだ「どの立場での投稿か」の表示ラベル。ログイン種別
+  -- （experts/membersのどちらでログインしたか）から機械的に決まるものとは別に、
+  -- 本人の選択を尊重して保持する（専門家が個人の立場で一般イベントを投稿する
+  -- 場合等を考慮）。
+  submitter_role text not null default 'general', -- 'professional' | 'experienced' | 'general'
+  submitter_name text not null,
+  submitter_contact text, -- 運営からの確認連絡用（メールアドレス等）
+
+  -- 審査状況
+  status text not null default 'pending', -- 'pending' | 'approved' | 'rejected'
+  admin_note text,
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+create index if not exists event_submissions_status_idx on event_submissions (status);
+alter table event_submissions enable row level security;

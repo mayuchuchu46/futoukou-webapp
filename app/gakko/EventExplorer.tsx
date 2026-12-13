@@ -9,6 +9,7 @@ import {
   getCurrentEvents,
   type EventFormat,
   type EventTarget,
+  type FutokoEvent,
 } from '@/lib/data/events';
 import { PREFECTURES } from '@/lib/data/prefectures';
 import { todayJstDateString } from '@/lib/dailyQuestions';
@@ -46,13 +47,23 @@ function formatDeadlineNote(applicationDeadline: string | null, todayJst: string
   return `申込締切：${applicationDeadline}`;
 }
 
-export default function EventExplorer({ initialPref }: { initialPref: string | null }) {
+export default function EventExplorer({
+  initialPref,
+  submittedEvents = [],
+}: {
+  initialPref: string | null;
+  // 会員投稿（event_submissions、承認済み分）。静的なEVENTS配列とは別にapp/gakko/
+  // page.tsxがサーバー側で取得して渡す（2026-12-13追加、lib/eventSubmissions.ts参照）。
+  submittedEvents?: FutokoEvent[];
+}) {
   const [target, setTarget] = useState<EventTarget | 'all'>('all');
   const [format, setFormat] = useState<EventFormat | 'all'>('all');
   const [pref, setPref] = useState<string | null>(initialPref);
 
   const todayJst = todayJstDateString();
-  const current = getCurrentEvents(todayJst);
+  // submittedEvents（会員投稿の承認済み分）は、渡される時点で既に鮮度フィルタ済み
+  // （lib/eventSubmissions.ts の getApprovedEventSubmissions）。
+  const current = [...getCurrentEvents(todayJst), ...submittedEvents];
 
   const filtered = current
     .filter((e) => target === 'all' || e.target === target || e.target === 'both')
@@ -278,8 +289,11 @@ export default function EventExplorer({ initialPref }: { initialPref: string | n
           不登校の保護者向けの座談会・相談会・交流会や、臨床心理士・教員・フリースクール職員など専門職・支援者向けの研修・セミナー情報をまとめています。全国統一の一覧が存在しないため、自治体・大学・NPO・民間団体等のWeb公開情報をもとに手動で収集しています。開催日・申込締切を過ぎたものは自動的に一覧から除外していますが、定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず各イベントの公式ページで最新情報をご確認ください。
         </div>
         <div className="muted" style={{ fontSize: 12 }}>
-          全{EVENTS.length}件のうち、現在申込可能なもの：{current.length}件（最終更新：2026年12月7日）
+          全{EVENTS.length + submittedEvents.length}件のうち、現在申込可能なもの：{current.length}件（最終更新：2026年12月7日）
         </div>
+        <Link href="/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center', width: '100%' }}>
+          自分が関わるイベント・セミナーを投稿する
+        </Link>
       </div>
     </>
   );

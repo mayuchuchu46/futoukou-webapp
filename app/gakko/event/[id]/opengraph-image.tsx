@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { EVENTS, eventTargetLabel } from '@/lib/data/events';
+import { getApprovedEventSubmissionById } from '@/lib/eventSubmissions';
 
 // イベント個別詳細ページ（/gakko/event/[id]）ごとに、イベント名・開催日を載せた
 // OGP画像を動的生成する（2026-12-08、「各イベントページもシェアできるといいなぁ、
@@ -39,7 +40,9 @@ export const contentType = 'image/png';
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const event = EVENTS.find((e) => e.id === id) || null;
+  // 静的データ（EVENTS）に無ければ、会員投稿（承認済み分）を見る
+  // （lib/eventSubmissions.ts参照、2026-12-13追加）。
+  const event = EVENTS.find((e) => e.id === id) || (await getApprovedEventSubmissionById(id));
 
   const title = event?.title ?? 'イベント・セミナー情報';
   const badgeText = event ? eventTargetLabel(event.target) : 'イベント・セミナー情報';

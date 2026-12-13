@@ -314,6 +314,46 @@ type ApprovedFacilityInfo = {
   reviewed_at: string | null;
 };
 
+// 会員投稿イベント（未確認分、2026-12-13追加）。lib/eventSubmissions.tsのFutokoEvent
+// 互換データとはフィールド名が違う（DBの生のカラム名のまま）点に注意。
+type PendingEventSubmission = {
+  id: string;
+  title: string;
+  organizer: string;
+  target: 'parent' | 'professional' | 'both';
+  format: 'online' | 'venue' | 'ondemand';
+  prefecture: string | null;
+  event_date: string | null;
+  event_date_label: string;
+  application_deadline: string | null;
+  fee: number;
+  fee_label: string;
+  description: string;
+  url: string;
+  submitter_role: 'professional' | 'experienced' | 'general';
+  submitter_name: string;
+  submitter_contact: string | null;
+  created_at: string;
+};
+
+const EVENT_TARGET_LABEL: Record<PendingEventSubmission['target'], string> = {
+  parent: '保護者向け',
+  professional: '専門職・支援者向け',
+  both: '保護者・専門職どちらも',
+};
+
+const EVENT_FORMAT_LABEL: Record<PendingEventSubmission['format'], string> = {
+  online: 'オンライン',
+  venue: '会場開催',
+  ondemand: 'オンデマンド',
+};
+
+const EVENT_SUBMITTER_ROLE_LABEL: Record<PendingEventSubmission['submitter_role'], string> = {
+  professional: '専門家',
+  experienced: '経験者（先輩保護者）',
+  general: '一般会員',
+};
+
 type RecentExpertAnswer = {
   id: string;
   question: string;
@@ -343,9 +383,11 @@ export default function AdminClient({
   stripeConfigured,
   pendingFacilityInfo,
   approvedFacilityInfo,
+  pendingEventSubmissions,
 }: {
   pendingFacilityInfo: PendingFacilityInfo[];
   approvedFacilityInfo: ApprovedFacilityInfo[];
+  pendingEventSubmissions: PendingEventSubmission[];
   unverifiedExperts: UnverifiedExpert[];
   verifiedExperts: VerifiedExpert[];
   recentConsultations: RecentConsultation[];
@@ -378,6 +420,7 @@ export default function AdminClient({
   const [editText, setEditText] = useState('');
   const [facilityInfoList, setFacilityInfoList] = useState(pendingFacilityInfo);
   const [featuredList, setFeaturedList] = useState(approvedFacilityInfo);
+  const [eventSubmissionList, setEventSubmissionList] = useState(pendingEventSubmissions);
 
   async function reviewFacilityInfo(id: string, action: 'approve' | 'reject') {
     setBusy(id);
@@ -389,6 +432,22 @@ export default function AdminClient({
     setBusy(null);
     if (res.ok) {
       setFacilityInfoList((list) => list.filter((f) => f.id !== id));
+    } else {
+      const data = await res.json();
+      alert(data.error || '失敗しました');
+    }
+  }
+
+  async function reviewEventSubmission(id: string, action: 'approve' | 'reject') {
+    setBusy(id);
+    const res = await fetch('/api/admin/events/review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, action }),
+    });
+    setBusy(null);
+    if (res.ok) {
+      setEventSubmissionList((list) => list.filter((e) => e.id !== id));
     } else {
       const data = await res.json();
       alert(data.error || '失敗しました');
@@ -751,6 +810,54 @@ export default function AdminClient({
                     disabled={busy === f.id}
                     onClick={() => {
                       if (window.confirm('この提案を却下します。よろしいですか？')) reviewFacilityInfo(f.id, 'reject');
+                    }}
+                  >
+                    却下
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div style={{ fontWeight: 700, marginTop: 16 }}>
+          会員投稿イベント・セミナー（未確認：{eventSubmissionList.length}件）
+        </div>
+        <div className="card" style={{ gap: 10, alignItems: 'stretch' }}>
+          {eventSubmissionList.length === 0 ? (
+            <div className="muted" style={{ fontSize: 13 }}>未確認の投稿はありません。</div>
+          ) : (
+            eventSubmissionList.map((e) => (
+              <div key={e.id} style={{ borderBottom: '1px solid var(--border)', paddingBottom: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div style={{ fontSize: 13, fontWeight: 700 }}>
+                  <a href={e.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                    {e.title}
+                  </a>
+                  <span className="muted" style={{ fontWeight: 400, marginLeft: 6 }}>
+                    （{EVENT_TARGET_LABEL[e.target]}・{EVENT_FORMAT_LABEL[e.format]}）
+                  </span>
+                </div>
+                <div style={{ fontSize: 13 }}>主催：{e.organizer}</div>
+                <div style={{ fontSize: 13 }}>{e.event_date_label}</div>
+                {e.application_deadline && <div style={{ fontSize: 13 }}>申込締切：{e.application_deadline}</div>}
+                <div style={{ fontSize: 13 }}>
+                  参加費：{e.fee_label}
+                  {e.prefecture ? `・会場：${e.prefecture}` : ''}
+                </div>
+                <div style={{ fontSize: 13 }}>{e.description}</div>
+                <div className="muted" style={{ fontSize: 12 }}>
+                  投稿者：{e.submitter_name}（{EVENT_SUBMITTER_ROLE_LABEL[e.submitter_role]}）
+                  {e.submitter_contact ? `（連絡先：${e.submitter_contact}）` : ''}
+                </div>
+                <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+                  <button className="btn-primary" disabled={busy === e.id} onClick={() => reviewEventSubmission(e.id, 'approve')}>
+                    承認して掲載
+                  </button>
+                  <button
+                    className="btn-secondary"
+                    disabled={busy === e.id}
+                    onClick={() => {
+                      if (window.confirm('この投稿を却下します。よろしいですか？')) reviewEventSubmission(e.id, 'reject');
                     }}
                   >
                     却下

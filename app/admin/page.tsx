@@ -46,6 +46,7 @@ async function AdminPageContent() {
     recentExpertAnswersRawResult,
     pendingFacilityInfoResult,
     approvedFacilityInfoResult,
+    pendingEventSubmissionsResult,
     pendingExpertAnswersRawResult,
     expertAnswerStatsRawResult,
     recentExtraAnswersRawResult,
@@ -188,6 +189,18 @@ async function AdminPageContent() {
       .order('reviewed_at', { ascending: false })
       .limit(100),
 
+    // 会員投稿イベント（未確認分）。2026-12-13追加。「自分のイベントをここに登録
+    // できるようにするのどう？」との提案を受けて新設した投稿機能。即時公開はせず、
+    // 運営が内容（不登校との関連・開催日等）を確認してから承認する
+    // （app/api/admin/events/review/route.ts参照）。
+    supabase
+      .from('event_submissions')
+      .select(
+        'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role, submitter_name, submitter_contact, created_at'
+      )
+      .eq('status', 'pending')
+      .order('created_at', { ascending: true }),
+
     // 本人確認待ちの専門家・経験者が、公開側の結果ページから「その場で回答→登録」
     // 導線（PublicAnswerInvite／/api/expert/public-answer）で書いた回答の下書き。
     // 「どういう流れで登録したのか知りたい」との要望を受けて追加（2026-12-04）。
@@ -254,6 +267,7 @@ async function AdminPageContent() {
   const { data: recentExpertAnswersRaw } = recentExpertAnswersRawResult;
   const { data: pendingFacilityInfo } = pendingFacilityInfoResult;
   const { data: approvedFacilityInfo } = approvedFacilityInfoResult;
+  const { data: pendingEventSubmissions } = pendingEventSubmissionsResult;
   const { data: pendingExpertAnswersRaw } = pendingExpertAnswersRawResult;
   const { data: expertAnswerStatsRaw } = expertAnswerStatsRawResult;
   const { data: recentExtraAnswersRaw } = recentExtraAnswersRawResult;
@@ -343,6 +357,7 @@ async function AdminPageContent() {
       stripeConfigured={isStripeConfigured()}
       pendingFacilityInfo={pendingFacilityInfo || []}
       approvedFacilityInfo={approvedFacilityInfo || []}
+      pendingEventSubmissions={pendingEventSubmissions || []}
     />
   );
 }
