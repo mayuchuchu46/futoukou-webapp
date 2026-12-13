@@ -129,3 +129,38 @@ ${SITE_URL}/admin`
 
   return NextResponse.json({ ok: true });
 }
+
+// 投稿者本人による削除（2026-12-13追加、「編集とか、削除とかボタンあるといいかも」
+// との指摘を受けて新設）。承認済み（公開中）のものも含めて削除できる。チラシ画像
+// 本体（Supabase Storage）は消さずに残すが、公開ページ・一覧からは消えるため
+// 実害はない（施設情報submissionsの削除機能も現状存在しないので、同程度の
+// 割り切った実装にしている）。
+export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const [expert, member] = await Promise.all([getCurrentExpert(), getCurrentMember()]);
+  if (!expert && !member) {
+    return NextResponse.json({ error: 'ログインが必要です' }, { status: 401 });
+  }
+
+  const supabase = getSupabaseAdmin();
+  const { data: existing } = await supabase
+    .from('event_submissions')
+    .select('id, submitter_expert_id, submitter_member_id')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (!existing) {
+    return NextResponse.json({ error: '投稿が見つかりません' }, { status: 404 });
+  }
+  const isOwner =
+    (expert && existing.submitter_expert_id === expert.id) ||
+    (member && existing.submitter_member_id === member.id);
+  if (!isOwner) {
+    return NextResponse.json({ error: 'この投稿を削除する権限がありません' }, { status: 403 });
+  }
+
+  const { error } = await supabase.from('event_submissions').delete().eq('id', id);
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  return NextResponse.json({ ok: true });
+}

@@ -6,6 +6,7 @@ import PcSidebar from '@/components/PcSidebar';
 import { getCurrentExpert } from '@/lib/expertAuth';
 import { getCurrentMember } from '@/lib/memberAuth';
 import { getOwnEventSubmissions, submissionStatusLabel } from '@/lib/eventSubmissions';
+import DeleteSubmissionButton from './DeleteSubmissionButton';
 
 // 投稿者本人の投稿一覧ページ（2026-12-13追加）。「投稿した後に編集できるんだっけ？」
 // との質問を受けて新設。/gakko/event/submit/[id]/editへの入口になる。
@@ -68,9 +69,14 @@ async function MySubmissionsGate() {
             {s.status === 'rejected' && s.admin_note && (
               <div style={{ fontSize: 13, color: '#C0392B' }}>運営からのコメント：{s.admin_note}</div>
             )}
-            <Link href={`/gakko/event/submit/${s.id}/edit`} className="btn-secondary" style={{ textAlign: 'center' }}>
-              編集する
-            </Link>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <Link href={`/gakko/event/submit/${s.id}/edit`} className="btn-secondary" style={{ textAlign: 'center', flex: 1 }}>
+                編集する
+              </Link>
+              <div style={{ flex: 1 }}>
+                <DeleteSubmissionButton id={s.id} title={s.title} />
+              </div>
+            </div>
           </div>
         ))
       )}

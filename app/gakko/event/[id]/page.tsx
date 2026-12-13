@@ -270,7 +270,7 @@ export default async function EventDetailPage({
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>このイベント情報について</div>
             <div className="qtext">
-              自治体・大学・NPO・民間団体等のWeb公開情報をもとに手動で収集しています。定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず主催者の公式ページで最新情報をご確認ください。
+              自治体・大学・NPO・民間団体等のWeb公開情報をもとに運営が収集しているほか、会員からの投稿も運営が内容を確認したうえで掲載しています。定員に達している場合や、主催者側の都合で内容が変更・中止になる場合があります。参加を検討される際は、必ず主催者の公式ページで最新情報をご確認ください。
             </div>
           </div>
 
