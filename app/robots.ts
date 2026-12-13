@@ -6,7 +6,20 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: [
+          '/',
+          // 2026-12-13、「シェア画像がずっと出ない」との報告を受けて発覚：下の
+          // disallowの「/api/*」が、X（Twitter）等のシェアカード生成クローラーに
+          // 対しても/api/event-og・/api/gohoubi-og（動的OGP画像生成エンドポイント）を
+          // まるごとブロックしてしまっていた。これはまさに2026-11-12〜14に
+          // /opengraph-image等で一度経験し、X-Robots-Tagヘッダー方式に切り替えて
+          // 解決したはずの不具合と同種のもの（今回は/api/配下に生えた2つのエンドポイント
+          // が対象から漏れていた）。allowは同じuserAgentルール内でdisallowより
+          // 優先される（より長く一致するパスが勝つ、Robots Exclusion Protocol標準の
+          // 挙動）ため、ここで個別にallowし直してクロールを許可する。
+          '/api/event-og',
+          '/api/gohoubi-og',
+        ],
         // ログイン・管理者・個人の相談投稿フォームなどはクロール対象外にする
         // 2026-10-21、マイページを/accountに統合したため対象を変更（/mypageは/accountへの
         // リダイレクトのみになった）。

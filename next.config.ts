@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       // /gohoubi（親のご褒美クラブ）のXシェア用に動的生成するOGP画像
       // （app/api/gohoubi-og/route.tsx、2026-11-30追加）も同じ理由でnoindexにする。
       { source: '/api/gohoubi-og', headers: noindexHeader },
+      // イベント・セミナー情報タブ（/gakko?type=event）用のOGP画像
+      // （app/api/event-og/route.tsx、2026-12-08追加）も同様にnoindexにする
+      // （2026-12-13、「シェア画像がずっと出ない」との報告を受けて、これがapp/robots.tsの
+      // 「/api/*」disallowに巻き込まれてXのクローラーにブロックされていたことが発覚。
+      // そちらはallowで個別に許可し直したが、Googleの検索結果には出したくないという
+      // 本来の目的はこちらのheaderで引き続き担う）。
+      { source: '/api/event-og', headers: noindexHeader },
     ];
   },
 };
