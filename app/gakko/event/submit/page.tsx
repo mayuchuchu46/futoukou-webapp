@@ -73,6 +73,13 @@ async function SubmitGate() {
   const loggedInAsName = expert ? expert.display_name || expert.name : member?.name || member?.email || '';
 
   return (
-    <EventSubmitForm defaultRole={defaultRole} loggedInAsLabel={loggedInAsLabel} loggedInAsName={loggedInAsName} />
+    <>
+      {/* 2026-12-13、「投稿した後に編集できるんだっけ？」との質問を受けて追加。
+          自分の投稿の確認・編集はここから。 */}
+      <Link href="/gakko/event/submit/mine" className="muted" style={{ fontSize: 13, textAlign: 'right', textDecoration: 'underline' }}>
+        自分の投稿一覧・編集はこちら
+      </Link>
+      <EventSubmitForm defaultRole={defaultRole} loggedInAsLabel={loggedInAsLabel} loggedInAsName={loggedInAsName} />
+    </>
   );
 }

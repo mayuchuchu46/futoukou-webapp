@@ -90,3 +90,88 @@ export async function getApprovedEventSubmissionById(id: string): Promise<Futoko
   if (!data) return null;
   return toFutokoEvent(data as EventSubmissionRow);
 }
+
+// 以下、投稿者本人が自分の投稿を一覧・編集できる機能（2026-12-13追加、
+// 「投稿した後に編集できるんだっけ？」との質問を受けて新設）。
+export type SubmissionStatus = 'pending' | 'approved' | 'rejected';
+
+const STATUS_LABEL: Record<SubmissionStatus, string> = {
+  pending: '確認待ち',
+  approved: '公開中',
+  rejected: '非公開（却下）',
+};
+
+export function submissionStatusLabel(status: SubmissionStatus): string {
+  return STATUS_LABEL[status] || status;
+}
+
+export type OwnEventSubmissionListItem = {
+  id: string;
+  title: string;
+  status: SubmissionStatus;
+  event_date_label: string;
+  created_at: string;
+  admin_note: string | null;
+};
+
+// 投稿者本人（ログイン中のexpertまたはmember）の投稿一覧（全ステータス）。
+export async function getOwnEventSubmissions(
+  expertId: string | null,
+  memberId: string | null
+): Promise<OwnEventSubmissionListItem[]> {
+  if (!expertId && !memberId) return [];
+  const supabase = getSupabaseAdmin();
+  let query = supabase
+    .from('event_submissions')
+    .select('id, title, status, event_date_label, created_at, admin_note')
+    .order('created_at', { ascending: false });
+  query = expertId ? query.eq('submitter_expert_id', expertId) : query.eq('submitter_member_id', memberId);
+  const { data } = await query;
+  return (data || []) as OwnEventSubmissionListItem[];
+}
+
+export type OwnEventSubmissionDetail = {
+  id: string;
+  title: string;
+  organizer: string;
+  target: FutokoEvent['target'];
+  format: FutokoEvent['format'];
+  prefecture: string | null;
+  event_date: string | null;
+  event_date_label: string;
+  application_deadline: string | null;
+  fee: number;
+  fee_label: string;
+  description: string;
+  url: string;
+  photo_url: string | null;
+  submitter_role: SubmitterRole;
+  submitter_contact: string | null;
+  status: SubmissionStatus;
+};
+
+// 編集画面用。本人の投稿でなければnullを返す（なりすまし編集防止）。
+export async function getOwnEventSubmissionForEdit(
+  id: string,
+  expertId: string | null,
+  memberId: string | null
+): Promise<OwnEventSubmissionDetail | null> {
+  if (!expertId && !memberId) return null;
+  const supabase = getSupabaseAdmin();
+  const { data } = await supabase
+    .from('event_submissions')
+    .select(
+      'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, photo_url, submitter_role, submitter_contact, status, submitter_expert_id, submitter_member_id'
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (!data) return null;
+  const row = data as OwnEventSubmissionDetail & {
+    submitter_expert_id: string | null;
+    submitter_member_id: string | null;
+  };
+  const isOwner = (expertId && row.submitter_expert_id === expertId) || (memberId && row.submitter_member_id === memberId);
+  if (!isOwner) return null;
+  const { submitter_expert_id: _e, submitter_member_id: _m, ...detail } = row;
+  return detail;
+}

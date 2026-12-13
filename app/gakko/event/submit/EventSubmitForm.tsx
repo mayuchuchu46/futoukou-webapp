@@ -50,32 +50,60 @@ function buildFeeLabel(fee: string, manualLabel: string): string {
   return n === 0 ? '無料' : `${n.toLocaleString()}円`;
 }
 
+// 編集画面（/gakko/event/submit/[id]/edit）用の初期値。lib/eventSubmissions.tsの
+// OwnEventSubmissionDetailと同じ形（2026-12-13追加）。
+export type EditSubmissionInitial = {
+  id: string;
+  title: string;
+  organizer: string;
+  target: Target;
+  format: Format;
+  prefecture: string | null;
+  event_date: string | null;
+  event_date_label: string;
+  application_deadline: string | null;
+  fee: number;
+  fee_label: string;
+  description: string;
+  url: string;
+  photo_url: string | null;
+  submitter_role: SubmitterRole;
+  submitter_contact: string | null;
+};
+
 export default function EventSubmitForm({
   defaultRole,
   loggedInAsLabel,
   loggedInAsName,
+  editSubmission,
 }: {
   defaultRole: SubmitterRole;
   loggedInAsLabel: string;
   loggedInAsName: string;
+  editSubmission?: EditSubmissionInitial;
 }) {
   const router = useRouter();
-  const [title, setTitle] = useState('');
-  const [organizer, setOrganizer] = useState('');
-  const [target, setTarget] = useState<Target>('parent');
+  const isEdit = !!editSubmission;
+  const [title, setTitle] = useState(editSubmission?.title ?? '');
+  const [organizer, setOrganizer] = useState(editSubmission?.organizer ?? '');
+  const [target, setTarget] = useState<Target>(editSubmission?.target ?? 'parent');
   // 2026-12-13、「できるだけ簡易化したい」との指摘を受け、デフォルトを
   // オンライン開催にした（会場開催を選んだ場合のみ都道府県の入力が必要になる）。
-  const [format, setFormat] = useState<Format>('online');
-  const [prefecture, setPrefecture] = useState('');
-  const [eventDate, setEventDate] = useState('');
-  const [eventDateLabel, setEventDateLabel] = useState('');
-  const [applicationDeadline, setApplicationDeadline] = useState('');
-  const [fee, setFee] = useState('0');
-  const [feeLabel, setFeeLabel] = useState('');
-  const [description, setDescription] = useState('');
-  const [url, setUrl] = useState('');
-  const [submitterRole, setSubmitterRole] = useState<SubmitterRole>(defaultRole);
-  const [submitterContact, setSubmitterContact] = useState('');
+  const [format, setFormat] = useState<Format>(editSubmission?.format ?? 'online');
+  const [prefecture, setPrefecture] = useState(editSubmission?.prefecture ?? '');
+  const [eventDate, setEventDate] = useState(editSubmission?.event_date ?? '');
+  // 編集時、既存の表示用テキストが「自動組み立てと一致する内容」であっても、そのまま
+  // 補足欄に入れてしまうと常に手入力扱いになって自動組み立てが効かなくなる。ただ、
+  // どちらだったかを区別する情報をDBに持っていないため、安全側に倒して既存の
+  // event_date_label／fee_labelは常に補足欄にそのまま引き継ぐ（空にはしない）。
+  const [eventDateLabel, setEventDateLabel] = useState(editSubmission?.event_date_label ?? '');
+  const [applicationDeadline, setApplicationDeadline] = useState(editSubmission?.application_deadline ?? '');
+  const [fee, setFee] = useState(String(editSubmission?.fee ?? 0));
+  const [feeLabel, setFeeLabel] = useState(editSubmission?.fee_label ?? '');
+  const [description, setDescription] = useState(editSubmission?.description ?? '');
+  const [url, setUrl] = useState(editSubmission?.url ?? '');
+  const [submitterRole, setSubmitterRole] = useState<SubmitterRole>(editSubmission?.submitter_role ?? defaultRole);
+  const [submitterContact, setSubmitterContact] = useState(editSubmission?.submitter_contact ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
@@ -93,17 +121,23 @@ export default function EventSubmitForm({
   // 掲載用画像としても使う（二度アップロードさせない）。URLからの自動入力を使った
   // 場合や、自動入力を使わない場合のために、ここでも個別にアップロードできるようにする。
   const [photoFile, setPhotoFile] = useState<File | null>(null);
-  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(editSubmission?.photo_url ?? null);
   const [photoError, setPhotoError] = useState('');
+  // 編集時、既存の添付画像を「取り消す」が押された場合のフラグ（新しい画像を
+  // 選び直さない限り、APIにremove_photo:trueを送って削除する）。
+  const [photoRemoved, setPhotoRemoved] = useState(false);
 
   function setPhoto(file: File | null) {
     setPhotoError('');
-    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    // object URL（blob:）のプレビューだけ解放する。既存添付のリモートURLは解放不要。
+    if (photoPreviewUrl && photoPreviewUrl.startsWith('blob:')) URL.revokeObjectURL(photoPreviewUrl);
     if (!file) {
       setPhotoFile(null);
       setPhotoPreviewUrl(null);
+      setPhotoRemoved(true);
       return;
     }
+    setPhotoRemoved(false);
     const allowed = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowed.includes(file.type)) {
       setPhotoError('対応していない画像形式です（jpeg/png/webpのみ）');
@@ -242,8 +276,8 @@ export default function EventSubmitForm({
     }
     setSubmitting(true);
     const photoBase64 = photoFile ? await fileToBase64(photoFile) : null;
-    const res = await fetch('/api/events/submit', {
-      method: 'POST',
+    const res = await fetch(isEdit ? `/api/events/submit/${editSubmission!.id}` : '/api/events/submit', {
+      method: isEdit ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         title: title.trim(),
@@ -262,6 +296,7 @@ export default function EventSubmitForm({
         submitter_contact: submitterContact.trim() || null,
         photo_base64: photoBase64,
         photo_media_type: photoFile?.type || null,
+        remove_photo: isEdit && !photoFile && photoRemoved,
       }),
     });
     setSubmitting(false);
@@ -276,12 +311,14 @@ export default function EventSubmitForm({
   if (done) {
     return (
       <div className="card" style={{ gap: 10, alignItems: 'stretch' }}>
-        <div style={{ fontWeight: 700 }}>投稿ありがとうございました。</div>
+        <div style={{ fontWeight: 700 }}>{isEdit ? '更新しました。' : '投稿ありがとうございました。'}</div>
         <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-          内容を運営が確認したうえで、問題なければ「イベント・セミナー情報」一覧に掲載します。確認には数日かかる場合があります。
+          {isEdit
+            ? '内容を運営が再度確認したうえで、問題なければ公開します（公開中だったものも、確認が終わるまで一時的に非公開になります）。'
+            : '内容を運営が確認したうえで、問題なければ「イベント・セミナー情報」一覧に掲載します。確認には数日かかる場合があります。'}
         </div>
-        <button className="btn-secondary" onClick={() => router.push('/gakko?type=event')}>
-          イベント一覧にもどる
+        <button className="btn-secondary" onClick={() => router.push('/gakko/event/submit/mine')}>
+          自分の投稿一覧にもどる
         </button>
       </div>
     );
@@ -475,7 +512,7 @@ export default function EventSubmitForm({
       {error && <div style={{ color: '#C0392B', fontSize: 13 }}>{error}</div>}
 
       <button className="btn-primary" type="submit" disabled={submitting}>
-        {submitting ? '送信中…' : '投稿する（運営確認後に公開されます）'}
+        {submitting ? '送信中…' : isEdit ? '更新する（運営の再確認が必要です）' : '投稿する（運営確認後に公開されます）'}
       </button>
     </form>
   );
