@@ -46,6 +46,7 @@ import {
   FUTOUKOU_CONSULT_DESTINATIONS,
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
+  FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -845,6 +846,29 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/autorichshien" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：不登校児童生徒の保護者等への相談支援体制強化予算（2026-12-14追加）。
+              'gaisanyousei'・'autorichshien'と同じ資料内の別の個別事業で、保護者支援に
+              しぼったカード（出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。
+              令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>「保護者への相談支援」予算、来年度は2.1億円に</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              一人で悩みを抱え込まないよう保護者を支援する「相談支援体制強化」の予算は、{FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label}の{FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku}億円から{FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label}には{FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku}億円へ、約{FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.increasePercent}%増の要求となっています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku, unit: '億円' },
+                { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku, unit: '億円' },
+              ]}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/hogoshasodan" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

@@ -52,6 +52,7 @@ import {
   FUTOUKOU_FREESCHOOL_SURVEY,
   FUTOUKOU_BUDGET_OUTREACH_R9,
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
+  FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -966,6 +967,27 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       type: 'trend',
       unit: '%',
       data: FUTOUKOU_ELEMENTARY_SHARE_TREND.map((d) => ({ label: d.year, value: d.elementarySharePercent })),
+    },
+  },
+  {
+    // 2026-12-14追加。'gaisanyousei'（予算総額）・'autorichshien'（アウトリーチ
+    // 支援強化）と同じ出典PDF内の、まだカード化していない個別事業。「保護者支援」
+    // という、本サイトでまだ扱っていない角度（出典・相互確認の経緯は
+    // futoukouStats.tsのコメント参照）。
+    slug: 'hogoshasodan',
+    addedAt: '2026-12-14',
+    title: '「保護者への相談支援」予算、来年度は2.1億円に',
+    headlineValue: `${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku}億円`,
+    headlineLabel: `不登校児童生徒の保護者等への相談支援体制強化予算（${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label}）。${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label}は${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku}億円`,
+    description: `文部科学省の不登校対策（COCOLOプラン関連）予算の令和9年度概算要求のうち、「不登校児童生徒の保護者等への相談支援体制強化」（一人で悩みを抱え込まないよう、保護者を支援するための予算）は、${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label}の${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku}億円から${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label}は${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku}億円へと、+${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.increaseOku}億円（約${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.increasePercent}%増）の要求となっています。同じ資料では、学校や教育支援センターに自分から来られない児童生徒・家庭への訪問支援（アウトリーチ）の予算も2.4倍の要求となるなど、「家庭から出てこられない・相談につながれない」ケースへの支援を広げる方向の予算要求が目立ちます。${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku}億円はあくまで${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label}であり、今後の予算編成・国会審議を経て変動する可能性がある未確定の金額です。`,
+    tweetText: `不登校の子を持つ保護者への相談支援予算、来年度の概算要求では${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label}の${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku}億円から${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku}億円へ、約${FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.increasePercent}%増の要求に（まだ未確定）。`,
+    chart: {
+      type: 'bars',
+      caption: '不登校児童生徒の保護者等への相談支援体制強化予算。令和9年度は概算要求（未確定）。',
+      stats: [
+        { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku, unit: '億円' },
+        { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku, unit: '億円' },
+      ],
     },
   },
 ];
