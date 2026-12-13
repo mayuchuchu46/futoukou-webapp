@@ -54,6 +54,118 @@ export default function EventSubmitForm({
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
 
+  // 「URL・チラシ画像から自動入力」機能（2026-12-13追加。「いちいち入力が面倒そう」
+  // との指摘を受けて追加）。あくまで下書きを作るだけで、自動で送信はしない
+  // （lib/eventExtraction.tsのコメント参照）。
+  const [autofillUrl, setAutofillUrl] = useState('');
+  const [autofillBusy, setAutofillBusy] = useState(false);
+  const [autofillError, setAutofillError] = useState('');
+  const [autofillNotice, setAutofillNotice] = useState('');
+
+  function applyExtracted(extracted: {
+    title: string | null;
+    organizer: string | null;
+    target: Target | null;
+    format: Format | null;
+    prefecture: string | null;
+    event_date: string | null;
+    event_date_label: string | null;
+    application_deadline: string | null;
+    fee: number | null;
+    fee_label: string | null;
+    description: string | null;
+  }) {
+    const filledFields: string[] = [];
+    if (extracted.title) { setTitle(extracted.title); filledFields.push('イベント名'); }
+    if (extracted.organizer) { setOrganizer(extracted.organizer); filledFields.push('主催者'); }
+    if (extracted.target) { setTarget(extracted.target); filledFields.push('対象'); }
+    if (extracted.format) { setFormat(extracted.format); filledFields.push('開催形式'); }
+    if (extracted.prefecture) { setPrefecture(extracted.prefecture); filledFields.push('開催都道府県'); }
+    if (extracted.event_date) { setEventDate(extracted.event_date); }
+    if (extracted.event_date_label) { setEventDateLabel(extracted.event_date_label); filledFields.push('開催日時'); }
+    if (extracted.application_deadline) { setApplicationDeadline(extracted.application_deadline); filledFields.push('申込締切'); }
+    if (extracted.fee !== null) { setFee(String(extracted.fee)); }
+    if (extracted.fee_label) { setFeeLabel(extracted.fee_label); filledFields.push('参加費'); }
+    if (extracted.description) { setDescription(extracted.description); filledFields.push('説明文'); }
+
+    setAutofillNotice(
+      filledFields.length > 0
+        ? `${filledFields.join('・')}を自動入力しました。内容を確認し、必要に応じて修正してください。`
+        : '自動入力できる項目が見つかりませんでした。お手数ですが手入力をお願いします。'
+    );
+  }
+
+  async function handleUrlAutofill() {
+    if (!autofillUrl.trim()) return;
+    setAutofillBusy(true);
+    setAutofillError('');
+    setAutofillNotice('');
+    try {
+      const res = await fetch('/api/events/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: autofillUrl.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAutofillError(data.error || '自動入力に失敗しました');
+        return;
+      }
+      setUrl(autofillUrl.trim());
+      applyExtracted(data.extracted);
+    } catch {
+      setAutofillError('自動入力に失敗しました。通信環境をご確認ください');
+    } finally {
+      setAutofillBusy(false);
+    }
+  }
+
+  function fileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result as string;
+        // data:image/png;base64,xxxxx の先頭部分を取り除く
+        resolve(result.slice(result.indexOf(',') + 1));
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleImageAutofill(file: File) {
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      setAutofillError('対応していない画像形式です（jpeg/png/webpのみ）');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setAutofillError('画像サイズが大きすぎます（5MB以内にしてください）');
+      return;
+    }
+    setAutofillBusy(true);
+    setAutofillError('');
+    setAutofillNotice('');
+    try {
+      const base64 = await fileToBase64(file);
+      const res = await fetch('/api/events/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image_base64: base64, media_type: file.type }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAutofillError(data.error || '自動入力に失敗しました');
+        return;
+      }
+      applyExtracted(data.extracted);
+    } catch {
+      setAutofillError('自動入力に失敗しました。通信環境をご確認ください');
+    } finally {
+      setAutofillBusy(false);
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
@@ -113,6 +225,42 @@ export default function EventSubmitForm({
     <form onSubmit={handleSubmit} className="card" style={{ gap: 12, alignItems: 'stretch' }}>
       <div style={{ fontSize: 13, color: 'var(--muted)' }}>
         {loggedInAsLabel}（{loggedInAsName}）として投稿します。
+      </div>
+
+      <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 700 }}>URL・チラシ画像から自動入力（任意）</div>
+        <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+          イベントの告知ページのURL、またはチラシの画像から、下の入力欄をAIが自動で埋めます。内容は自動では送信されません。入力後、必ず内容をご確認・修正してから送信してください。
+        </div>
+
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <input
+            value={autofillUrl}
+            onChange={(e) => setAutofillUrl(e.target.value)}
+            placeholder="告知ページのURL"
+            style={{ flex: '1 1 200px' }}
+          />
+          <button type="button" className="btn-secondary" disabled={autofillBusy || !autofillUrl.trim()} onClick={handleUrlAutofill}>
+            {autofillBusy ? '読み込み中…' : 'このURLから自動入力'}
+          </button>
+        </div>
+
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <span style={{ fontSize: 13 }}>またはチラシ画像をアップロード（jpeg/png/webp、5MBまで）</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            disabled={autofillBusy}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) handleImageAutofill(file);
+              e.target.value = '';
+            }}
+          />
+        </label>
+
+        {autofillError && <div style={{ color: '#C0392B', fontSize: 13 }}>{autofillError}</div>}
+        {autofillNotice && <div style={{ color: 'var(--moss-text)', fontSize: 13 }}>{autofillNotice}</div>}
       </div>
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

@@ -1,11 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function ExpertLoginPage() {
+// 2026-12-13、「ログインした後に、このイベント登録ページの導線にいかないな」との
+// 指摘を受けて、/account/loginと同じ?next=戻り先の仕組みをこちらにも追加した。
+// それまでは常に/accountへ固定で戻していたため、/gakko/event/submit等、ログインを
+// 要求する他ページ（expert/senpaiアカウントでの投稿）からログインしても、
+// 元のページへは自動で戻らなかった。
+function ExpertLoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get('next');
+  const next = nextParam && nextParam.startsWith('/') ? nextParam : '/account';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -27,8 +35,11 @@ export default function ExpertLoginPage() {
       setError(data.error || 'エラーが発生しました');
       return;
     }
-    router.push('/account');
+    router.push(next);
   }
+
+  const registerHref = `/expert/register${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ''}`;
+  const accountLoginHref = `/account/login${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ''}`;
 
   return (
     <div className="login-wrap">
@@ -86,12 +97,12 @@ export default function ExpertLoginPage() {
         <a href="/expert/forgot-password" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
           パスワードを忘れた方はこちら
         </a>
-        <a className="btn-ghost" href="/expert/register" style={{ textAlign: 'center' }}>新規登録はこちら</a>
+        <a className="btn-ghost" href={registerHref} style={{ textAlign: 'center' }}>新規登録はこちら</a>
         {/* 田村さんから「一般ユーザーと専門家のログインページが分かりやすいように、
             ログイン画面でもなにかわかるようになっているといい」との指摘を受けて
             追加（2026-12-06）。ここは専門家・経験者向けのログインなので、
             一般ユーザー（保護者）側に来てしまった人のための案内リンクを置く。 */}
-        <a href="/account/login" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
+        <a href={accountLoginHref} className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
           一般ユーザー（保護者）としてログインする方はこちら
         </a>
         {/* ログインでつまずいている人がマイページの問い合わせ導線に辿り着けない
@@ -106,5 +117,13 @@ export default function ExpertLoginPage() {
         </a>
       </form>
     </div>
+  );
+}
+
+export default function ExpertLoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <ExpertLoginForm />
+    </Suspense>
   );
 }

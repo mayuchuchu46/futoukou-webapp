@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { CATS } from '@/lib/categories';
 import { CAREER_FIELD_OPTIONS } from '@/lib/careerFields';
 import { CREDENTIAL_OPTIONS } from '@/lib/expertCredentials';
@@ -46,8 +46,13 @@ function loadDraft(): Partial<DraftForm> {
   }
 }
 
-export default function ExpertRegisterPage() {
+// 2026-12-13、「ログインした後に、このイベント登録ページの導線にいかないな」との
+// 指摘を受けて、/account/login等と同じ?next=戻り先の仕組みをこちらにも追加した。
+function ExpertRegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get('next');
+  const next = nextParam && nextParam.startsWith('/') ? nextParam : '/account';
   const [form, setForm] = useState({
     email: '',
     password: '',
@@ -157,7 +162,7 @@ export default function ExpertRegisterPage() {
     if (data.warning) {
       alert(data.warning);
     }
-    router.push('/account');
+    router.push(next);
   }
 
   return (
@@ -489,8 +494,16 @@ export default function ExpertRegisterPage() {
 
         {error && <div style={{ color: '#C0392B', fontSize: 13 }}>{error}</div>}
         <button className="btn-primary" type="submit" disabled={loading}>{loading ? '登録中…' : '登録する'}</button>
-        <a className="btn-ghost" href="/expert/login" style={{ textAlign: 'center' }}>すでに登録済みの方はこちら</a>
+        <a className="btn-ghost" href={`/expert/login${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ''}`} style={{ textAlign: 'center' }}>すでに登録済みの方はこちら</a>
       </form>
     </div>
+  );
+}
+
+export default function ExpertRegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <ExpertRegisterForm />
+    </Suspense>
   );
 }

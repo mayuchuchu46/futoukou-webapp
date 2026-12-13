@@ -51,13 +51,16 @@ async function SubmitGate() {
     return (
       <div className="card" style={{ gap: 10, alignItems: 'stretch' }}>
         <div style={{ fontSize: 14 }}>イベントの投稿には会員登録・ログインが必要です。</div>
-        <Link href="/account/login" className="btn-primary" style={{ textAlign: 'center' }}>
+        {/* 2026-12-13、「ログインした後に、このイベント登録ページの導線にいかないな」
+            との指摘を受けて、?next=でログイン後にこのページへ戻るようにした
+            （/account/login・/expert/loginはどちらもnextパラメータに対応済み）。 */}
+        <Link href="/account/login?next=/gakko/event/submit" className="btn-primary" style={{ textAlign: 'center' }}>
           会員としてログイン
         </Link>
-        <Link href="/expert/login" className="btn-secondary" style={{ textAlign: 'center' }}>
+        <Link href="/expert/login?next=/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center' }}>
           専門家・経験者としてログイン
         </Link>
-        <Link href="/senpai/register" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
+        <Link href="/senpai/register?next=/gakko/event/submit" className="muted" style={{ fontSize: 13, textAlign: 'center', textDecoration: 'underline' }}>
           先輩保護者（経験者）としてまだ登録していない方はこちら
         </Link>
       </div>
