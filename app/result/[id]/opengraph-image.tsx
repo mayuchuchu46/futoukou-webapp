@@ -41,29 +41,32 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const supabase = getSupabaseAdmin();
   const { data } = await supabase
     .from('consultations')
-    .select('category, question, one_liner, crisis_detected')
+    .select('category, question, answer, crisis_detected')
     .eq('id', id)
     .eq('hidden', false)
     .single();
 
   const catLabel = data ? CATS[data.category]?.label || CATS.other.label : '';
   const questionSource = data ? data.question.replace(/\s+/g, ' ').trim() : '';
-  const question = questionSource.length > 60 ? `${questionSource.slice(0, 60)}…` : questionSource;
+  const isCrisis = !!(data && data.crisis_detected);
 
-  // 一言要約（one_liner）がある相談は、Xのカードにもそれを使った格言カードを出す
-  // （2026-10-17追加。それまではこのOGP画像が常にカテゴリ＋質問文の表示で、
-  // 結果ページに追加したシェアカード画像（/quote-image、プレビュー・保存用）を
-  // Xの投稿画面が参照していなかったため、シェアしても一言カードが表示されない
-  // 問題があった。XはシェアするURL＝このOGP画像しか見ないため、ここ自体を
-  // one_liner対応にする必要があった）。crisis_detectedな回答にはone_linerを
-  // 生成していない（app/api/consult/route.ts）ため、ここでも自然に通常デザインになる。
-  const oneLiner = data && !data.crisis_detected ? data.one_liner : null;
+  // 2026-12-13追記：以前はここに一言要約（one_liner）を使った格言カードを出していたが、
+  // 「普通にシェアしたときは一言カードではなく、どうする先生の回答テキストが出る画像に
+  // したい」との指摘を受けて、回答本文の抜粋を表示する方式に戻した。一言カード自体は
+  // 専用の/result/[id]/hitokotoページ（2026-11-13追加）に切り出し済みなので、ここで
+  // one_linerを扱う必要はなくなっている。
+  // 希死念慮・自傷等の安全上書きが発動した相談（crisis_detected）は、回答本文を
+  // 画像にも出さない（結果ページ側のrobots: noindexと同じ安全上の配慮）。その場合は
+  // 従来どおり質問文だけを引用符で見せる。
+  const question = questionSource.length > (isCrisis ? 60 : 40) ? `${questionSource.slice(0, isCrisis ? 60 : 40)}…` : questionSource;
+  const answerSource = data && !isCrisis ? data.answer.replace(/\s+/g, ' ').trim() : '';
+  const answer = answerSource.length > 70 ? `${answerSource.slice(0, 70)}…` : answerSource;
 
   const logoData = await readFile(join(process.cwd(), 'public/assets/sensei_logo.png'), 'base64');
   const logoSrc = `data:image/png;base64,${logoData}`;
 
-  // フォントは実際に描画する文字だけに絞って取得する（ブランド名＋カテゴリ＋質問文または一言）。
-  const fontData = await loadGoogleFont(`どうする先生不登校編${catLabel}${question}${oneLiner || ''}`);
+  // フォントは実際に描画する文字だけに絞って取得する（ブランド名＋カテゴリ＋質問文＋回答抜粋）。
+  const fontData = await loadGoogleFont(`どうする先生不登校編${catLabel}${question}${answer}`);
 
   return new ImageResponse(
     (
@@ -83,7 +86,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           ...(fontData ? { fontFamily: 'M PLUS Rounded 1c' } : {}),
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           {catLabel && (
             <div
               style={{
@@ -97,19 +100,26 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                 borderRadius: 999,
               }}
             >
-              {oneLiner ? `${catLabel}の相談から` : `${catLabel}の相談`}
+              {`${catLabel}の相談から`}
+            </div>
+          )}
+          {!isCrisis && question && (
+            <div style={{ display: 'flex', fontSize: 28, fontWeight: 700, color: '#6B6B63' }}>
+              {`「${question}」`}
             </div>
           )}
           <div
             style={{
               display: 'flex',
-              fontSize: oneLiner ? 60 : 54,
-              fontWeight: oneLiner ? 800 : 700,
+              fontSize: isCrisis ? 54 : 46,
+              fontWeight: isCrisis ? 700 : 800,
               lineHeight: 1.5,
               color: '#2B2B28',
             }}
           >
-            {oneLiner || (question ? `「${question}」` : '不登校のご家庭に、次の一手を。')}
+            {isCrisis
+              ? (question ? `「${question}」` : '不登校のご家庭に、次の一手を。')
+              : (answer || '不登校のご家庭に、次の一手を。')}
           </div>
         </div>
 
