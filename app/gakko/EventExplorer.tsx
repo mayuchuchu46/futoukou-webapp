@@ -91,7 +91,7 @@ export default function EventExplorer({
           PcSidebar.tsx（.home-events-side）に同じものが既に出ているため、
           .home-events-mobileで重複を避けスマホのみに表示する。 */}
       <div className="home-events-mobile">
-        <EventsCalendarTeaser hideViewAllLink />
+        <EventsCalendarTeaser hideViewAllLink hideSubmitLink />
       </div>
 
       {/* 2026-12-13、「このボタンはもっと最初にもいれたほうがいい？」との指摘を

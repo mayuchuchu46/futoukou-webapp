@@ -24,7 +24,8 @@ function toDateKey(y: number, m: number, d: number): string {
 
 export default function EventsCalendarTeaser({
   hideViewAllLink = false,
-}: { hideViewAllLink?: boolean } = {}) {
+  hideSubmitLink = false,
+}: { hideViewAllLink?: boolean; hideSubmitLink?: boolean } = {}) {
   const todayJst = todayJstDateString();
   const current = getCurrentEvents(todayJst);
   const dated = current.filter((e) => e.eventDate);
@@ -204,6 +205,18 @@ export default function EventsCalendarTeaser({
           </div>
         )}
       </div>
+
+      {/* 2026-12-13、「トップにも出したいボタン」との指摘を受けて追加。このカレンダーは
+          TOPページ（app/HomeClient.tsx）・PC版サイドバー（components/PcSidebar.tsx）・
+          イベント一覧ページ（app/gakko/EventExplorer.tsx）の3箇所から呼ばれており、
+          ここに置くことで前の2箇所にも自然に投稿ボタンが表示される。イベント一覧
+          ページ側は既に専用の投稿ボタンを冒頭・末尾に置いているため、重複しないよう
+          hideSubmitLinkで非表示にする。 */}
+      {!hideSubmitLink && (
+        <Link href="/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center', width: '100%' }}>
+          イベント・セミナーを投稿する
+        </Link>
+      )}
     </div>
   );
 }
