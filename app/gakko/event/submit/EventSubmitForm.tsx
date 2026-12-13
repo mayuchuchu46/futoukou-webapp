@@ -26,6 +26,30 @@ const ROLE_OPTIONS: { value: SubmitterRole; label: string }[] = [
   { value: 'general', label: '一般の立場として' },
 ];
 
+// 2026-12-13、「できるだけ簡易化したい」との指摘を受け、「開催日時の表示用テキスト」
+// 「参加費の表示用テキスト」を必須の自由記述欄から任意の補足欄に変更し、未入力の
+// 場合はここで機械的に組み立てる（時刻等の細かい情報は失われるが、正確な情報のみ
+// から組み立てるため「適当な推測はなし」の方針には反しない）。
+function formatDateWithWeekday(dateStr: string): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const weekday = ['日', '月', '火', '水', '木', '金', '土'][date.getUTCDay()];
+  return `${y}年${m}月${d}日(${weekday})`;
+}
+
+function buildEventDateLabel(format: Format, eventDate: string, manualLabel: string): string {
+  if (manualLabel.trim()) return manualLabel.trim();
+  if (format === 'ondemand') return '配信期間については申込・詳細ページをご確認ください';
+  if (eventDate) return formatDateWithWeekday(eventDate);
+  return '';
+}
+
+function buildFeeLabel(fee: string, manualLabel: string): string {
+  if (manualLabel.trim()) return manualLabel.trim();
+  const n = Number(fee) || 0;
+  return n === 0 ? '無料' : `${n.toLocaleString()}円`;
+}
+
 export default function EventSubmitForm({
   defaultRole,
   loggedInAsLabel,
@@ -39,13 +63,15 @@ export default function EventSubmitForm({
   const [title, setTitle] = useState('');
   const [organizer, setOrganizer] = useState('');
   const [target, setTarget] = useState<Target>('parent');
-  const [format, setFormat] = useState<Format>('venue');
+  // 2026-12-13、「できるだけ簡易化したい」との指摘を受け、デフォルトを
+  // オンライン開催にした（会場開催を選んだ場合のみ都道府県の入力が必要になる）。
+  const [format, setFormat] = useState<Format>('online');
   const [prefecture, setPrefecture] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [eventDateLabel, setEventDateLabel] = useState('');
   const [applicationDeadline, setApplicationDeadline] = useState('');
   const [fee, setFee] = useState('0');
-  const [feeLabel, setFeeLabel] = useState('無料');
+  const [feeLabel, setFeeLabel] = useState('');
   const [description, setDescription] = useState('');
   const [url, setUrl] = useState('');
   const [submitterRole, setSubmitterRole] = useState<SubmitterRole>(defaultRole);
@@ -169,12 +195,17 @@ export default function EventSubmitForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
-    if (!title.trim() || !organizer.trim() || !eventDateLabel.trim() || !feeLabel.trim() || !description.trim() || !url.trim()) {
+    if (!title.trim() || !organizer.trim() || !description.trim() || !url.trim()) {
       setError('必須項目（＊）をすべて入力してください');
       return;
     }
     if (format === 'venue' && !prefecture) {
       setError('会場開催の場合は都道府県を選択してください');
+      return;
+    }
+    const finalEventDateLabel = buildEventDateLabel(format, eventDate, eventDateLabel);
+    if (!finalEventDateLabel) {
+      setError('開催日を選択するか、開催日時を入力してください');
       return;
     }
     setSubmitting(true);
@@ -188,10 +219,10 @@ export default function EventSubmitForm({
         format,
         prefecture: format === 'venue' ? prefecture : null,
         event_date: format === 'ondemand' ? null : eventDate || null,
-        event_date_label: eventDateLabel.trim(),
+        event_date_label: finalEventDateLabel,
         application_deadline: applicationDeadline || null,
         fee: Number(fee) || 0,
-        fee_label: feeLabel.trim(),
+        fee_label: buildFeeLabel(fee, feeLabel),
         description: description.trim(),
         url: url.trim(),
         submitter_role: submitterRole,
@@ -328,11 +359,14 @@ export default function EventSubmitForm({
       )}
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <span style={{ fontSize: 13, fontWeight: 700 }}>開催日時の表示用テキスト＊</span>
+        <span style={{ fontSize: 13, fontWeight: 700 }}>時間帯など補足（任意）</span>
+        <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+          未入力の場合、上の「開催日」からの自動表示（例：2027年3月15日(土)）になります。「13:30〜16:00」等の時間を載せたい場合にご記入ください。
+        </span>
         <input
           value={eventDateLabel}
           onChange={(e) => setEventDateLabel(e.target.value)}
-          placeholder="例：2027年3月15日(土) 13:30〜16:00　／　配信期間：〜2027年3月末"
+          placeholder="例：2027年3月15日(土) 13:30〜16:00"
         />
       </label>
 
@@ -347,8 +381,11 @@ export default function EventSubmitForm({
       </label>
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <span style={{ fontSize: 13, fontWeight: 700 }}>参加費の表示用テキスト＊</span>
-        <input value={feeLabel} onChange={(e) => setFeeLabel(e.target.value)} placeholder="例：無料／5,500円（税込）" />
+        <span style={{ fontSize: 13, fontWeight: 700 }}>参加費の表示テキスト補足（任意）</span>
+        <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+          未入力の場合、上の金額からの自動表示（例：5,500円）になります。「（税込）」等を載せたい場合にご記入ください。
+        </span>
+        <input value={feeLabel} onChange={(e) => setFeeLabel(e.target.value)} placeholder="例：5,500円（税込）" />
       </label>
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
