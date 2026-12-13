@@ -33,6 +33,7 @@ type EventSubmissionRow = {
   description: string;
   url: string;
   submitter_role: SubmitterRole;
+  photo_url: string | null;
 };
 
 function toFutokoEvent(row: EventSubmissionRow): FutokoEvent {
@@ -53,6 +54,7 @@ function toFutokoEvent(row: EventSubmissionRow): FutokoEvent {
     description: row.description,
     url: row.url,
     sourceLabel: `${submitterRoleLabel(row.submitter_role)}による投稿`,
+    photoUrl: row.photo_url,
   };
 }
 
@@ -63,7 +65,7 @@ export async function getApprovedEventSubmissions(todayJst: string): Promise<Fut
   const { data } = await supabase
     .from('event_submissions')
     .select(
-      'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role'
+      'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role, photo_url'
     )
     .eq('status', 'approved')
     .order('created_at', { ascending: false });
@@ -80,7 +82,7 @@ export async function getApprovedEventSubmissionById(id: string): Promise<Futoko
   const { data } = await supabase
     .from('event_submissions')
     .select(
-      'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role'
+      'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role, photo_url'
     )
     .eq('id', rawId)
     .eq('status', 'approved')

@@ -5,6 +5,7 @@ import { getCurrentMember } from '@/lib/memberAuth';
 import type { SubmitterRole } from '@/lib/eventSubmissions';
 import { notifyAdmin } from '@/lib/adminNotify';
 import { SITE_URL } from '@/lib/site';
+import { MAX_EVENT_PHOTO_BYTES, isAllowedEventPhotoType, uploadEventPhoto } from '@/lib/eventPhoto';
 
 // イベント投稿フォーム（/gakko/event/submit）の送信先。ログイン済みの専門家・経験者
 // （experts）または一般会員（members）のみ投稿できる（未ログインは拒否）。送信しても
@@ -70,12 +71,34 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '申込・詳細URLの形式が正しくありません' }, { status: 400 });
   }
 
+  // チラシ画像（任意、2026-12-13追加）。lib/facilityPhoto.tsと同じ考え方で
+  // submissionIdごとにパスを固定するため、先にidを発行してからアップロードする。
+  const photoBase64 = body.photo_base64;
+  const photoMediaType = body.photo_media_type;
+  let photoUrl: string | null = null;
+  const id = crypto.randomUUID();
+  if (typeof photoBase64 === 'string' && photoBase64.trim()) {
+    if (typeof photoMediaType !== 'string' || !isAllowedEventPhotoType(photoMediaType)) {
+      return NextResponse.json({ error: '対応していない画像形式です（jpeg/png/webpのみ）' }, { status: 400 });
+    }
+    if (photoBase64.length > (MAX_EVENT_PHOTO_BYTES * 4) / 3) {
+      return NextResponse.json({ error: '画像サイズが大きすぎます（5MB以内にしてください）' }, { status: 400 });
+    }
+    try {
+      photoUrl = await uploadEventPhoto(id, photoBase64, photoMediaType);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'アップロードに失敗しました';
+      return NextResponse.json({ error: '画像のアップロードに失敗しました: ' + message }, { status: 500 });
+    }
+  }
+
   const submitterName = expert
     ? expert.display_name || expert.name
     : member?.name || member?.email || '';
 
   const supabase = getSupabaseAdmin();
   const { error } = await supabase.from('event_submissions').insert({
+    id,
     title,
     organizer,
     target,
@@ -88,6 +111,7 @@ export async function POST(req: NextRequest) {
     fee_label: feeLabel,
     description,
     url,
+    photo_url: photoUrl,
     submitter_expert_id: expert?.id || null,
     submitter_member_id: !expert ? member?.id || null : null,
     submitter_role: submitterRole,

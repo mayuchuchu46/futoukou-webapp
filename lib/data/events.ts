@@ -39,6 +39,9 @@ export type FutokoEvent = {
   url: string;
   sourceLabel: string; // 出典（裏取り用）
   note?: string;
+  // チラシ画像（会員投稿イベントのみ。2026-12-13追加）。静的データ（手動収集分）は
+  // 第三者制作のチラシ・バナー画像を無断で使わない方針のため、常にundefined。
+  photoUrl?: string | null;
 };
 
 export const EVENTS: FutokoEvent[] = [

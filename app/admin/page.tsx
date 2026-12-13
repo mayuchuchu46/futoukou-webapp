@@ -196,7 +196,7 @@ async function AdminPageContent() {
     supabase
       .from('event_submissions')
       .select(
-        'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, submitter_role, submitter_name, submitter_contact, created_at'
+        'id, title, organizer, target, format, prefecture, event_date, event_date_label, application_deadline, fee, fee_label, description, url, photo_url, submitter_role, submitter_name, submitter_contact, created_at'
       )
       .eq('status', 'pending')
       .order('created_at', { ascending: true }),

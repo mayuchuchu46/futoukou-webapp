@@ -1336,6 +1336,7 @@ create table if not exists event_submissions (
   fee_label text not null,
   description text not null,
   url text not null,
+  photo_url text, -- チラシ画像（任意、lib/eventPhoto.ts参照）
 
   -- 投稿者情報（運営の確認・連絡用。既存のexperts／membersアカウントでログインした
   -- 人だけが投稿できるため、どちらか一方のIDが入る）
@@ -1357,3 +1358,10 @@ create table if not exists event_submissions (
 );
 create index if not exists event_submissions_status_idx on event_submissions (status);
 alter table event_submissions enable row level security;
+
+-- イベント投稿にチラシ画像を添付できるようにする変更（2026-12-13追加）。
+-- 既存DBでは次を実行してください。
+-- alter table event_submissions add column if not exists photo_url text;
+insert into storage.buckets (id, name, public)
+values ('event-photos', 'event-photos', true)
+on conflict (id) do nothing;

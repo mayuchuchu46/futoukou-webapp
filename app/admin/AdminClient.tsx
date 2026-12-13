@@ -330,6 +330,7 @@ type PendingEventSubmission = {
   fee_label: string;
   description: string;
   url: string;
+  photo_url: string | null;
   submitter_role: 'professional' | 'experienced' | 'general';
   submitter_name: string;
   submitter_contact: string | null;
@@ -845,6 +846,10 @@ export default function AdminClient({
                   {e.prefecture ? `・会場：${e.prefecture}` : ''}
                 </div>
                 <div style={{ fontSize: 13 }}>{e.description}</div>
+                {e.photo_url && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={e.photo_url} alt="投稿されたチラシ画像" style={{ maxWidth: 240, borderRadius: 8, display: 'block' }} />
+                )}
                 <div className="muted" style={{ fontSize: 12 }}>
                   投稿者：{e.submitter_name}（{EVENT_SUBMITTER_ROLE_LABEL[e.submitter_role]}）
                   {e.submitter_contact ? `（連絡先：${e.submitter_contact}）` : ''}

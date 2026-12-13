@@ -203,6 +203,15 @@ export default async function EventDetailPage({
           <h1 className="pagetitle" style={{ marginBottom: 4 }}>{event.title}</h1>
           <div className="muted" style={{ fontSize: 12 }}>{event.organizer}</div>
 
+          {event.photoUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={event.photoUrl}
+              alt={`${event.title}のチラシ画像`}
+              style={{ width: '100%', maxWidth: 480, borderRadius: 12, display: 'block' }}
+            />
+          )}
+
           {!current && (
             <div className="card" style={{ alignItems: 'flex-start', gap: 4, background: 'var(--clay-bg)', border: 'none' }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--clay-text)' }}>

@@ -88,6 +88,35 @@ export default function EventSubmitForm({
   const [autofillError, setAutofillError] = useState('');
   const [autofillNotice, setAutofillNotice] = useState('');
 
+  // チラシ画像の添付（2026-12-13追加、「画像も添付できるといいよね」との指摘を
+  // 受けて追加）。自動入力でアップロードした画像はそのままイベント詳細ページの
+  // 掲載用画像としても使う（二度アップロードさせない）。URLからの自動入力を使った
+  // 場合や、自動入力を使わない場合のために、ここでも個別にアップロードできるようにする。
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState('');
+
+  function setPhoto(file: File | null) {
+    setPhotoError('');
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    if (!file) {
+      setPhotoFile(null);
+      setPhotoPreviewUrl(null);
+      return;
+    }
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      setPhotoError('対応していない画像形式です（jpeg/png/webpのみ）');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError('画像サイズが大きすぎます（5MB以内にしてください）');
+      return;
+    }
+    setPhotoFile(file);
+    setPhotoPreviewUrl(URL.createObjectURL(file));
+  }
+
   function applyExtracted(extracted: {
     title: string | null;
     organizer: string | null;
@@ -172,6 +201,9 @@ export default function EventSubmitForm({
     setAutofillBusy(true);
     setAutofillError('');
     setAutofillNotice('');
+    // アップロードした画像は、イベント詳細ページに掲載するチラシ画像としても使う
+    // （同じ画像を二度アップロードさせないため）。
+    setPhoto(file);
     try {
       const base64 = await fileToBase64(file);
       const res = await fetch('/api/events/extract', {
@@ -209,6 +241,7 @@ export default function EventSubmitForm({
       return;
     }
     setSubmitting(true);
+    const photoBase64 = photoFile ? await fileToBase64(photoFile) : null;
     const res = await fetch('/api/events/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -227,6 +260,8 @@ export default function EventSubmitForm({
         url: url.trim(),
         submitter_role: submitterRole,
         submitter_contact: submitterContact.trim() || null,
+        photo_base64: photoBase64,
+        photo_media_type: photoFile?.type || null,
       }),
     });
     setSubmitting(false);
@@ -401,6 +436,31 @@ export default function EventSubmitForm({
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <span style={{ fontSize: 13, fontWeight: 700 }}>申込・詳細ページURL＊</span>
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." />
+      </label>
+
+      <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span style={{ fontSize: 13, fontWeight: 700 }}>チラシ画像（任意、jpeg/png/webp、5MBまで）</span>
+        <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+          添付すると、イベント詳細ページに画像が掲載されます。上の自動入力で画像をアップロードした場合は、その画像がすでにここに設定されています。
+        </span>
+        {photoPreviewUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photoPreviewUrl} alt="チラシ画像プレビュー" style={{ maxWidth: 240, borderRadius: 8, display: 'block' }} />
+        )}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => {
+            setPhoto(e.target.files?.[0] || null);
+            e.target.value = '';
+          }}
+        />
+        {photoFile && (
+          <button type="button" className="muted" style={{ fontSize: 12, textAlign: 'left', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => setPhoto(null)}>
+            画像を取り消す
+          </button>
+        )}
+        {photoError && <div style={{ color: '#C0392B', fontSize: 13 }}>{photoError}</div>}
       </label>
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
