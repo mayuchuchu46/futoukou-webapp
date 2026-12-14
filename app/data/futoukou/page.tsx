@@ -47,6 +47,7 @@ import {
   FUTOUKOU_ABSENCE_DAYS_BY_LEVEL_R6,
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
+  FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -869,6 +870,30 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/hogoshasodan" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：不登校児童生徒を含めたキャリア教育の推進【新規】予算（2026-12-15追加）。
+              'gaisanyousei'・'autorichshien'・'hogoshasodan'と同じ資料内の別の個別事業で、
+              前年度実績のない完全新規事業にしぼったカード（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>来年度、新規で「不登校の子のキャリア教育」に1億円要求</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              令和9年度概算要求には、前年度までの実績がない新規事業「不登校児童生徒を含めたキャリア教育の推進」が盛り込まれ、{FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.budgetOku}億円が計上されています。同じ「教育支援センターの機能強化」のくくりでは、アウトリーチ支援体制の強化（{FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms[1].budgetOku}億円）・保護者への相談支援体制強化（{FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms[2].budgetOku}億円）と並ぶ事業として要求されています。
+            </div>
+            <NewsStatsChart
+              stats={FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms.map((p) => ({
+                label: p.label,
+                value: p.budgetOku,
+                unit: '億円',
+              }))}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/kyaria" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

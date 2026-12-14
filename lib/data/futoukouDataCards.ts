@@ -53,6 +53,7 @@ import {
   FUTOUKOU_BUDGET_OUTREACH_R9,
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
+  FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -988,6 +989,29 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.comparisonYear.budgetOku, unit: '億円' },
         { label: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.label, value: FUTOUKOU_BUDGET_PARENT_SUPPORT_R9.requestYear.budgetOku, unit: '億円' },
       ],
+    },
+  },
+  {
+    // 2026-12-15追加。'gaisanyousei'（予算総額）・'autorichshien'（アウトリーチ
+    // 支援強化）・'hogoshasodan'（保護者への相談支援）と同じ出典PDF内の、まだ
+    // カード化していない個別事業。他の3件と異なり前年度実績がない完全新規事業
+    // という、本サイトでまだ扱っていない角度（出典・相互確認の経緯は
+    // futoukouStats.tsのコメント参照）。
+    slug: 'kyaria',
+    addedAt: '2026-12-15',
+    title: '来年度、新規で「不登校の子のキャリア教育」に1億円要求',
+    headlineValue: `${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.budgetOku}億円`,
+    headlineLabel: `不登校児童生徒を含めたキャリア教育の推進【新規】予算（${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.label}）`,
+    description: `文部科学省の不登校対策（COCOLOプラン関連）予算の令和9年度概算要求には、「不登校児童生徒を含めたキャリア教育の推進」という新規事業が盛り込まれ、${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.budgetOku}億円が計上されています。これまでの既存事業（アウトリーチ支援体制の強化、保護者への相談支援体制強化など）とは異なり、前年度までの実績がない完全新規の事業です。同じ「教育支援センターの機能強化」のくくりの中では、アウトリーチ支援体制の強化（${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms[1].budgetOku}億円）、保護者への相談支援体制強化（${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms[2].budgetOku}億円）と並ぶ事業として要求されており、不登校の子どもへの支援が「学校に戻すこと」だけでなく、その先の進路選びまで視野に入れた形で広がっていることがうかがえます。${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.budgetOku}億円はあくまで${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.label}であり、今後の予算編成・国会審議を経て変動する可能性がある未確定の金額です。`,
+    tweetText: `不登校対策予算の来年度概算要求に、新規事業「不登校児童生徒を含めたキャリア教育の推進」${FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.requestYear.budgetOku}億円が登場。学校に戻ることだけでなく、その先の進路選びまで支援の視野が広がっています（まだ未確定）。`,
+    chart: {
+      type: 'bars',
+      caption: '「教育支援センターの機能強化」に関わる令和9年度概算要求の個別事業（未確定）。',
+      stats: FUTOUKOU_BUDGET_CAREER_EDUCATION_R9.relatedPrograms.map((p) => ({
+        label: p.label,
+        value: p.budgetOku,
+        unit: '億円',
+      })),
     },
   },
 ];
