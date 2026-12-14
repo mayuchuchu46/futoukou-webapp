@@ -270,6 +270,26 @@ export const EVENTS: FutokoEvent[] = [
     note: '申込は電話のみ（グリーンパレス教育相談室 03-5662-7204）。申込期間は2027年1月18日〜2月18日。',
   },
 
+  {
+    id: 'kawasaki-hogosha-koenkai-2027-01-30',
+    title: '不登校の理解を深める 保護者のための講演会・懇談会',
+    organizer: '川崎市教育委員会事務局学校教育部支援教育課',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '神奈川県',
+    eventDate: '2027-01-30',
+    eventDateLabel: '2027年1月30日(土) 13:30〜16:15（受付13:00〜）',
+    applicationDeadline: '2027-01-27',
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      '学校に行きづらいお子さんの保護者が対象。第1部講演会・第2部懇談会（希望者のみ）の2部構成で、「ひきこもり親の会ネットワーク・川崎不登校」の協力により企画・運営。ゆうゆう広場たかつ（川崎市高津区溝口4-19-2）にて。',
+    url: 'https://www.city.kawasaki.jp/880/page/0000190999.html',
+    sourceLabel: '川崎市教育委員会報道発表資料（2026-11-25付）',
+    sourceUrl: 'https://www.city.kawasaki.jp/templates/prs/880/0000191873.html',
+    note: '申込受付：2026年12月15日(火)正午〜2027年1月27日(水)正午、イベントページのオンラインフォームより。定員100名（先着順、定員次第受付終了）。お子さん連れ参加可（保育なし）。',
+  },
+
   // ── 専門職・支援者向け ──────────────────────────
   {
     id: 'shinri-office-k-3step',
