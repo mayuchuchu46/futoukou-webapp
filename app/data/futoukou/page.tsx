@@ -48,6 +48,7 @@ import {
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
+  FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -749,6 +750,26 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/scssw" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-16追加。相談を担う「人」の配置（'scssw'カード）とは別に、
+              GIGAスクール構想の１人１台端末を使って心身の不調を早期に把握する
+              ICT面の取組を見せるカード（出典・検証経緯はlib/data/futoukouStats.ts
+              のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>1人1台端末で「心の健康観察」（{FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.label}）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              GIGAスクール構想の１人１台端末などを使って児童生徒の心身の状況を把握する取組を行っている学校は、{FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.label}時点で小学校{FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent}%・中学校{FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent}%。日々の気分や体調の変化を端末で記録し、不調のサインを早期に見つける不登校の未然防止策の一つです。不登校児童生徒に限った統計ではなく、全児童生徒を対象とした取組の実施率です。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '小学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent, unit: '%' },
+                { label: '中学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/kokorokansatsu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

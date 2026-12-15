@@ -54,6 +54,7 @@ import {
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
+  FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1012,6 +1013,27 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         value: p.budgetOku,
         unit: '億円',
       })),
+    },
+  },
+  {
+    // 2026-12-16追加。'gaisanyousei'・'autorichshien'・'hogoshasodan'・'kyaria'
+    // （いずれも令和9年度概算要求の個別予算事業）とは異なる角度として、GIGAスクール
+    // 構想の１人１台端末を使って児童生徒の心身の不調を早期に把握する取組の導入率を
+    // 見せるカード（出典・検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'kokorokansatsu',
+    addedAt: '2026-12-16',
+    title: '1人1台端末で心の健康観察、中学校は60%に',
+    headlineValue: `${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent}%`,
+    headlineLabel: `１人１台端末等を使って児童生徒の心身の状況を把握している中学校の割合（${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.label}）`,
+    description: `文部科学省のCOCOLOプラン（不登校対策）の進捗資料によると、${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.label}時点で、GIGAスクール構想の１人１台端末などを使って児童生徒の心身の状況を把握する取組を行っている学校は、小学校${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent}%・中学校${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent}%。端末のアンケート機能などで日々の気分や体調の変化を記録し、不調のサインを早期に見つけて声かけにつなげる取組で、不登校の未然防止策の一つとして位置づけられています。この数値は不登校児童生徒に限った統計ではなく、全児童生徒を対象とした取組の実施率です。`,
+    tweetText: `GIGAスクール端末を使って児童生徒の心身の状況を把握する取組、${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.label}は小学校${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent}%・中学校${FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent}%で実施（文部科学省・COCOLOプラン進捗資料）。不登校の未然防止策の一つです。`,
+    chart: {
+      type: 'bars',
+      caption: '１人１台端末等を使って児童生徒の心身の状況を把握している学校の割合。',
+      stats: [
+        { label: '小学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent, unit: '%' },
+        { label: '中学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent, unit: '%' },
+      ],
     },
   },
 ];
