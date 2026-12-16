@@ -55,6 +55,7 @@ import {
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
+  FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1033,6 +1034,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       stats: [
         { label: '小学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.elementaryPercent, unit: '%' },
         { label: '中学校', value: FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8.juniorHighPercent, unit: '%' },
+      ],
+    },
+  },
+  {
+    // 2026-12-17追加。'kounaishien'カード（令和6・7年度の設置率%）の続き。
+    // 'kokorokansatsu'カードと同一出典のCOCOLOプラン進捗資料に、令和8年度時点の
+    // 設置校数（実数のみ、%表記なし）が新たに記載されていたため追加した（出典・
+    // 検証経緯はfutoukouStats.tsのコメント参照）。
+    slug: 'kounaishienzou',
+    addedAt: '2026-12-17',
+    title: '「校内の居場所」、1年でさらに1,663校増加',
+    headlineValue: `${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools.toLocaleString()}校`,
+    headlineLabel: `「校内教育支援センター」の設置校数（小中学校合計、${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.label}）`,
+    description: `不登校（傾向）の児童生徒が校内で落ち着いて過ごせる場所「校内教育支援センター」の設置校数は、${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.label}の${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools.toLocaleString()}校から、${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.label}には${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools.toLocaleString()}校（小学校${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.elementarySchools.toLocaleString()}校・中学校${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.juniorHighSchools.toLocaleString()}校）まで増え、1年で${(FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools - FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools).toLocaleString()}校（約${(((FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools - FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools) / FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools) * 100).toFixed(1)}%）増加しました。この最新値は設置率（%）ではなく実際の設置校数で示されています。`,
+    tweetText: `不登校の子が校内で落ち着いて過ごせる「校内教育支援センター」、設置校数は${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.label}に${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools.toLocaleString()}校（小学校${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.elementarySchools.toLocaleString()}・中学校${FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.juniorHighSchools.toLocaleString()}）。1年で約${(((FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools - FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools) / FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools) * 100).toFixed(1)}%増えました（文部科学省）。`,
+    chart: {
+      type: 'trend',
+      unit: '校',
+      data: [
+        { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.schools },
+        { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools },
+        { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools },
       ],
     },
   },

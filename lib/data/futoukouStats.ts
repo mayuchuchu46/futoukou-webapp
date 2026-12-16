@@ -1610,6 +1610,43 @@ export const FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8 = {
   url: 'https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_07.pdf',
 } as const;
 
+// ---- 「校内教育支援センター」設置校数の推移（R6→R7→R8、小中学校合計） ----
+// 2026-12-17追加。既存の'kounaishien'カード（FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE、
+// 令和6・7年度の設置率%・設置校数）に続く最新時点のデータ。'kokorokansatsu'カードと
+// 同じ出典資料に、令和8年度時点の校内教育支援センター設置校数（実数のみ、%表記なし）
+// が新たに記載されていたため追加した。
+//
+// 出典：文部科学省「COCOLOプランの進捗状況（令和８年12月）」参考資料３
+// https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_07.pdf
+// （'kokorokansatsu'カードのFUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8と同一PDF）
+//
+// 相互確認済み：このPDFを2回、別々のプロンプト・別々のエージェントで独立して
+// 読み取らせ、どちらも「◆ 設置している学校数 R8:小学校10,121校、中学校7,416校」
+// （項目名「02 校内教育支援センターの設置促進」）が完全に一致することを確認した。
+// この資料には設置率（%）の記載はなく、実数（校数）のみが記載されている。
+//
+// R6・R7の数値はFUTOUKOU_SCHOOL_SUPPORT_CENTER_RATEの既存値（相互確認済み）を
+// そのまま再利用し、新たな読み取りは行っていない。
+//
+// 増加数・増加率の計算（2026-11-10インシデントの再発防止のため計算式を明記）：
+//   R8合計 = 10,121（小学校） + 7,416（中学校） = 17,537校
+//   R7→R8の増加数 = 17,537 − 15,874 = 1,663校
+//   R7→R8の増加率 = 1,663 ÷ 15,874 × 100 ＝ 約10.5%（四捨五入）
+// この増加率はnpm run verify:futoukouの出力で最終確認する。
+export const FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND = {
+  r6: { year: 'R6', label: '令和6年度', schools: 12712 },
+  r7: { year: 'R7', label: '令和7年度（令和7年6月現在）', schools: 15874 },
+  r8: {
+    year: 'R8',
+    label: '令和8年度',
+    schools: 17537,
+    elementarySchools: 10121,
+    juniorHighSchools: 7416,
+  },
+  source: '文部科学省「COCOLOプランの進捗状況（令和８年12月）」参考資料３',
+  url: 'https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_07.pdf',
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',

@@ -23,6 +23,7 @@ import {
   FUTOUKOU_HIGH_SCHOOL_OUTCOME,
   FUTOUKOU_SUPPORT_INSTITUTION_ATTENDANCE,
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE,
+  FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND,
   FUTOUKOU_TAYOUKA_GAKKOU,
   FUTOUKOU_EXPERIENCE_SURVEY_NO_CONSULT,
   FUTOUKOU_ABSENCE_START_TIMING,
@@ -709,6 +710,29 @@ export default function FutoukouDataPage() {
             />
             <Link href="/data/futoukou/kounaishien" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-17追加。上の「校内教育支援センター」設置率カード（'kounaishien'、
+              令和6・7年度の%）に続く最新時点のデータ。'kokorokansatsu'カードと同一の
+              COCOLOプラン進捗資料に、令和8年度時点の設置校数（実数のみ、%表記なし）が
+              新たに記載されていたため追加した（出典・検証経緯はlib/data/futoukouStats.ts
+              のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>「校内の居場所」、設置校数はさらに増加</div>
+            <YearTrendChart
+              data={[
+                { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.schools },
+                { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools },
+                { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools },
+              ]}
+              unit="校"
+            />
+            <div className="qtext" style={{ fontSize: 13 }}>
+              「校内教育支援センター」の設置校数（実数）は、{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.label}の{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools.toLocaleString()}校から、{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.label}には{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools.toLocaleString()}校（小学校{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.elementarySchools.toLocaleString()}校・中学校{FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.juniorHighSchools.toLocaleString()}校）まで増えました。この最新値は文科省資料に設置率（%）の記載がなく、実数のみで示されています。
+            </div>
+            <Link href="/data/futoukou/kounaishienzou" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
             </Link>
           </div>
 
