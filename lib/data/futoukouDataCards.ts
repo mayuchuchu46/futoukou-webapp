@@ -56,6 +56,7 @@ import {
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND,
+  FUTOUKOU_SC_SSW_CASES,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1056,6 +1057,40 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r6.schools },
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r7.schools },
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND.r8.schools },
+      ],
+    },
+  },
+  {
+    // 2026-12-18追加。'scssw'カード（FUTOUKOU_SC_SSW_DEPLOYMENT、令和6年度のSC・SSW
+    // 配置率%）とは異なる角度として、SC・SSWが実際に対応した件数の経年推移（令和5→7年度）
+    // を見せるカード。特に「継続して支援が必要な児童生徒」へのSSW対応件数が2年で33%増と、
+    // SCの対応件数（4.3%増）より大きく伸びている点を主役にする（出典・相互確認・計算式は
+    // futoukouStats.tsのコメント参照）。
+    slug: 'sswzouka',
+    addedAt: '2026-12-18',
+    title: 'SSWの「継続支援」対応件数、2年で33%増加',
+    headlineValue: `${(
+      ((FUTOUKOU_SC_SSW_CASES.ssw.r7 - FUTOUKOU_SC_SSW_CASES.ssw.r5) / FUTOUKOU_SC_SSW_CASES.ssw.r5) *
+      100
+    ).toFixed(1)}%`,
+    headlineLabel: `SSW（スクールソーシャルワーカー）の継続支援対象児童生徒への対応件数の増加率（令和5→7年度、速報値）`,
+    description: `文部科学省のCOCOLOプラン進捗資料によると、SSW（スクールソーシャルワーカー）が「継続して支援が必要な児童生徒」に対応した件数は、令和5年度の${FUTOUKOU_SC_SSW_CASES.ssw.r5.toLocaleString()}件から令和7年度（速報値）には${FUTOUKOU_SC_SSW_CASES.ssw.r7.toLocaleString()}件へと、約${(
+      ((FUTOUKOU_SC_SSW_CASES.ssw.r7 - FUTOUKOU_SC_SSW_CASES.ssw.r5) / FUTOUKOU_SC_SSW_CASES.ssw.r5) *
+      100
+    ).toFixed(1)}%増加しました。同じ資料ではSC（スクールカウンセラー）の相談対応件数も${FUTOUKOU_SC_SSW_CASES.sc.r5.toLocaleString()}件から${FUTOUKOU_SC_SSW_CASES.sc.r7.toLocaleString()}件へと増えていますが、増加率は約${(
+      ((FUTOUKOU_SC_SSW_CASES.sc.r7 - FUTOUKOU_SC_SSW_CASES.sc.r5) / FUTOUKOU_SC_SSW_CASES.sc.r5) *
+      100
+    ).toFixed(1)}%にとどまり、SSWによる継続的な支援対応の伸びの大きさが目立ちます。SC・SSWの対応件数は不登校児童生徒に限った件数ではなく学校教育全体における対応件数であり、令和7年度の数値はいずれも速報値（未確定）です。`,
+    tweetText: `SSW（スクールソーシャルワーカー）が「継続して支援が必要な児童生徒」に対応した件数、令和5年度${FUTOUKOU_SC_SSW_CASES.ssw.r5.toLocaleString()}件→令和7年度${FUTOUKOU_SC_SSW_CASES.ssw.r7.toLocaleString()}件（速報値）と2年で約${(
+      ((FUTOUKOU_SC_SSW_CASES.ssw.r7 - FUTOUKOU_SC_SSW_CASES.ssw.r5) / FUTOUKOU_SC_SSW_CASES.ssw.r5) *
+      100
+    ).toFixed(1)}%増（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: 'SSW（スクールソーシャルワーカー）の継続支援対象児童生徒への対応件数の推移（速報値）。',
+      stats: [
+        { label: '令和5年度', value: FUTOUKOU_SC_SSW_CASES.ssw.r5, unit: '件' },
+        { label: '令和7年度', value: FUTOUKOU_SC_SSW_CASES.ssw.r7, unit: '件' },
       ],
     },
   },

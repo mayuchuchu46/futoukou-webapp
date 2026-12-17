@@ -50,6 +50,7 @@ import {
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
+  FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -794,6 +795,25 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/kokorokansatsu" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-18追加。'scssw'カード（配置率%）とは別に、SC・SSWが実際に
+              対応した件数の経年推移を見せるカード。特にSSWの「継続支援」対応件数の
+              伸びが目立つ（出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>SSWの「継続支援」対応件数、2年で33%増加</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              SSW（スクールソーシャルワーカー）が「継続して支援が必要な児童生徒」に対応した件数は、令和5年度の{FUTOUKOU_SC_SSW_CASES.ssw.r5.toLocaleString()}件から令和7年度（速報値）には{FUTOUKOU_SC_SSW_CASES.ssw.r7.toLocaleString()}件へ増加。同じ資料のSC（スクールカウンセラー）相談対応件数（{FUTOUKOU_SC_SSW_CASES.sc.r5.toLocaleString()}件→{FUTOUKOU_SC_SSW_CASES.sc.r7.toLocaleString()}件）より伸びが大きくなっています。不登校児童生徒に限った件数ではなく学校教育全体における対応件数で、令和7年度は速報値（未確定）です。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: 'SSW(R5)', value: FUTOUKOU_SC_SSW_CASES.ssw.r5, unit: '件' },
+                { label: 'SSW(R7)', value: FUTOUKOU_SC_SSW_CASES.ssw.r7, unit: '件' },
+              ]}
+            />
+            <Link href="/data/futoukou/sswzouka" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
