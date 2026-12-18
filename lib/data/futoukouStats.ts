@@ -1689,6 +1689,47 @@ export const FUTOUKOU_SC_SSW_CASES = {
   url: 'https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_03.pdf',
 } as const;
 
+// ---- 「校内教育支援センター」設置率の推移（R6→R7→R8、全国平均・小中学校別） ----
+// 2026-12-19追加。既存の'kounaishien'カード（FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE、
+// R6・R7の設置率%）と'kounaishienzou'カード（FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND、
+// R6〜R8の設置校数＝実数のみ）の間を埋める、R8時点の設置率（%）データ。
+// 'kounaishienzou'追加時点（2026-12-17）の出典資料には設置率の記載がなかったが、
+// 同じ令和8年12月のCOCOLOプラン進捗状況の一式に含まれる別資料（参考資料５、
+// 都道府県・政令市別の設置率を示すグラフ資料）に、全国平均の設置率（%）が
+// 明記されていたため追加した。
+//
+// 出典：文部科学省「令和８年 公立小中学校の校内教育支援センター設置率
+// （都道府県・政令市別）」（COCOLOプランの進捗状況（令和８年12月）参考資料５）
+// https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_09.pdf
+//
+// 相互確認済み：このPDFを2回、別々のプロンプト・別々のエージェントで独立して
+// 読み取らせ、どちらも「全国平均 64.4%（令和８年６月現在）」「※令和７年全国平均：
+// 58.7％」「【参考】設置校数 17,537校（小学校 10,121校(設置率：55.9%)、中学校
+// 7,416校(設置率：81.1%)）」「※令和7年設置校数：15,874校（小学校8,841校
+// (設置率：49.1%)、中学校7,033校(設置率：77.5%)）」が完全に一致することを確認した。
+// さらに、この資料のR7・R8の設置校数（17,537校／15,874校、小中内訳含む）は、
+// 'kounaishienzou'カードが別資料（参考資料３）から読み取った値と完全に一致しており
+// （10,121+7,416=17,537、8,841+7,033=15,874）、異なる資料間でも整合することを確認済み。
+// R6の設置率（全国46.1%・小学校35.9%・中学校66.9%）は、既存の
+// FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATEの値（相互確認済み）をそのまま再利用し、
+// 新たな読み取りは行っていない。
+//
+// ポイント差の計算（2026-11-10インシデントの再発防止のため計算式を明記。
+// 「ポイント差」であり「比率」ではないため100倍は不要）：
+//   全国：R6→R7 = 58.7 − 46.1 = 12.6pt／R7→R8 = 64.4 − 58.7 = 5.7pt
+//   小学校：R6→R7 = 49.1 − 35.9 = 13.2pt／R7→R8 = 55.9 − 49.1 = 6.8pt
+//   中学校：R6→R7 = 77.5 − 66.9 = 10.6pt／R7→R8 = 81.1 − 77.5 = 3.6pt
+// いずれも伸び幅が前年より縮小しており、この数値はnpm run verify:futoukouの
+// 出力で最終確認する。
+export const FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8 = {
+  r6: { year: 'R6', label: '令和6年度', nationalPercent: 46.1, elementaryPercent: 35.9, juniorHighPercent: 66.9 },
+  r7: { year: 'R7', label: '令和7年度（令和7年6月現在）', nationalPercent: 58.7, elementaryPercent: 49.1, juniorHighPercent: 77.5 },
+  r8: { year: 'R8', label: '令和8年度（令和8年6月現在）', nationalPercent: 64.4, elementaryPercent: 55.9, juniorHighPercent: 81.1 },
+  source:
+    '文部科学省「令和８年 公立小中学校の校内教育支援センター設置率（都道府県・政令市別）」（COCOLOプランの進捗状況（令和８年12月）参考資料５）',
+  url: 'https://www.mext.go.jp/content/20261202-mxt_jidou01-000053679_09.pdf',
+} as const;
+
 export const FUTOUKOU_SOURCE = {
   name: '文部科学省「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」',
   publishedAt: '令和7年10月29日（令和8年1月16日一部修正）',
