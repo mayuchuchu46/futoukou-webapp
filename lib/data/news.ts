@@ -90,6 +90,21 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'yamagata-futoko-2540ninamari-kashin-2026-12',
+    date: '2026-12-18',
+    addedAt: '2026-12-18',
+    title: '山形県内の不登校の小中学生、2540人余りで過去最多に',
+    summary:
+      'NHKの報道によると、文部科学省の調査で、山形県内の公立小中学校で不登校の状態だった児童・生徒は2025年度（令和7年度）に2540人余りとなり、過去最多を更新したことが2026年12月18日に分かりました。前の年度と比べ、小学生の増加率が中学生の増加率を上回っているとしています。前年度からの具体的な増減数や、小学校・中学校別の人数の内訳は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261218de93549',
+    category: 'research',
+    headline: {
+      value: '2540人余り',
+      label: '山形県内の不登校の小中学生は2540人余りで過去最多に（令和7年度）',
+    },
+  },
+  {
     id: 'cybozu-futoko-oya-shigoto-shuchu-dekizu-2026-12',
     date: '2026-12-16',
     addedAt: '2026-12-17',
