@@ -58,6 +58,7 @@ import {
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_COUNT_TREND,
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8,
+  FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -863,6 +864,26 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '株式会社立', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.corporate, unit: '%' },
         { label: '全体', value: FUTOUKOU_TSUSHINSEI_ENTRANTS.sharePercent.total, unit: '%' },
       ],
+    },
+  },
+  {
+    // 2026-12-20追加。'tsushinsei'カード（FUTOUKOU_TSUSHINSEI_ENTRANTS、令和7年度の
+    // 通信制高校新入生の57%が中学3年時点で不登校だったという1時点のスナップショット）の
+    // 背景・文脈として、通信制高校という受け皿自体が昭和45年度から令和8年度までの
+    // 半世紀でどれだけ規模を拡大し、私立中心の構成に変わってきたかを見せるカード
+    // （出典・相互確認の経緯はfutoukouStats.tsのコメント参照）。「学校基本調査」
+    // ベースの超長期推移データで、本サイトでまだ扱っていない角度。
+    slug: 'tsushinseisuii',
+    addedAt: '2026-12-20',
+    title: '通信制高校の生徒数、半世紀で2.1倍に',
+    headlineValue: `${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.growthRatio}倍`,
+    headlineLabel: `通信制高校の生徒数は昭和45年度の${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[0].total.toLocaleString()}人から令和8年度には${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.length - 1].total.toLocaleString()}人（速報値）に`,
+    description: `文部科学省「学校基本調査」によると、通信制高校の生徒数は昭和45年度の${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[0].total.toLocaleString()}人から、令和8年度には${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.length - 1].total.toLocaleString()}人（速報値）へと約${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.growthRatio}倍に増えました。内訳も大きく変わっていて、私立が占める割合は昭和45年度の${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.firstPrivateSharePercent}%から、令和8年度には${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.latestPrivateSharePercent}%まで上昇しています（私立割合はどうする先生独自の試算）。中学3年時点で不登校だった生徒の57%が通信制高校に進学しているという調査結果（本サイトの'tsushinsei'カード参照）を踏まえると、この半世紀での私立を中心とした規模拡大が、不登校を経験した子どもたちの進路の選択肢を広げてきた面があるとみられます。`,
+    tweetText: `通信制高校の生徒数は昭和45年度の${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[0].total.toLocaleString()}人から令和8年度には${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.length - 1].total.toLocaleString()}人へ、約${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.growthRatio}倍に（私立割合は${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.firstPrivateSharePercent}%→${FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.latestPrivateSharePercent}%）。文部科学省「学校基本調査」より。`,
+    chart: {
+      type: 'trend',
+      unit: '人',
+      data: FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.map((d) => ({ label: d.label, value: d.total })),
     },
   },
   {

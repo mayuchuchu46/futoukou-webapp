@@ -43,6 +43,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND,
   FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_INCREASE,
   FUTOUKOU_TSUSHINSEI_ENTRANTS,
+  FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND,
   FUTOUKOU_FREESCHOOL_SURVEY,
   FUTOUKOU_ABSENCE_TRIGGER_SELF_REPORT,
   FUTOUKOU_CONSULT_DESTINATIONS,
@@ -479,6 +480,25 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/tsushinsei" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-20追加。上の「通信制高校の新入生の57%が中学3年時点で不登校だった」
+              カードは1時点のスナップショットだったが、こちらは通信制高校という受け皿
+              自体が昭和45年度から令和8年度までの半世紀でどれだけ規模を拡大し、私立
+              中心の構成に変わってきたかを見せる長期推移カード（出典・相互確認の経緯は
+              lib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>通信制高校の生徒数、半世紀で2.1倍に</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省「学校基本調査」によると、通信制高校の生徒数は昭和45年度の{FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[0].total.toLocaleString()}人から、令和8年度には{FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints[FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.length - 1].total.toLocaleString()}人（速報値）へと約{FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.growthRatio}倍に増えました。私立が占める割合も昭和45年度の{FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.firstPrivateSharePercent}%から令和8年度には{FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.latestPrivateSharePercent}%まで上昇しています（私立割合はどうする先生独自の試算）。中学3年時点で不登校だった生徒の57%が通信制高校に進学しているという上の調査結果を踏まえると、この半世紀での私立を中心とした規模拡大が、不登校を経験した子どもたちの進路の選択肢を広げてきた面があるとみられます。
+            </div>
+            <YearTrendChart
+              data={FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND.dataPoints.map((d) => ({ label: d.label, value: d.total }))}
+              unit="人"
+            />
+            <Link href="/data/futoukou/tsushinseisuii" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
