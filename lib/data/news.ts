@@ -105,6 +105,17 @@ export const NEWS_ITEMS: NewsItem[] = [
     },
   },
   {
+    id: 'yamanashi-futoko-senmonshoku-shien-kyoka-2026-12',
+    date: '2026-12-18',
+    addedAt: '2026-12-21',
+    title: '山梨県教育委員会、不登校の子への専門職支援拡充へ――スクールカウンセラー等の人員増やす方針',
+    summary:
+      'NHKの報道によると、山梨県教育委員会は、不登校の状態にある児童・生徒がスクールカウンセラーなどの支援を受ける割合を向上させるため、専門職の人数を増やして支援を拡充する方針を決めたことが2026年12月18日までに分かりました。増員する専門職の具体的な人数や対象時期、現状で支援を受けている児童・生徒の割合などの詳細は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261218de93422',
+    category: 'local',
+  },
+  {
     id: 'cybozu-futoko-oya-shigoto-shuchu-dekizu-2026-12',
     date: '2026-12-16',
     addedAt: '2026-12-17',
