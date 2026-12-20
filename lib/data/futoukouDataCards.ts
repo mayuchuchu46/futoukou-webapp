@@ -59,6 +59,7 @@ import {
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8,
   FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND,
+  FUTOUKOU_FACTORS_R7_TOP5,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -160,6 +161,26 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
     chart: {
       type: 'bars',
       stats: FUTOUKOU_FACTORS.map((f) => ({ label: f.label, value: f.total, unit: '件' })),
+    },
+  },
+  {
+    // 2026-12-21追加。上の'youin'カードはR6年度調査だったが、こちらは最新の令和7年度
+    // 調査における同じ設問（学校が把握した事実、上位5項目）。ランキング自体は1位
+    // 「やる気が出ない等」のまま変わらなかったが、件数の伸び方には差があり、2位の
+    // 「生活リズムの不調」が前年度より4.5%増（トップ5の中で最も伸びが大きい）だった
+    // 一方、1位はほぼ横ばい（106,436件→106,413件）だったという変化を見せる
+    // （出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。
+    slug: 'r7youin',
+    addedAt: '2026-12-21',
+    title: '学校が把握した事実、最新版は「生活リズムの不調」が伸びる',
+    headlineValue: '+4.5%',
+    headlineLabel: `令和7年度調査でも学校が把握した事実の1位は「${FUTOUKOU_FACTORS_R7_TOP5[0].label}」のままだが、2位「${FUTOUKOU_FACTORS_R7_TOP5[1].label}」の件数は前年度より4.5%増え、トップ5の中で最も伸びが大きかった`,
+    description: `令和7年度調査（小・中学校合計）でも学校が把握した事実の1位は「${FUTOUKOU_FACTORS_R7_TOP5[0].label}」（${FUTOUKOU_FACTORS_R7_TOP5[0].total.toLocaleString()}件・${FUTOUKOU_FACTORS_R7_TOP5[0].percent}%）で変わりませんでしたが、件数はほぼ横ばい（前年度${FUTOUKOU_FACTORS_R7_TOP5[0].prevYearTotal.toLocaleString()}件）でした。一方、2位の「${FUTOUKOU_FACTORS_R7_TOP5[1].label}」は${FUTOUKOU_FACTORS_R7_TOP5[1].prevYearTotal.toLocaleString()}件→${FUTOUKOU_FACTORS_R7_TOP5[1].total.toLocaleString()}件（${FUTOUKOU_FACTORS_R7_TOP5[1].percent}%）と、前年度より約4.5%増え、トップ5の中で最も伸びが大きい項目でした（不登校児童生徒数全体の伸びは約1.1%）。1人に複数の項目が該当する場合があるため、件数の合計は不登校児童生徒数とは一致しません。`,
+    tweetText: `不登校について学校が把握した事実、令和7年度調査でも1位は「${FUTOUKOU_FACTORS_R7_TOP5[0].label}」（${FUTOUKOU_FACTORS_R7_TOP5[0].percent}%）。ただし2位「${FUTOUKOU_FACTORS_R7_TOP5[1].label}」は前年度より約4.5%増え、トップ5で最も伸びていました。`,
+    chart: {
+      type: 'bars',
+      caption: '令和7年度調査、学校が把握した事実トップ5（件数）。',
+      stats: FUTOUKOU_FACTORS_R7_TOP5.map((f) => ({ label: f.label, value: f.total, unit: '件' })),
     },
   },
   {

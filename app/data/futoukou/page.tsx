@@ -15,6 +15,7 @@ import {
   FUTOUKOU_BY_PREFECTURE,
   FUTOUKOU_NATIONAL_AVG_PER_1000,
   FUTOUKOU_FACTORS,
+  FUTOUKOU_FACTORS_R7_TOP5,
   FUTOUKOU_HIGH_SCHOOL_TREND,
   FUTOUKOU_CONTINUATION_RATE,
   FUTOUKOU_BUDGET_ESTIMATE,
@@ -100,6 +101,7 @@ export default function FutoukouDataPage() {
   const trendData = FUTOUKOU_YEARLY_TREND.map((d) => ({ label: d.year, value: d.total }));
   const gradeStats = FUTOUKOU_BY_GRADE.map((g) => ({ label: g.grade, value: g.r7, unit: '人' }));
   const factorStats = FUTOUKOU_FACTORS.map((f) => ({ label: f.label, value: f.total, unit: '件' }));
+  const factorStatsR7 = FUTOUKOU_FACTORS_R7_TOP5.map((f) => ({ label: f.label, value: f.total, unit: '件' }));
   const prefRanked = [...FUTOUKOU_BY_PREFECTURE].sort((a, b) => b.per1000 - a.per1000);
   const highSchoolTrendData = FUTOUKOU_HIGH_SCHOOL_TREND.map((d) => ({ label: d.year, value: d.value }));
   const continuationLatest = FUTOUKOU_CONTINUATION_RATE[FUTOUKOU_CONTINUATION_RATE.length - 1];
@@ -371,6 +373,21 @@ export default function FutoukouDataPage() {
             </div>
             <NewsStatsChart stats={factorStats} />
             <Link href="/data/futoukou/youin" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-21追加。上の「学校が把握した事実」カードはR6年度調査だったが、
+              こちらは最新の令和7年度調査における同じ設問（上位5項目）。1位は変わらない
+              一方、2位の伸び方に注目したカード（出典・検証経緯はlib/data/futoukouStats.ts
+              のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>学校が把握した事実（最新・令和7年度版）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              令和7年度調査でも1位は「{FUTOUKOU_FACTORS_R7_TOP5[0].label}」（{FUTOUKOU_FACTORS_R7_TOP5[0].total.toLocaleString()}件・{FUTOUKOU_FACTORS_R7_TOP5[0].percent}%）で変わりませんでしたが、件数はほぼ横ばい（前年度{FUTOUKOU_FACTORS_R7_TOP5[0].prevYearTotal.toLocaleString()}件）でした。一方、2位の「{FUTOUKOU_FACTORS_R7_TOP5[1].label}」は前年度より約4.5%増え（{FUTOUKOU_FACTORS_R7_TOP5[1].prevYearTotal.toLocaleString()}件→{FUTOUKOU_FACTORS_R7_TOP5[1].total.toLocaleString()}件）、トップ5の中で最も伸びが大きい項目でした。
+            </div>
+            <NewsStatsChart stats={factorStatsR7} />
+            <Link href="/data/futoukou/r7youin" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
             </Link>
           </div>
