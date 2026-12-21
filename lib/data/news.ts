@@ -116,6 +116,17 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: 'local',
   },
   {
+    id: 'tochigi-nikko-imaichi-koko-engaku-jugyo-2026-12',
+    date: '2026-12-17',
+    addedAt: '2026-12-22',
+    title: '栃木・日光市の今市高校、不登校生徒向けに市の施設でオンライン授業・定期試験を実施へ',
+    summary:
+      'NHKの報道によると、栃木県日光市の今市高校は、不登校の状態にある生徒が市内にある若者向けの相談センターを利用し、オンラインで授業や定期試験を受けられるようにする取り組みを始めることが2026年12月17日に分かりました。具体的な開始時期や対象学年、利用する生徒の人数などの詳細は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261217de92993',
+    category: 'local',
+  },
+  {
     id: 'cybozu-futoko-oya-shigoto-shuchu-dekizu-2026-12',
     date: '2026-12-16',
     addedAt: '2026-12-17',
