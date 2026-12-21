@@ -52,6 +52,7 @@ import {
   FUTOUKOU_ELEMENTARY_SHARE_TREND,
   FUTOUKOU_BUDGET_PARENT_SUPPORT_R9,
   FUTOUKOU_BUDGET_CAREER_EDUCATION_R9,
+  FUTOUKOU_BUDGET_SCSSW_R9,
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_SOURCE,
@@ -1020,6 +1021,29 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/kyaria" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：「SC・SSWの配置」予算（令和9年度概算要求）（2026-12-22追加）。
+              'gaisanyousei'・'autorichshien'・'hogoshasodan'・'kyaria'と同じ資料内の
+              別の個別事業。配置の"実績"を見せる'scssw'カードとは別物（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>SC・SSW配置の予算は95億円、伸びは全体より緩やか</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              スクールカウンセラー（SC）・スクールソーシャルワーカー（SSW）による「課題に応じた支援」の予算は、{FUTOUKOU_BUDGET_SCSSW_R9.priorYear.label}の{FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku}億円から、{FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label}には{FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku}億円（+{FUTOUKOU_BUDGET_SCSSW_R9.increasePercent}%）が要求されています。COCOLOプラン関連予算全体の増加率（+{FUTOUKOU_BUDGET_SCSSW_R9.totalProgramIncreasePercent}%）と比べると、伸びは緩やかです。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku, unit: '億円' },
+                { label: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku, unit: '億円' },
+              ]}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/scsswyosan" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

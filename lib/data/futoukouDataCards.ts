@@ -60,6 +60,7 @@ import {
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8,
   FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND,
   FUTOUKOU_FACTORS_R7_TOP5,
+  FUTOUKOU_BUDGET_SCSSW_R9,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1158,6 +1159,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r6.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r6.nationalPercent },
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.nationalPercent },
         { label: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.year, value: FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.nationalPercent },
+      ],
+    },
+  },
+  {
+    // 2026-12-22追加。「校内の居場所」('shienin'カード、支援員予算が2年で2倍超）や
+    // COCOLOプラン関連予算の総額('gaisanyousei')・個別事業（アウトリーチ・保護者相談・
+    // キャリア教育）はすでにカード化済み。同じ資料にある「SC・SSWの配置」予算は未使用
+    // だったため追加。配置の"実績"（約97〜99%の学校に配置あり）を見せる'scssw'カードとは
+    // 別物（出典・計算式はfutoukouStats.tsのコメント参照）。
+    slug: 'scsswyosan',
+    addedAt: '2026-12-22',
+    title: 'SC・SSW配置の予算は95億円、伸びは全体より緩やか',
+    headlineValue: `${FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku}億円`,
+    headlineLabel: `「課題に応じた支援を実施するためのSC・SSWの配置」予算（${FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label}、前年度の${FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku}億円から増額要求）`,
+    description: `スクールカウンセラー（SC）・スクールソーシャルワーカー（SSW）による「課題に応じた支援」を実施するための予算は、${FUTOUKOU_BUDGET_SCSSW_R9.priorYear.label}の${FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku}億円から、${FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label}には${FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku}億円（+${FUTOUKOU_BUDGET_SCSSW_R9.increaseOku}億円、+${FUTOUKOU_BUDGET_SCSSW_R9.increasePercent}%）が要求されています。ただし、不登校対策（COCOLOプラン）関連予算全体の増加率（+${FUTOUKOU_BUDGET_SCSSW_R9.totalProgramIncreasePercent}%、gaisanyouseiカード参照）と比べると伸びは緩やかで、校内教育支援センター支援員の配置（2年で2倍超、shieninカード参照）のような急増ではありません。令和9年度分は概算要求であり、今後の予算編成で変動する可能性があります。`,
+    tweetText: `不登校の子を支えるSC・SSW（スクールカウンセラー・スクールソーシャルワーカー）の「課題に応じた支援」予算、来年度の概算要求は${FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku}億円（今年度${FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku}億円から+${FUTOUKOU_BUDGET_SCSSW_R9.increasePercent}%）。COCOLOプラン予算全体の伸び（+${FUTOUKOU_BUDGET_SCSSW_R9.totalProgramIncreasePercent}%）よりは緩やかな増額です（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: '「課題に応じた支援を実施するためのSC・SSWの配置」予算額の推移。令和9年度は概算要求（未確定）。',
+      stats: [
+        { label: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku, unit: '億円' },
+        { label: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku, unit: '億円' },
       ],
     },
   },
