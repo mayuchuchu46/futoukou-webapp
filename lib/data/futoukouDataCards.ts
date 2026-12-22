@@ -61,6 +61,7 @@ import {
   FUTOUKOU_TSUSHINSEI_STUDENT_COUNT_TREND,
   FUTOUKOU_FACTORS_R7_TOP5,
   FUTOUKOU_BUDGET_SCSSW_R9,
+  FUTOUKOU_IJIME_JUUDAIJITAI,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1181,6 +1182,29 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       stats: [
         { label: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.priorYear.budgetOku, unit: '億円' },
         { label: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.label, value: FUTOUKOU_BUDGET_SCSSW_R9.requestYear.budgetOku, unit: '億円' },
+      ],
+    },
+  },
+  {
+    // 2026-12-23追加。これまでのカードは「不登校そのもの」の数・要因・支援を扱う
+    // ものが中心だったが、本カードはいじめ防止対策推進法上の「重大事態」のうち、
+    // 「長期欠席（第2号）」に関するものがどれだけあるかを見せる、本ファイルで
+    // まだ扱っていない新しいテーマ（出典・検証経緯はlib/data/futoukouStats.tsの
+    // コメント参照）。
+    slug: 'ijimejuudaijitai',
+    addedAt: '2026-12-23',
+    title: 'いじめの「重大事態」、6割超が長期欠席に関するもの',
+    headlineValue: `${FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2}件`,
+    headlineLabel: `いじめの「重大事態」のうち「長期欠席」に関するもの（${FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}）`,
+    description: `いじめ防止対策推進法上の「重大事態」（学校・教育委員会が調査義務を負う重いケース）は${FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}に${FUTOUKOU_IJIME_JUUDAIJITAI.r6.total.toLocaleString()}件（過去最多、前年度${FUTOUKOU_IJIME_JUUDAIJITAI.r5.total.toLocaleString()}件から+${FUTOUKOU_IJIME_JUUDAIJITAI.totalIncreasePercent}%）。このうち、いじめによって「相当の期間学校を欠席することを余儀なくされている疑い」があるとされたケース（第2号）は${FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2.toLocaleString()}件で、重大事態全体の${FUTOUKOU_IJIME_JUUDAIJITAI.type2SharePercent}%を占め、前年度（${FUTOUKOU_IJIME_JUUDAIJITAI.r5.type2.toLocaleString()}件）からも${FUTOUKOU_IJIME_JUUDAIJITAI.type2IncreaseCount}件増えました。学校基本調査上の「不登校」（年間30日以上の欠席等）とは定義・集計方法が異なる別の統計のため、直接比較はできません。`,
+    tweetText: `いじめの「重大事態」、${FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}は${FUTOUKOU_IJIME_JUUDAIJITAI.r6.total.toLocaleString()}件で過去最多。うち「長期欠席を余儀なくされている疑い」があるケース（第2号）は${FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2.toLocaleString()}件で全体の${FUTOUKOU_IJIME_JUUDAIJITAI.type2SharePercent}%、前年度より${FUTOUKOU_IJIME_JUUDAIJITAI.type2IncreaseCount}件増（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: `重大事態の内訳（${FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}）。第1号・第2号は重複あり（${FUTOUKOU_IJIME_JUUDAIJITAI.r6.type1And2Both}件）。前年度は総数${FUTOUKOU_IJIME_JUUDAIJITAI.r5.total.toLocaleString()}件・第2号${FUTOUKOU_IJIME_JUUDAIJITAI.r5.type2.toLocaleString()}件。`,
+      stats: [
+        { label: '重大事態 総数', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.total, unit: '件' },
+        { label: '第1号（生命・心身・財産）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type1, unit: '件' },
+        { label: '第2号（長期欠席）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2, unit: '件' },
       ],
     },
   },

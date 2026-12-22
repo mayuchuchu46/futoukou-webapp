@@ -55,6 +55,7 @@ import {
   FUTOUKOU_BUDGET_SCSSW_R9,
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SC_SSW_CASES,
+  FUTOUKOU_IJIME_JUUDAIJITAI,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -876,6 +877,28 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/sswzouka" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-23追加。これまでのカードは「不登校そのもの」の数・要因・支援を
+              扱うものが中心だったが、こちらはいじめ防止対策推進法上の「重大事態」の
+              うち「長期欠席」に関するもの（第2号）がどれだけあるかを見せる、
+              本ページでまだ扱っていない新しいテーマ（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>いじめの「重大事態」、6割超が長期欠席に関するもの（{FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              いじめ防止対策推進法上の「重大事態」（学校・教育委員会が調査義務を負う重いケース）は{FUTOUKOU_IJIME_JUUDAIJITAI.r6.label}に{FUTOUKOU_IJIME_JUUDAIJITAI.r6.total.toLocaleString()}件（過去最多、前年度{FUTOUKOU_IJIME_JUUDAIJITAI.r5.total.toLocaleString()}件から+{FUTOUKOU_IJIME_JUUDAIJITAI.totalIncreasePercent}%）。このうち、いじめによって「相当の期間学校を欠席することを余儀なくされている疑い」があるとされたケース（第2号）は{FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2.toLocaleString()}件で、重大事態全体の{FUTOUKOU_IJIME_JUUDAIJITAI.type2SharePercent}%を占め、前年度（{FUTOUKOU_IJIME_JUUDAIJITAI.r5.type2.toLocaleString()}件）からも{FUTOUKOU_IJIME_JUUDAIJITAI.type2IncreaseCount}件増えました。学校基本調査上の「不登校」（年間30日以上の欠席等）とは定義・集計方法が異なる別の統計のため、直接比較はできません。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '重大事態 総数', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.total, unit: '件' },
+                { label: '第1号（生命・心身・財産）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type1, unit: '件' },
+                { label: '第2号（長期欠席）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2, unit: '件' },
+              ]}
+            />
+            <Link href="/data/futoukou/ijimejuudaijitai" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
