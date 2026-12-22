@@ -90,6 +90,17 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'hachinohe-futoko-koikigata-kounaishien-center-2026-12',
+    date: '2026-12-18',
+    addedAt: '2026-12-23',
+    title: '青森県八戸市教委、不登校の子ども向け「広域型校内教育支援センター」を2027年4月に開設へ',
+    summary:
+      'Web東奥（デーリー東北新聞社）の報道によると、青森県八戸市教育委員会は、不登校傾向の児童生徒を専従の支援員が支える「校内教育支援センター」を拡充し、市内のどの学校の児童生徒も利用できる「広域型校内教育支援センター」を市立学校1校に2027年4月開設する方針であることが、2026年12月18日の市総合教育会議で明らかになりました。開設予定の学校名や受け入れ予定人数などの詳細は記事では確認できていません。',
+    sourceName: 'Web東奥',
+    sourceUrl: 'https://www.toonippo.co.jp/articles/-/2427885',
+    category: 'local',
+  },
+  {
     id: 'yamagata-futoko-2540ninamari-kashin-2026-12',
     date: '2026-12-18',
     addedAt: '2026-12-18',
