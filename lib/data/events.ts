@@ -290,6 +290,26 @@ export const EVENTS: FutokoEvent[] = [
     note: '申込受付：2026年12月15日(火)正午〜2027年1月27日(水)正午、イベントページのオンラインフォームより。定員100名（先着順、定員次第受付終了）。お子さん連れ参加可（保育なし）。',
   },
 
+  {
+    id: 'kanagawa-soudankai-2027-02-06',
+    title: '不登校相談会（第2回・県西地区）',
+    organizer: '神奈川県教育委員会・神奈川県学校・フリースクール等連携協議会',
+    target: 'both',
+    format: 'venue',
+    prefecture: '神奈川県',
+    eventDate: '2027-02-06',
+    eventDateLabel: '2027年2月6日(土) 受付12:30〜16:00（全体会13:00〜14:30・個別相談14:30〜16:30）',
+    applicationDeadline: null,
+    fee: 0,
+    feeLabel: '無料',
+    description:
+      '不登校で悩む児童・生徒や保護者、教職員等を対象にした相談会。不登校経験者や保護者による座談会、フリースクール等の紹介、個別相談会（当日先着順予約）を実施。小田原合同庁舎（神奈川県西地区）にて。事前予約不要、当日会場へ。',
+    url: 'https://www.pref.kanagawa.jp/docs/v3p/hutoukou/soudankai.html',
+    sourceLabel: '神奈川県教育委員会公式サイト・第2回チラシPDF',
+    sourceUrl: 'https://www.pref.kanagawa.jp/docs/v3p/hutoukou/soudankai.html',
+    note: '会場：小田原合同庁舎（小田原駅西口より徒歩15分）。個別相談は当日先着順予約。',
+  },
+
   // ── 専門職・支援者向け ──────────────────────────
   {
     id: 'shinri-office-k-3step',
