@@ -62,6 +62,7 @@ import {
   FUTOUKOU_FACTORS_R7_TOP5,
   FUTOUKOU_BUDGET_SCSSW_R9,
   FUTOUKOU_IJIME_JUUDAIJITAI,
+  FUTOUKOU_ABSENCE_OVER_90DAYS_R7,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1206,6 +1207,26 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '第1号（生命・心身・財産）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type1, unit: '件' },
         { label: '第2号（長期欠席）', value: FUTOUKOU_IJIME_JUUDAIJITAI.r6.type2, unit: '件' },
       ],
+    },
+  },
+  {
+    // 2026-12-24追加。既存の'chouki'カード（FUTOUKOU_ABSENCE_OVER_90DAYS、R1〜R6、
+    // 小・中学校計で55%前後の高止まりを示す）に、令和7年度の最新値を加えたR7版。
+    // R7は53.6%で前年度（54.2%）よりわずかに低下しており、'chouki'カードの「55%前後で
+    // 高止まり」という見せ方とは異なる切り口（低下に転じたこと）を主役にするため、
+    // 既存カードを書き換えず別slugとして追加した（出典・相互確認の経緯は
+    // lib/data/futoukouStats.tsのFUTOUKOU_ABSENCE_OVER_90DAYS_R7のコメント参照）。
+    slug: 'r7chouki',
+    addedAt: '2026-12-24',
+    title: '欠席90日以上の割合、令和7年度はわずかに低下',
+    headlineValue: `${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 1].percent}%`,
+    headlineLabel: `不登校児童生徒のうち欠席日数90日以上の者の割合（${FUTOUKOU_LATEST_R7.label}、小・中学校計、前年度${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 2].percent}%）`,
+    description: `不登校児童生徒のうち欠席日数90日以上（ほぼ通えていない状態）の割合は、令和元年度から6年連続で55%前後の高止まりが続いていましたが、${FUTOUKOU_LATEST_R7.label}は${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 1].percent}%（前年度${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 2].percent}%）と、わずかに低下しました。人数では191,897人（前年度191,958人）で、不登校児童生徒数自体は増え続けている一方、そのうち「長期化」している子の割合はやや下がった形です。今後も高止まりが続くのか、低下傾向が定着するのか、引き続き注目したいデータです。`,
+    tweetText: `不登校児童生徒のうち欠席日数90日以上の割合、${FUTOUKOU_LATEST_R7.label}は${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 1].percent}%（前年度${FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 2].percent}%）。令和元年度から6年続いた55%前後の高止まりから、わずかに低下しました（文部科学省）。`,
+    chart: {
+      type: 'trend',
+      unit: '%',
+      data: FUTOUKOU_ABSENCE_OVER_90DAYS_R7.map((d) => ({ label: d.year, value: d.percent })),
     },
   },
 ];

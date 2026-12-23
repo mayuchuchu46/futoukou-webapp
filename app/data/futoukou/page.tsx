@@ -21,6 +21,7 @@ import {
   FUTOUKOU_BUDGET_ESTIMATE,
   FUTOUKOU_NO_SUPPORT_TREND,
   FUTOUKOU_ABSENCE_OVER_90DAYS,
+  FUTOUKOU_ABSENCE_OVER_90DAYS_R7,
   FUTOUKOU_HIGH_SCHOOL_OUTCOME,
   FUTOUKOU_SUPPORT_INSTITUTION_ATTENDANCE,
   FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE,
@@ -116,6 +117,9 @@ export default function FutoukouDataPage() {
   const attendanceCountedOutsideFirst = FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[0];
   const attendanceCountedOutsideLatest = FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND[FUTOUKOU_ATTENDANCE_COUNTED_OUTSIDE_TREND.length - 1];
   const over90Prev = FUTOUKOU_ABSENCE_OVER_90DAYS[FUTOUKOU_ABSENCE_OVER_90DAYS.length - 2];
+  const over90R7TrendData = FUTOUKOU_ABSENCE_OVER_90DAYS_R7.map((d) => ({ label: d.year, value: d.percent }));
+  const over90R7Latest = FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 1];
+  const over90R7Prev = FUTOUKOU_ABSENCE_OVER_90DAYS_R7[FUTOUKOU_ABSENCE_OVER_90DAYS_R7.length - 2];
 
   const url = `${SITE_URL}/data/futoukou`;
 
@@ -201,6 +205,22 @@ export default function FutoukouDataPage() {
             </div>
             <YearTrendChart data={over90TrendData} unit="%" />
             <Link href="/data/futoukou/chouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-24追加。上の「欠席90日以上の割合は55%前後で高止まり」カード
+              （R1〜R6）に令和7年度の値を加えたR7版。R7は53.6%で前年度（54.2%）より
+              わずかに低下しており、「高止まり」から潮目が変わったかもしれない点を
+              見せるカード（出典・相互確認の経緯はlib/data/futoukouStats.tsの
+              FUTOUKOU_ABSENCE_OVER_90DAYS_R7のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>欠席90日以上の割合、令和7年度はわずかに低下</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              令和元年度から6年連続で55%前後の高止まりが続いていた欠席日数90日以上の割合は、{FUTOUKOU_LATEST_R7.label}は{over90R7Latest.percent}%（前年度{over90R7Prev.percent}%）とわずかに低下しました。人数では191,897人（前年度191,958人）。高止まりの傾向が変わるのか、引き続き注目したいデータです。
+            </div>
+            <YearTrendChart data={over90R7TrendData} unit="%" />
+            <Link href="/data/futoukou/r7chouki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
             </Link>
           </div>
