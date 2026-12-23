@@ -90,6 +90,17 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'saga-14sai-kounai-kyoiku-shien-center-shogen-2026-12',
+    date: '2026-12-21',
+    addedAt: '2026-12-23',
+    title: 'NHK、佐賀市の小学校の「校内教育支援センター」を特集――クラスに通えなかった14歳の体験を紹介',
+    summary:
+      'NHKは2026年12月21日、佐賀市内のある小学校を取り上げ、小学6年生のときに「人の目が気になる」ことから教室に通えなくなった生徒（現在14歳）が、校内に設けられた「校内教育支援センター」というもう一つの居場所のおかげで学校に通い続けることができたという体験を伝えました。記事の冒頭では、全国の小中学校の不登校児童生徒数が過去最多となっていることにも触れています。学校名や校内教育支援センターでの具体的な過ごし方などの詳細は、記事の有料部分のため確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261221de95254',
+    category: 'other',
+  },
+  {
     id: 'hachinohe-futoko-koikigata-kounaishien-center-2026-12',
     date: '2026-12-18',
     addedAt: '2026-12-23',
