@@ -57,6 +57,7 @@ import {
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_IJIME_JUUDAIJITAI,
+  FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -1087,6 +1088,30 @@ export default function FutoukouDataPage() {
               ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
             </div>
             <Link href="/data/futoukou/scsswyosan" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* ④ お金の話：「幼保小接続による不登校・いじめ対策等に関する調査研究事業」予算
+              （令和9年度概算要求）（2026-12-25追加）。'gaisanyousei'等と同じ資料内の
+              別の個別事業で、不登校になった後の支援ではなく、小学校入学前後の移行期に
+              不登校・いじめを防ぐ調査研究にしぼったカード（出典・検証経緯は
+              lib/data/futoukouStats.tsのコメント参照）。令和9年度分は概算要求（未確定）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>「幼保小接続」の不登校・いじめ対策研究、来年度は0.5億円に</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              幼稚園・保育所等から小学校への移行（「幼保小接続」）の段階で不登校・いじめを防ぐための調査研究事業の予算は、{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.label}の{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku}億円から{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label}には{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku}億円へ、約{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increaseRatio}倍（約{FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increasePercent}%増）の要求となっています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku, unit: '億円' },
+                { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku, unit: '億円' },
+              ]}
+            />
+            <div className="muted" style={{ fontSize: 11 }}>
+              ※令和9年度分は概算要求額であり、確定額ではありません（今後変動する可能性があります）。
+            </div>
+            <Link href="/data/futoukou/setsuzoku" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

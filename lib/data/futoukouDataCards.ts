@@ -63,6 +63,7 @@ import {
   FUTOUKOU_BUDGET_SCSSW_R9,
   FUTOUKOU_IJIME_JUUDAIJITAI,
   FUTOUKOU_ABSENCE_OVER_90DAYS_R7,
+  FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1227,6 +1228,30 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       type: 'trend',
       unit: '%',
       data: FUTOUKOU_ABSENCE_OVER_90DAYS_R7.map((d) => ({ label: d.year, value: d.percent })),
+    },
+  },
+  {
+    // 2026-12-25追加。'gaisanyousei'・'autorichshien'・'hogoshasodan'・'kyaria'・
+    // 'scsswyosan'と同じ資料（令和9年度概算要求・参考資料６）内の別の個別事業。これまでの
+    // 予算系カードは不登校の状態になった後の支援（校内の居場所・訪問支援・保護者相談・
+    // SC/SSW等）が中心だったが、この事業は就学前（幼稚園・保育所等）から小学校への移行
+    // （「幼保小接続」）の段階で不登校・いじめを防ぐための調査研究という、学校段階の
+    // 「前」に踏み込んだ切り口（出典・相互確認の経緯はlib/data/futoukouStats.tsの
+    // FUTOUKOU_BUDGET_EARLY_TRANSITION_R9のコメント参照）。令和9年度分は概算要求（未確定）。
+    slug: 'setsuzoku',
+    addedAt: '2026-12-25',
+    title: '「幼保小接続」の不登校・いじめ対策研究、来年度は0.5億円に',
+    headlineValue: `${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku}億円`,
+    headlineLabel: `「幼保小接続による不登校・いじめ対策等に関する調査研究事業」${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label}（前年度${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku}億円から約${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increaseRatio}倍）`,
+    description: `文部科学省の不登校対策（COCOLOプラン関連）予算の令和9年度概算要求には、幼稚園・保育所等から小学校への移行（「幼保小接続」）の段階で不登校・いじめを防ぐための「幼保小接続による不登校・いじめ対策等に関する調査研究事業」が盛り込まれています。予算額は${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.label}の${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku}億円から、${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label}には${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku}億円へ、約${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increaseRatio}倍（+${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increaseOku}億円、約${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increasePercent}%増）の要求となっています。金額自体はCOCOLOプラン関連予算全体（125億円）の中ではごく小さいものですが、不登校になった後の支援だけでなく、小学校入学前後という早い段階からの予防研究にも目が向き始めていることがうかがえます。${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku}億円はあくまで${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label}であり、今後の予算編成・国会審議を経て変動する可能性がある未確定の金額です。`,
+    tweetText: `幼稚園・保育所等から小学校への移行期に不登校・いじめを防ぐ調査研究の予算、来年度の概算要求では今年度の${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku}億円から${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku}億円へ、約${FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.increaseRatio}倍の要求に（まだ未確定）。`,
+    chart: {
+      type: 'bars',
+      caption: '「幼保小接続による不登校・いじめ対策等に関する調査研究事業」予算。令和9年度は概算要求（未確定）。',
+      stats: [
+        { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku, unit: '億円' },
+        { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku, unit: '億円' },
+      ],
     },
   },
 ];
