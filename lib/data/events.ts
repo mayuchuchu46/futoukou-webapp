@@ -310,6 +310,26 @@ export const EVENTS: FutokoEvent[] = [
     note: '会場：小田原合同庁舎（小田原駅西口より徒歩15分）。個別相談は当日先着順予約。',
   },
 
+  {
+    id: 'itabashi-hogosha-koryukai-2027-02-06',
+    title: '不登校・不登校傾向の児童・生徒の保護者交流会',
+    organizer: '板橋区教育委員会（教育支援センター）',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-02-06',
+    eventDateLabel: '2027年2月6日(土) 14:30〜17:00',
+    applicationDeadline: '2027-01-31',
+    fee: 0,
+    feeLabel: '無料（要申込）',
+    description:
+      '板橋区内在住または区立学校在籍の不登校または不登校傾向の小中学生の保護者を対象にした交流会。板橋区役所南館6階 教育支援センターにて。',
+    url: 'https://www.city.itabashi.tokyo.jp/kyoikuiinkai/1055109/1059111.html',
+    sourceLabel: '板橋区教育委員会公式サイト・チラシPDF（tirashi0206.pdf）',
+    sourceUrl: 'https://www.city.itabashi.tokyo.jp/kyoikuiinkai/1055109/1059111.html',
+    note: '申込フォームによる事前申込が必要（定員80名、先着順、キャンセルが出れば期間内は再度受付）。申込期間2027年1月12日〜1月31日。一時保育（小学3年生まで）は別途申込（申込期間1月12日〜1月22日）。',
+  },
+
   // ── 専門職・支援者向け ──────────────────────────
   {
     id: 'shinri-office-k-3step',
