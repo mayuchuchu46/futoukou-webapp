@@ -90,6 +90,20 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'shizuoka-shiritsu-chugakko-kyodai-ijime-futoko-2026-12',
+    date: '2026-12-25',
+    addedAt: '2026-12-25',
+    title:
+      '静岡市立中学校できょうだいがいじめで不登校に――市教委がいじめ防止法の「重大事態」に認定、学校の対応に不適切な点も',
+    summary:
+      'NHKの報道によると、静岡市教育委員会は、同じ市立中学校に通うきょうだいがそれぞれ別の事案でいじめを受けて不登校になったとして、いじめ防止対策推進法に基づく「重大事態」に昨年度認定していたことが2026年12月25日に分かりました。調査の結果、学校の対応に不適切な点があったことも明らかになっています。学校名や、いじめ・不登校になった時期、不適切な対応の具体的な内容などの詳細は記事では確認できていません。',
+    sourceName: 'NHKニュース',
+    sourceUrl: 'https://news.web.nhk/newsweb/na/nd-20261225de97629',
+    category: 'other',
+    // 記事本文に「いじめ」と、それが児童の不登校の背景になったことが明記されているため設定（2026-12-25）。
+    relatedThemeWord: 'いじめ',
+  },
+  {
     id: 'yokohama-futoko-10174nin-2nenrenzoku-kashin-2026-12',
     date: '2026-12-24',
     addedAt: '2026-12-25',
