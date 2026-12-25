@@ -64,6 +64,7 @@ import {
   FUTOUKOU_IJIME_JUUDAIJITAI,
   FUTOUKOU_ABSENCE_OVER_90DAYS_R7,
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
+  FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1251,6 +1252,23 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       stats: [
         { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.priorYear.budgetOku, unit: '億円' },
         { label: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.label, value: FUTOUKOU_BUDGET_EARLY_TRANSITION_R9.requestYear.budgetOku, unit: '億円' },
+      ],
+    },
+  },
+  {
+    slug: 'kounaishienriyou',
+    addedAt: '2026-12-26',
+    title: '「校内の居場所」、実際に使っているのは不登校の子の18.7%',
+    headlineValue: `${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent}%`,
+    headlineLabel: `校内教育支援センター等で教員・支援員等から相談・指導を受けた不登校児童生徒の割合（小・中学校、${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.label}）`,
+    description: `学校の中につくる居場所「校内教育支援センター」は、全国の公立小中学校での設置率が64.4%まで広がっています（令和8年6月時点）。ただし「設置されている」ことと「実際にそこで支援を受けている」ことは別問題です。文部科学省が${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.label}の調査から新たに調べ始めた「校内教育支援センター等で教員や支援員等による相談・指導を受けた児童生徒」は、小・中学校で${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.count.toLocaleString()}人、不登校児童生徒に占める割合は${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent}%にとどまりました（特別支援学校〔小・中学部〕は${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.specialNeeds.count}人・${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.specialNeeds.percent}%）。この項目は令和7年度調査からの新規調査項目のため、過去との比較はまだできません。「居場所をつくる」段階から「実際に使われる居場所にする」段階へ、課題が移りつつあることがうかがえる数字です。`,
+    tweetText: `校内教育支援センターの設置率は64.4%まで広がったものの、実際にそこで相談・指導を受けた不登校の子は${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent}%（${FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.count.toLocaleString()}人）にとどまる。令和7年度から新たに調査が始まった項目です（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: '校内教育支援センターの設置率（令和8年6月時点、全国平均）と、実際にそこで相談・指導を受けた不登校児童生徒の割合（令和7年度、小・中学校）。調査時点が異なる点に注意。',
+      stats: [
+        { label: '設置率（R8）', value: 64.4, unit: '%' },
+        { label: '利用率（R7）', value: FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent, unit: '%' },
       ],
     },
   },

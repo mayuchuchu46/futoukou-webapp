@@ -58,6 +58,7 @@ import {
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_IJIME_JUUDAIJITAI,
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
+  FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -817,6 +818,26 @@ export default function FutoukouDataPage() {
               「校内教育支援センター」の設置率（全国平均）は、{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r6.label}の{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r6.nationalPercent}%から{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.label}には{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.nationalPercent}%（+{(FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.nationalPercent - FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r6.nationalPercent).toFixed(1)}ポイント）、{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.label}には{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.nationalPercent}%（+{(FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.nationalPercent - FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.nationalPercent).toFixed(1)}ポイント）と上昇を続けていますが、伸び幅は縮小しています。特に中学校は{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.juniorHighPercent}%→{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.juniorHighPercent}%（+{(FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.juniorHighPercent - FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.juniorHighPercent).toFixed(1)}ポイント）と伸びが鈍っています（小学校は{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r7.elementaryPercent}%→{FUTOUKOU_SCHOOL_SUPPORT_CENTER_RATE_R8.r8.elementaryPercent}%）。
             </div>
             <Link href="/data/futoukou/kounaishienritsu8" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-26追加。設置率('kounaishienritsu8'カード)の続きの角度として、
+              「設置されている」ことと「実際にそこで支援を受けている」ことは別、という
+              利用実績（令和7年度から新規に調査が始まった項目）を見せるカード（出典・
+              相互確認・検算はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>実際に使っているのは不登校の子の{FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent}%</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              校内教育支援センターの設置率は64.4%まで広がりましたが（参考：令和8年6月時点）、文部科学省が{FUTOUKOU_SUPPORT_CENTER_USAGE_R7.label}調査から新たに調べ始めた「校内教育支援センター等で教員や支援員等による相談・指導を受けた児童生徒」は、小・中学校で{FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.count.toLocaleString()}人、不登校児童生徒に占める割合は{FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent}%にとどまりました（特別支援学校〔小・中学部〕は{FUTOUKOU_SUPPORT_CENTER_USAGE_R7.specialNeeds.percent}%）。この項目は今回新規の調査のため経年比較はできませんが、「居場所をつくる」段階から「実際に使われる居場所にする」段階へ課題が移りつつあることがうかがえます。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '設置率（R8・参考）', value: 64.4, unit: '%' },
+                { label: '利用率（R7）', value: FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/kounaishienriyou" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
             </Link>
           </div>
