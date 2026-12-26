@@ -246,18 +246,6 @@ export default function Header({
           {/* 「伴走ノート」への改名に合わせて、キャッチコピーも「答えて終わり」ではなく
               継続的に寄り添う印象に変更（2026-10-16）。 */}
           <div className="hero-sub">「どうしたらいい？」にAIと専門家が回答＆伴走</div>
-          {/* スマホでもPCサイド（.sidebar-ask-btn-pink）と同じ目立つピンクの「相談する」
-              ボタンを、画面上部（ロゴ・キャッチコピー直下）に置きたいとの指摘を受けて
-              追加（2026-12-26）。以前はロゴ横に.header-ask-tabとして置いていたが
-              「上のピンクの相談するボタンはなくして」との指摘で一度撤去した経緯がある
-              （2026-10-15、上のコメント参照）。今回はPCサイドと全く同じ役割・色の
-              ボタンを、下部固定ナビ（BottomNav）の「相談する」タブとは別に、スクロール
-              せず最初に見える位置にも置き直す形で対応した。PC（960px以上）では
-              PcSidebar側の.sidebar-ask-btn-pinkと重複するため、CSS側
-              （.header-ask-btn-pink）で非表示にする。 */}
-          <Link href="/ask" className="btn-primary header-ask-btn-pink" style={{ textDecoration: 'none' }}>
-            どうする先生に相談する →
-          </Link>
         </div>
         <div className="header-right">
           {/* 「つらいときはこちら」（緊急連絡先モーダル）は2026-12-07に撤去。

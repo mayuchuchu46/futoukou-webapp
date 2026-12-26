@@ -1764,17 +1764,21 @@ a.card:hover {
 /* PCサイド（右カラム）の「相談する」ボタンだけピンクにする上書き（2026-10-15）。
    .btn-primary自体は他ページ共通の緑ボタンなので、色はここだけ変える。 */
 .sidebar-ask-btn-pink { background: var(--logo-pink); }
-/* ヘッダー最上部（スマホ）のピンクの「相談する」ボタン（2026-12-26追加）。
-   PCサイドの.sidebar-ask-btn-pinkと同じ色・役割だが、PC（960px以上）では
-   その.sidebar-ask-btn-pinkが既にあるため重複表示を避けてここでは隠す。
-   header-leftの幅いっぱいに伸びると横長すぎるため、最大幅を絞る。 */
-.header-ask-btn-pink {
+/* ホーム画面スマホ版、ヒーローバナー（HomeHeroCarousel）直下のピンクの
+   「相談する」ボタン（2026-12-26追加）。PCサイドの.sidebar-ask-btn-pinkと
+   同じ色・役割。当初はヘッダー内（ロゴ・キャッチコピー直下）に置いていたが、
+   「バナーのしたにおいて、横幅は100パーセントにして」との指摘を受けて、
+   ホーム本文側・バナー直下に移動し、幅も100%に変更した（app/HomeClient.tsx）。
+   PC（960px以上）ではPcSidebar側の.sidebar-ask-btn-pinkが既にあるため
+   重複表示を避けてここでは隠す。 */
+.home-ask-btn-pink {
+  display: block;
+  width: 100%;
   background: var(--logo-pink);
-  margin-top: 8px;
-  max-width: 280px;
+  margin: 10px 0;
 }
 @media (min-width: 960px) {
-  .header-ask-btn-pink { display: none; }
+  .home-ask-btn-pink { display: none; }
 }
 /* 主要ボタン（相談する等）にもホバー演出を追加（2026-10-17、「他のバナーや
    ボタンも同様にして」との要望）。disabled状態にはホバーをかけない。 */

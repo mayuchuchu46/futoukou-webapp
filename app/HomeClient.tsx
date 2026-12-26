@@ -467,6 +467,18 @@ export default function HomeClient({
             HERO_SLIDES（このファイル冒頭）参照。 */}
         {showExtras && <HomeHeroCarousel slides={HERO_SLIDES} />}
 
+        {/* ヒーローバナー直下の、PCサイドと同じピンクの「相談する」ボタン（2026-12-26
+            追加）。当初はヘッダー内（ロゴ・キャッチコピー直下）に置いていたが、
+            「バナーのしたにおいて、横幅は100パーセントにして」との指摘を受けて
+            ここに移動し、幅も100%にした（.home-ask-btn-pink、globals.css）。
+            PC（960px以上）ではPcSidebar側に同じボタンが既にあるため、CSS側で
+            非表示にする。 */}
+        {showExtras && (
+          <Link href="/ask" className="btn-primary home-ask-btn-pink" style={{ textDecoration: 'none' }}>
+            どうする先生に相談する →
+          </Link>
+        )}
+
         {/* 「この数もうちょっとアピールした方がいいかな」との指摘を受けて追加
             （2026-11-07）。モバイル用。PC用は左カラム側（home-main-col内、
             PC版ヒーローの直後）に同じ内容を別途置いている。 */}
