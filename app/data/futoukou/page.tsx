@@ -59,6 +59,7 @@ import {
   FUTOUKOU_IJIME_JUUDAIJITAI,
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
+  FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -880,6 +881,25 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/scssw" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-27追加。'scssw'カード（配置率%）'scsswyosan'カード（配置予算）
+              とは別に、SCが実際に受けている相談の「中身」の内訳を見せるカード
+              （出典・検証経緯はlib/data/futoukouStats.tsのコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>SCへの相談、最多は「不登校」（{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              スクールカウンセラー（SC）への相談内容の内訳（{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}、相談件数計{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.total.toLocaleString()}件）で最も多いのは「{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].label}」（{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].count.toLocaleString()}件・{FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].percent}%）でした。この件数には児童生徒本人だけでなく保護者や教職員からの相談も含まれ、対象校種の限定表記はありません。SCはいじめ・虐待・発達障害・ヤングケアラーなど幅広い相談にも対応しています。
+            </div>
+            <NewsStatsChart
+              stats={[...FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories]
+                .sort((a, b) => b.percent - a.percent)
+                .slice(0, 5)
+                .map((c) => ({ label: c.label, value: c.percent, unit: '%' }))}
+            />
+            <Link href="/data/futoukou/scsoudannaiyou" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

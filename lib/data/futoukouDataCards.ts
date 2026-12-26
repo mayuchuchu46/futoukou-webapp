@@ -65,6 +65,7 @@ import {
   FUTOUKOU_ABSENCE_OVER_90DAYS_R7,
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
+  FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1270,6 +1271,28 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '設置率（R8）', value: 64.4, unit: '%' },
         { label: '利用率（R7）', value: FUTOUKOU_SUPPORT_CENTER_USAGE_R7.elementaryAndJuniorHigh.percent, unit: '%' },
       ],
+    },
+  },
+  {
+    // 2026-12-27追加。既存のSC・SSW関連カード（'scssw'＝配置率、'scsswyosan'＝配置予算、
+    // 'sswzouka'＝SSWの対応件数の伸び等）は「配置の広がり」「予算」「対応件数の推移」を
+    // 扱ってきたが、こちらはSCが実際に受けている相談の「中身」の内訳という新しい切り口。
+    // 出典・検証経緯はlib/data/futoukouStats.tsのFUTOUKOU_SC_SOUDAN_NAIYOU_R6のコメント
+    // 参照。
+    slug: 'scsoudannaiyou',
+    addedAt: '2026-12-27',
+    title: 'SCへの相談、最も多いのは「不登校」',
+    headlineValue: `${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].percent}%`,
+    headlineLabel: `スクールカウンセラー（SC）への相談内容（${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}、相談件数計${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.total.toLocaleString()}件）のうち、最も多いのは「${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].label}」`,
+    description: `文部科学省が公表しているスクールカウンセラー（SC）への相談内容の内訳（${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}、相談件数計${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.total.toLocaleString()}件）によると、最も多いのは「${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].label}」で${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].count.toLocaleString()}件（${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].percent}%）でした。この件数には児童生徒本人だけでなく保護者や教職員からの相談も含まれており、1回の相談が複数項目に該当する場合は主となる項目1つのみをカウントしています（対象校種の限定表記はありませんでした）。SCは不登校以外にも、いじめ・虐待・発達障害・ヤングケアラーなど幅広い相談に対応していることもわかります。`,
+    tweetText: `スクールカウンセラーへの相談内容（${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}、計${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.total.toLocaleString()}件）、最多は「${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].label}」で${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories[0].percent}%（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: `スクールカウンセラーへの相談内容、割合が高い上位5項目（${FUTOUKOU_SC_SOUDAN_NAIYOU_R6.label}）。`,
+      stats: [...FUTOUKOU_SC_SOUDAN_NAIYOU_R6.categories]
+        .sort((a, b) => b.percent - a.percent)
+        .slice(0, 5)
+        .map((c) => ({ label: c.label, value: c.percent, unit: '%' })),
     },
   },
 ];
