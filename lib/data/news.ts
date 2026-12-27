@@ -220,6 +220,18 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: 'local',
   },
   {
+    id: 'fujisoft-mext-futoko-shien-model-jissho-2026-12',
+    date: '2026-12-18',
+    addedAt: '2026-12-28',
+    title:
+      '富士ソフト、文科省の実証事業に5年連続選定――教育データ活用した不登校支援改善モデルを検証へ',
+    summary:
+      'こどもとIT（Impress Watch）の報道によると、富士ソフト株式会社は2026年12月18日、文部科学省の「次世代の学校・教育現場を見据えた先端技術の利活用推進」実証事業に、2022年度から5年連続で選定されたと発表しました。今回のテーマは教育データを活用した不登校児童生徒支援の改善モデルの構築・検証で、同社の教育メタバース「FAMcampus」のデータを統合・可視化し、児童生徒の状態の変化を支援施策の改善に役立てる取り組みを2027年3月19日まで行うとしています。具体的な実施校や自治体名は記事では確認できていません。',
+    sourceName: 'こどもとIT（Impress Watch）',
+    sourceUrl: 'https://edu.watch.impress.co.jp/docs/news/2165965.html',
+    category: 'policy',
+  },
+  {
     id: 'tochigi-nikko-imaichi-koko-engaku-jugyo-2026-12',
     date: '2026-12-17',
     addedAt: '2026-12-22',
