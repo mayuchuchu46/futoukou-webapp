@@ -60,6 +60,7 @@ import {
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
+  FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -456,6 +457,27 @@ export default function FutoukouDataPage() {
             <YearTrendChart data={attendanceCountedOutsideTrendData} unit="人" />
             <Link href="/data/futoukou/shussekisuii" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このグラフだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-29追加。上の2件は「学校外の機関等での出席扱い」側の人数だったが、
+              こちらは別の指標である「自宅でのICT等を活用した学習」側の出席扱い人数の
+              令和7年度版（出典・相互確認の経緯はlib/data/futoukouStats.tsの
+              FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7のコメント参照）。両者には重複が
+              あり得る点を本文に明記した。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>自宅のICT学習を「出席扱い」に、前年度比8.7%増</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              学校外の機関等とは別に、自宅でのICT等を活用した学習活動を指導要録上出席扱いとされた小・中学生は、{FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label}に{FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current.toLocaleString()}人（前年度{FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev.toLocaleString()}人、約{FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.increasePercent}%増）でした。出典資料には、学校外の機関等での出席扱いと自宅ICT学習での出席扱いは重複もあり得ると注記されています。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.prevLabel, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev, unit: '人' },
+                { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current, unit: '人' },
+              ]}
+            />
+            <Link href="/data/futoukou/ictshusseki" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
             </Link>
           </div>
 

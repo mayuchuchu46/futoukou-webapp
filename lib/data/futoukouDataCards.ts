@@ -66,6 +66,7 @@ import {
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
+  FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1293,6 +1294,29 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         .sort((a, b) => b.percent - a.percent)
         .slice(0, 5)
         .map((c) => ({ label: c.label, value: c.percent, unit: '%' })),
+    },
+  },
+  {
+    // 2026-12-29追加。既存の'shusseki'カード（学校外の機関等＋自宅ICT学習の出席扱い、
+    // R6単年）・'shussekisuii'カード（学校外の機関等のみ、R1〜R6の経年推移）の続き。
+    // 今回は「自宅でのICT等を活用した学習」側の令和7年度の値を追加する切り口（出典・
+    // 相互確認の経緯はlib/data/futoukouStats.tsのFUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7の
+    // コメント参照）。「学校外の機関等」の人数とは別の指標で、両者には重複があり得る点を
+    // 出典資料の脚注どおり本文に明記した。
+    slug: 'ictshusseki',
+    addedAt: '2026-12-29',
+    title: '自宅のICT学習を「出席扱い」に、前年度比8.7%増',
+    headlineValue: `${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current.toLocaleString()}人`,
+    headlineLabel: `自宅でのICT等を活用した学習活動を指導要録上出席扱いとした児童生徒数（小・中学校、${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label}、前年度${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev.toLocaleString()}人）`,
+    description: `不登校の子が自宅でICT等（オンライン教材やタブレット学習など）を使って学習した場合に、学校がそれを「指導要録上出席扱い」と認める制度があります。文部科学省の調査によると、${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label}にこの仕組みで出席扱いとされた小・中学生は${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current.toLocaleString()}人（前年度${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev.toLocaleString()}人、約${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.increasePercent}%増）で、内訳は小学校${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.elementary.toLocaleString()}人・中学校${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.juniorHigh.toLocaleString()}人でした（特別支援学校〔小・中学部〕は${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.specialNeeds.current}人）。これは「学校外の機関等で相談・指導を受けて出席扱いになった」人数（小・中学校43,794人）とは別の指標で、出典資料には両者が重複する場合もあると注記されています。自宅からでも学びを「出席」として認める仕組みが、少しずつ広がっていることがうかがえます。`,
+    tweetText: `自宅でICT等を使って学習し「出席扱い」になった不登校の小中学生は${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current.toLocaleString()}人（${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label}、前年度比約${FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.increasePercent}%増）。学校の外からでも「出席」を認める仕組みが広がっています（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: '自宅でのICT等を活用した学習活動を指導要録上出席扱いとした児童生徒数（小・中学校計）。',
+      stats: [
+        { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.prevLabel, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev, unit: '人' },
+        { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current, unit: '人' },
+      ],
     },
   },
 ];
