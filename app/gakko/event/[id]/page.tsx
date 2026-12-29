@@ -120,13 +120,19 @@ export default async function EventDetailPage({
         ...(event.format === 'venue' && event.prefecture
           ? { location: { '@type': 'Place', name: event.prefecture, address: { '@type': 'PostalAddress', addressRegion: event.prefecture, addressCountry: 'JP' } } }
           : { location: { '@type': 'VirtualLocation', url: event.url } }),
-        offers: {
-          '@type': 'Offer',
-          price: event.fee,
-          priceCurrency: 'JPY',
-          url: event.url,
-          availability: 'https://schema.org/InStock',
-        },
+        // 2026-12-29追加：参加費が一次情報で未確認（fee: null）のイベントは、
+        // schema.orgのOfferに不正確な価格を出さないよう、offers自体を省略する。
+        ...(event.fee !== null
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: event.fee,
+                priceCurrency: 'JPY',
+                url: event.url,
+                availability: 'https://schema.org/InStock',
+              },
+            }
+          : {}),
         url,
       }
     : null;
@@ -196,6 +202,21 @@ export default async function EventDetailPage({
                 }}
               >
                 無料
+              </span>
+            )}
+            {event.fee === null && (
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: 'var(--slate-bg)',
+                  color: 'var(--slate-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                参加費要確認
               </span>
             )}
           </div>

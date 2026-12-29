@@ -245,6 +245,25 @@ export default function EventExplorer({
                       >
                         無料
                       </span>
+                    ) : e.fee === null ? (
+                      // 2026-12-29追加：一次情報に参加費の記載が見当たらない候補も、
+                      // 他の要件（不登校との関連・日時・会場・申込URL・運営主体）を
+                      // 満たしていれば掲載できるようにした（feeがnullの場合）。
+                      // 「無料」「有料」のどちらかに推測で寄せず、未確認であることが
+                      // 分かるバッジにする（具体的な案内はカード下部のfeeLabelを参照）。
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                          background: 'var(--slate-bg)',
+                          color: 'var(--slate-text)',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        参加費要確認
+                      </span>
                     ) : (
                       // 2026-12-08、UI改善：有料イベントはこれまでバッジが無く、本文末尾の
                       // 「参加費：◯◯円」まで読まないと有料だと分からなかった。一覧を

@@ -33,8 +33,11 @@ export type FutokoEvent = {
   eventDate: string | null; // 'YYYY-MM-DD'。オンデマンド（期間無制限）はnull
   eventDateLabel: string; // 表示用（日時・曜日・時間帯）
   applicationDeadline: string | null; // 'YYYY-MM-DD'
-  fee: number; // 円。無料は0
-  feeLabel: string; // 表示用（「無料」「5,500円（税込）」等）
+  // 円。無料は0。一次情報に参加費の記載が一切見当たらない場合はnull
+  // （2026-12-29、運用ルール変更。推測で0円＝無料等と入れず、未確認はnullのまま
+  // 明示する。feeLabelには「要問い合わせ」等、未確認であること自体を表示する）。
+  fee: number | null;
+  feeLabel: string; // 表示用（「無料」「5,500円（税込）」「参加費：要問い合わせ（…）」等）
   description: string;
   url: string;
   sourceLabel: string; // 出典（裏取り用）
@@ -328,6 +331,146 @@ export const EVENTS: FutokoEvent[] = [
     sourceLabel: '板橋区教育委員会公式サイト・チラシPDF（tirashi0206.pdf）',
     sourceUrl: 'https://www.city.itabashi.tokyo.jp/kyoikuiinkai/1055109/1059111.html',
     note: '申込フォームによる事前申込が必要（定員80名、先着順、キャンセルが出れば期間内は再度受付）。申込期間2027年1月12日〜1月31日。一時保育（小学3年生まで）は別途申込（申込期間1月12日〜1月22日）。',
+  },
+
+  // 2026-12-29追加：以下5件は、過去の調査で不登校との関連・日時・会場・申込URL・
+  // 運営主体（いずれも自治体）は確認済みだが、参加費のみ一次情報に記載が見当たらず
+  // 長期保留になっていた候補。2026-12-29のユーザー了承により運用ルール7を変更し、
+  // 参加費が未確認であること自体を正直にfeeLabelへ明記したうえで掲載する
+  // （feeはnull。推測で0円＝無料等とはしない）。詳細な確認経緯はプロジェクトドキュメント
+  // futoukou-event-page-content-plan.mdの「2026-12-11」〜「2026-12-29」追記を参照。
+  {
+    id: 'sapporo-hogosha-koryukai-2027-02-04',
+    title: '不登校の心配のある児童生徒の保護者交流会（第2回）',
+    organizer: '札幌市教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '北海道',
+    eventDate: '2027-02-04',
+    eventDateLabel: '2027年2月4日(木) 13:30〜15:45',
+    applicationDeadline: '2027-01-22',
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '札幌市在住で、不登校またはその心配のある小中学生の保護者を対象にした交流会。ちえりあ6階講堂（札幌市）にて。定員120名。',
+    url: 'https://www.city.sapporo.jp/s338/160663.html',
+    sourceLabel: '札幌市公式サイト・チラシPDF',
+    sourceUrl: 'https://www.city.sapporo.jp/s338/160663.html',
+    note: '申込期間：2026年12月9日〜2027年1月22日。参加費の記載は案内ページ・チラシPDFのいずれにも見当たらなかった（駐車場の「2時間無料」の記載とは別）。',
+  },
+  {
+    id: 'setagaya-soudankai-2027-01-21',
+    title: '不登校保護者相談会（1月回・北沢区民会館）',
+    organizer: '世田谷区教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-01-21',
+    eventDateLabel: '2027年1月21日(木)',
+    applicationDeadline: '2026-12-31',
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '不登校に悩む保護者を対象にした個別相談会（抽選制）。北沢区民会館（東京都世田谷区）にて。',
+    url: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    sourceLabel: '世田谷区公式サイト・チラシPDF',
+    sourceUrl: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    note: '申込はオンライン予約フォーム（開催日4週間前午前9時〜3週間前午後5時の抽選制）。参加費の記載は案内ページ・チラシPDFのいずれにも見当たらなかった。',
+  },
+  {
+    id: 'setagaya-soudankai-2027-02-12',
+    title: '不登校保護者相談会（2月回・教育総合センター「にじ」）',
+    organizer: '世田谷区教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-02-12',
+    eventDateLabel: '2027年2月12日(金)',
+    applicationDeadline: '2027-01-22',
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '不登校に悩む保護者を対象にした個別相談会（抽選制）。教育総合センター「にじ」（東京都世田谷区）にて。',
+    url: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    sourceLabel: '世田谷区公式サイト・チラシPDF',
+    sourceUrl: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    note: '申込はオンライン予約フォーム（開催日4週間前午前9時〜3週間前午後5時の抽選制）。参加費の記載は案内ページ・チラシPDFのいずれにも見当たらなかった。',
+  },
+  {
+    id: 'setagaya-soudankai-2027-03-05',
+    title: '不登校保護者相談会（3月回・教育総合センター「にじ」）',
+    organizer: '世田谷区教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-03-05',
+    eventDateLabel: '2027年3月5日(金)',
+    applicationDeadline: '2027-02-12',
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '不登校に悩む保護者を対象にした個別相談会（抽選制）。教育総合センター「にじ」（東京都世田谷区）にて。',
+    url: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    sourceLabel: '世田谷区公式サイト・チラシPDF',
+    sourceUrl: 'https://www.city.setagaya.lg.jp/01300/23742.html',
+    note: '申込はオンライン予約フォーム（開催日4週間前午前9時〜3週間前午後5時の抽選制）。参加費の記載は案内ページ・チラシPDFのいずれにも見当たらなかった。',
+  },
+  {
+    id: 'mie-hogosha-soudankai-9',
+    title: '不登校の子どもの保護者相談会（第9回）',
+    organizer: '三重県教育委員会事務局生徒指導課不登校支援班',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '三重県',
+    eventDate: '2027-01-08',
+    eventDateLabel: '2027年1月8日(金) 13:00〜16:30',
+    applicationDeadline: '2027-01-05',
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '不登校の子どもの保護者等を対象にした相談会。三重県総合教育センター1階・多目的ホール（津市大谷町12番地）にて。',
+    url: 'https://www.pref.mie.lg.jp/TOPICS/m0045700159.htm',
+    sourceLabel: '三重県教育委員会公式サイト',
+    sourceUrl: 'https://www.pref.mie.lg.jp/TOPICS/m0045700159.htm',
+    note: '申込はフォーム・電話・メールいずれか。参加費の記載は公式ページ本文に見当たらなかった。',
+  },
+  {
+    id: 'shizuoka-webseminar-2',
+    title: '続・不登校のこどもに寄り添うということ〜自己肯定感を育む〜（保護者向けWebセミナー第2回）',
+    organizer: '静岡県（不登校支援ポータルサイト）',
+    target: 'parent',
+    format: 'online',
+    prefecture: null,
+    eventDate: '2027-01-30',
+    eventDateLabel: '2027年1月30日(土)',
+    applicationDeadline: null,
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '静岡県内在住の保護者・教育関係者向けオンラインWebセミナー第2回。自己肯定感を育むことをテーマにした、不登校の子どもに寄り添うための講座。',
+    url: 'https://www.pref.shizuoka.jp/kodomokyoiku/kyoiku/futokoshien/1063503/1086912.html',
+    sourceLabel: '静岡県公式サイト（不登校支援ポータルサイト）',
+    sourceUrl: 'https://www.pref.shizuoka.jp/kodomokyoiku/kyoiku/futokoshien/1063503/1086912.html',
+    note: '参加費の記載はページ本文・関連チラシPDFのいずれにも見当たらなかった。申込方法の詳細は公式ページを参照。',
+  },
+  {
+    id: 'toshima-tokoshien-gakkyu-setsumeikai',
+    title: '登校支援学級説明会',
+    organizer: '豊島区教育委員会',
+    target: 'parent',
+    format: 'venue',
+    prefecture: '東京都',
+    eventDate: '2027-03-03',
+    eventDateLabel: '2027年3月3日(水) 16:00〜17:00',
+    applicationDeadline: null,
+    fee: null,
+    feeLabel: '参加費：要問い合わせ（一次情報に記載なし、申込時にご確認ください）',
+    description:
+      '子どもの登校しぶりや不登校で悩む保護者を対象とした説明会。区立小中学校に在籍または区内在住の不登校・不登校傾向の児童生徒の保護者が対象。豊島区立教育センター第1研修室にて。申し込み不要。',
+    url: 'https://www.city.toshima.lg.jp/documents/55280/20260515162244.pdf',
+    sourceLabel: '豊島区教育委員会 令和8年度報告資料（公式PDF）',
+    sourceUrl: 'https://www.city.toshima.lg.jp/documents/55280/20260515162244.pdf',
+    note: '参加費の記載は本文に見当たらなかった（「申し込み不要」は申込の要否であり参加費とは別）。',
   },
 
   // ── 専門職・支援者向け ──────────────────────────
