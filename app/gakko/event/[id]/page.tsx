@@ -234,11 +234,15 @@ export default async function EventDetailPage({
               {event.prefecture ? `・会場：${event.prefecture}` : ''}
             </div>
             {event.note && <div className="muted" style={{ fontSize: 12 }}>{event.note}</div>}
+            {/* 2026-12-29、「申し込み詳細はこちら、が1番目立ってるけど、これ離脱増やし
+                ちゃうから」との指摘を受けてbtn-primary（濃い緑の全幅ボタン）から
+                btn-secondary（白背景＋緑枠の控えめなボタン）に変更。外部の申込ページへの
+                導線自体は残しつつ、サイト離脱を誘うほど目立たせないようにする。 */}
             <a
               href={event.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-secondary"
               style={{ textDecoration: 'none', width: '100%', textAlign: 'center' }}
             >
               {current ? '申し込み・詳細はこちら ›' : '主催者サイトで確認する ›'}
