@@ -90,6 +90,18 @@ export type NewsItem = {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'osaka-sc-haichi-kakudai-futoko-genshou-2026-12',
+    date: '2026-12-29',
+    addedAt: '2026-12-29',
+    title:
+      '大阪府、政令市以外の公立小学校で不登校児童数が減少に転じる――後押しはスクールカウンセラーの配置拡充',
+    summary:
+      '共同通信の報道によると、不登校の児童が全国的に増加するなか、大阪府内の政令指定都市を除く公立小学校では、不登校の児童数が減少に転じたことが2026年12月29日までに分かりました。記事はその後押しとして、全国水準を上回るスクールカウンセラー（SC）の配置拡充を挙げており、大阪府は児童を守る体制強化を進めているとしています。具体的な児童数の推移やSCの配置人数などの詳細は、記事全文（有料部分）では確認できていません。',
+    sourceName: '共同通信（琉球新報デジタル配信）',
+    sourceUrl: 'https://ryukyushimpo.jp/kyodo/entry-5668508.html',
+    category: 'local',
+  },
+  {
     id: 'shizuoka-shiritsu-chugakko-kyodai-ijime-futoko-2026-12',
     date: '2026-12-25',
     addedAt: '2026-12-25',
