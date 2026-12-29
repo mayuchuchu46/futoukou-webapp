@@ -289,6 +289,15 @@ export default async function EventDetailPage({
               prefectureが無いイベントでは出さない）。 */}
           {event.prefecture && <PrefectureRelatedCard prefecture={event.prefecture} />}
 
+          {/* 2026-12-29、「各イベントページにも、イベント登録する誘導ボタンつけて」との
+              指摘を受けて追加。一覧（EventExplorer.tsx）・トップ/サイドバー
+              （EventsCalendarTeaser.tsx）には既にある投稿導線が、個別ページには
+              無かった。自分のイベントを探してこのページに辿り着いた主催者が、
+              「自分も載せたい」と思った時にその場で投稿できるようにする。 */}
+          <Link href="/gakko/event/submit" className="btn-secondary" style={{ textAlign: 'center', width: '100%' }}>
+            イベント・セミナーを投稿する
+          </Link>
+
           <Link href="/gakko?type=event" className="btn-secondary">ほかのイベント・セミナーを見る</Link>
         </div>
         <PcSidebar />
