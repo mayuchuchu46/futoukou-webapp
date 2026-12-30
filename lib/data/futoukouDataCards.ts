@@ -67,6 +67,7 @@ import {
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
   FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
+  FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1316,6 +1317,32 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
       stats: [
         { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.prevLabel, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.prev, unit: '人' },
         { label: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.label, value: FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7.elementaryAndJuniorHigh.current, unit: '人' },
+      ],
+    },
+  },
+  {
+    // 2026-12-31追加。既存のR7関連カード（r7saishin・r7shinki・r7keizoku・r7soudan・
+    // r7gakunen・r7todouhuken・r7koukou・r7chouki・ictshusseki）はいずれも小・中学校
+    // （または小・中・高）全体の数字を扱っているが、こちらは「特別支援学校（小・中学部）」
+    // という学校種に絞った不登校児童生徒数。全体の増加率が1.1%まで鈍化している
+    // （r7saishinカード参照）のに対し、この学校種だけは19.9%増と際立って高い伸びを示し、
+    // 過去最多を更新したという、本サイトでまだ扱っていない新しい切り口（出典・相互確認の
+    // 経緯はlib/data/futoukouStats.tsのFUTOUKOU_SPECIAL_SUPPORT_SURGE_R7のコメント参照）。
+    slug: 'tokushien',
+    addedAt: '2026-12-31',
+    title: '特別支援学校の不登校、1年で19.9%増え過去最多',
+    headlineValue: `${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total.toLocaleString()}人`,
+    headlineLabel: `特別支援学校（小・中学部）における不登校児童生徒数（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}、前年度${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal.toLocaleString()}人から${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.increasePercent}%増、過去最多）`,
+    description: `文部科学省の${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}調査によると、特別支援学校（小・中学部）の不登校児童生徒数は${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total.toLocaleString()}人（前年度${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal.toLocaleString()}人）で過去最多を更新しました。増加率は${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.increasePercent}%で、前年度の増加率（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevIncreasePercent}%）を上回っています。内訳は小学部${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.elementary.toLocaleString()}人（前年度${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevElementary.toLocaleString()}人）、中学部${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.juniorHigh.toLocaleString()}人（前年度${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevJuniorHigh.toLocaleString()}人）で、1,000人当たりでは${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.per1000.toFixed(1)}人（前年度${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevPer1000}人）です。小・中・特別支援学校全体の不登校児童生徒数の増加率が${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.overallIncreasePercent}%まで鈍化する中、特別支援学校だけは際立って高い伸びを見せています。`,
+    tweetText: `特別支援学校（小・中学部）の不登校児童生徒数は${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total.toLocaleString()}人。前年度（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal.toLocaleString()}人）から${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.increasePercent}%増え、過去最多を更新しました。全体の伸び（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.overallIncreasePercent}%増）と比べ際立って大きい増加率です（文部科学省）。`,
+    chart: {
+      type: 'bars',
+      caption: '特別支援学校（小・中学部）の不登校児童生徒数（全体・小学部・中学部別）。',
+      stats: [
+        { label: `全体（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevLabel}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal, unit: '人' },
+        { label: `全体（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total, unit: '人' },
+        { label: `小学部（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.elementary, unit: '人' },
+        { label: `中学部（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.juniorHigh, unit: '人' },
       ],
     },
   },

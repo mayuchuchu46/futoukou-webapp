@@ -61,6 +61,7 @@ import {
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
   FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
+  FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -385,6 +386,29 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/chutai" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2026-12-31追加。上の学年別・都道府県別・高校生のカードはいずれも小・中学校
+              （または高校）全体を扱っているが、こちらは「特別支援学校（小・中学部）」と
+              いう学校種に絞ったカード。全体の増加率（1.1%）に比べ際立って高い19.9%増・
+              過去最多という、本サイトでまだ扱っていない切り口（出典・相互確認の経緯は
+              lib/data/futoukouStats.tsのFUTOUKOU_SPECIAL_SUPPORT_SURGE_R7のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>特別支援学校の不登校、1年で19.9%増え過去最多</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              特別支援学校（小・中学部）の不登校児童生徒数は{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total.toLocaleString()}人（前年度{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal.toLocaleString()}人）で過去最多を更新。増加率{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.increasePercent}%は、小・中・特支全体の増加率（{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.overallIncreasePercent}%）と比べて際立って高くなっています。内訳は小学部{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.elementary.toLocaleString()}人・中学部{FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.juniorHigh.toLocaleString()}人です。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: `全体（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevLabel}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.prevTotal, unit: '人' },
+                { label: `全体（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total, unit: '人' },
+                { label: '小学部', value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.elementary, unit: '人' },
+                { label: '中学部', value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.juniorHigh, unit: '人' },
+              ]}
+            />
+            <Link href="/data/futoukou/tokushien" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
