@@ -102,6 +102,24 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: 'local',
   },
   {
+    id: 'mext-r9-yosan-futoko-ijime-109oku-shien-center-2026-12',
+    date: '2026-12-28',
+    addedAt: '2026-12-31',
+    title:
+      '文科省の2027年度予算案、不登校・いじめ対策に109億円――校内教育支援センターの支援員配置を5,000校に拡充へ',
+    summary:
+      '教育専門メディア「リセード」の報道によると、文部科学省は2027年度（令和9年度）予算案を公表し、不登校・いじめ対策等の推進に109億円を計上したことが2026年12月28日に分かりました。このなかで、学校内に設ける「校内教育支援センター」の支援員の配置を5,000校に拡充するほか、保護者への相談支援体制を強化するとしています。この予算案に基づく他の不登校関連施策の詳細や、前年度からの増減額は記事では確認できていません。',
+    sourceName: 'リセード（ReseEd）',
+    sourceUrl: 'https://reseed.resemom.jp/article/2026/12/28/14889.html',
+    category: 'policy',
+    headline: {
+      value: '109億円',
+      label: '文科省の2027年度予算案で「不登校・いじめ対策等の推進」に計上された額',
+    },
+    // summaryに「校内教育支援センター」と明記されているため設定（2026-12-31）。
+    relatedThemeWord: '教育支援センター',
+  },
+  {
     id: 'shizuoka-shiritsu-chugakko-kyodai-ijime-futoko-2026-12',
     date: '2026-12-25',
     addedAt: '2026-12-25',
