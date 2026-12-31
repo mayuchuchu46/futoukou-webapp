@@ -192,6 +192,22 @@ export const NEWS_ITEMS: NewsItem[] = [
     relatedThemeWord: 'いじめ',
   },
   {
+    id: 'hakodate-ijime-futoko-judai-jitai-2026-12',
+    date: '2026-12-22',
+    addedAt: '2027-01-01',
+    title:
+      '函館市の子ども1人、いじめで不登校に――市教委が「重大事態」に認定、今後調査へ',
+    summary:
+      '北海道新聞の報道によると、函館市教育委員会は2026年12月22日、同市内の学校に通う子ども1人が深刻ないじめを受けて不登校になったとして、いじめ防止対策推進法に基づく「重大事態」に1件認定したことを明らかにしました。市教委は今後調査を進める方針です。学校名やいじめの具体的な時期・内容、調査の詳細は、記事の有料部分のため確認できていません。',
+    sourceName: '北海道新聞',
+    sourceUrl: 'https://www.hokkaido-np.co.jp/article/1431715/',
+    category: 'other',
+    // 記事本文に「いじめ」と、それが子どもの不登校の背景になったことが明記されているため設定（2027-01-01）。
+    relatedThemeWord: 'いじめ',
+    // lib/data/freeSchools.tsに函館市のフリースクール（函館圏フリースクールすまいる等）があるため設定（2027-01-01）。
+    relatedMunicipality: { prefecture: '北海道', city: '函館市' },
+  },
+  {
     id: 'saitama-futoko-shochu-kashin-2026-12',
     date: '2026-12-21',
     addedAt: '2026-12-24',
