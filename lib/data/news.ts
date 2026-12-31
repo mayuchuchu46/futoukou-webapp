@@ -157,6 +157,23 @@ export const NEWS_ITEMS: NewsItem[] = [
     relatedMunicipality: { prefecture: '神奈川県', city: '横浜市' },
   },
   {
+    id: 'neyagawa-setsunan-manabi-tayouka-gakko-2026-12',
+    date: '2026-12-23',
+    addedAt: '2026-12-31',
+    title:
+      '大阪府寝屋川市、摂南大学キャンパス内に「学びの多様化学校」を2027年4月開設へ――対象は市立中学生、定員は各学年10人程度',
+    summary:
+      '学校法人常翔学園は2026年12月23日、摂南大学と大阪府寝屋川市が連携し、同大学寝屋川キャンパス内に中学生を対象とした「学びの多様化学校」を2027年4月に開設すると発表しました（現在、国に申請中）。対象は寝屋川市内在住の中学1～3年生のうち、不登校など特別な理由で入級を希望する生徒で、定員は各学年10人程度・計3学級。生徒は市立第二中学校に転籍したうえで通う形になり、個別指導を中心とした少人数での学習やオンライン授業に対応するほか、標準服の指定はなく、昼食は大学内の食堂を利用する方針です。',
+    sourceName: 'ICT教育ニュース（ict-enews.net）',
+    sourceUrl: 'https://ict-enews.net/2026/12/25josho/',
+    category: 'local',
+    // summaryに「学びの多様化学校」と明記しており、THEME_SYNONYMS（lib/searchTags.ts）で
+    // 「不登校特例校」の同義語として扱われているため設定（2026-12-31）。
+    relatedThemeWord: '不登校特例校',
+    // lib/data/freeSchools.tsに寝屋川市のフリースクール（SeedLingPrism）があるため設定（2026-12-31）。
+    relatedMunicipality: { prefecture: '大阪府', city: '寝屋川市' },
+  },
+  {
     id: 'ibaraki-daigaku-fuzokusho-ijime-daisansha-houkoku-2026-12',
     date: '2026-12-22',
     addedAt: '2026-12-24',
