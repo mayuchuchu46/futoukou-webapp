@@ -68,6 +68,7 @@ import {
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
   FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
   FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7,
+  FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1343,6 +1344,32 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: `全体（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.total, unit: '人' },
         { label: `小学部（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.elementary, unit: '人' },
         { label: `中学部（${FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.label}）`, value: FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7.juniorHigh, unit: '人' },
+      ],
+    },
+  },
+  {
+    // 2027-01-01追加。既存カードは「問題行動・不登校等調査」（悉皆調査）の数字が
+    // 中心だが、本カードは出典が異なる文部科学省委託のサンプル調査（詳細・注意点は
+    // lib/data/futoukouStats.tsのFUTOUKOU_DEVELOPMENTAL_DISABILITY_R6のコメント
+    // 参照）。「発達障害等のある子の不登校率は高いのか」という本サイトでまだ扱って
+    // いない切り口だが、全国代表値ではないサンプル調査である旨をタイトル・本文の
+    // 両方で明記する。
+    slug: 'hattatsushougai',
+    addedAt: '2027-01-01',
+    title: '発達障害等のある子の不登校率、全体の約3.6倍（文科省サンプル調査）',
+    headlineValue: `${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent}%`,
+    headlineLabel: `発達障害等に該当する児童生徒の不登校率（全児童生徒は${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent}%、令和6年度の状況・令和7年度文部科学省委託調査）`,
+    description: `文部科学省が委託した調査（全国${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyRequestedSchools.toLocaleString()}校に依頼し、${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyRespondedSchools}校が回答＝回答率${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyResponseRatePercent}%）によると、発達障害（疑い含む）に関する特別支援学級在籍・通級指導・特別な教育的支援の求めのいずれかに該当する児童生徒の不登校率は${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent}%で、全児童生徒の${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent}%と比べて約${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.ratioVsAllStudents}倍でした（倍率はどうする先生による独自試算）。ただし本調査は悉皆調査ではなく、資料自身も「回答は地方によってばらつきがあり、結果が一部の地方に偏っている可能性がある」と注意しており、対象も小・中学校のみ（高校は含まず）です。全国の確定値として扱える数字ではない点にご注意ください。`,
+    tweetText: `文科省委託調査によると、発達障害等に該当する子の不登校率は${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent}%。全児童生徒（${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent}%）の約${FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.ratioVsAllStudents}倍です（※回答率27.5%のサンプル調査、全国代表値ではありません）。`,
+    chart: {
+      type: 'bars',
+      caption: '不登校率（%）。発達障害等に該当する区分別の内訳と、全児童生徒との比較。',
+      stats: [
+        { label: '全児童生徒', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent, unit: '%' },
+        { label: '特別支援学級在籍', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.specialClass.total.percent, unit: '%' },
+        { label: '通級指導を受けていた', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.resourceRoom.total.percent, unit: '%' },
+        { label: '通常学級・支援の求めあり', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.regularClassNeedsSupport.total.percent, unit: '%' },
+        { label: 'いずれか該当（計）', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent, unit: '%' },
       ],
     },
   },

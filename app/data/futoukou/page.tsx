@@ -62,6 +62,7 @@ import {
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
   FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
   FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7,
+  FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6,
   FUTOUKOU_SOURCE,
   FUTOUKOU_SOURCE_R7,
 } from '@/lib/data/futoukouStats';
@@ -409,6 +410,30 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/tokushien" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2027-01-01追加。「誰が多いか」の切り口の一つとして、発達障害等のある子の
+              不登校率を追加。ただし出典は上のカードとは別の、文部科学省委託の
+              サンプル調査（悉皆調査ではない）。全国代表値ではない旨を本文で明記する
+              （詳細・相互確認の経緯はlib/data/futoukouStats.tsの
+              FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>発達障害等のある子の不登校率、全体の約{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.ratioVsAllStudents}倍（文科省サンプル調査）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              文部科学省が委託した調査（{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.label}）によると、発達障害（疑い含む）に関する特別支援学級在籍・通級指導・特別な教育的支援の求めのいずれかに該当する児童生徒の不登校率は{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent}%で、全児童生徒（{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent}%）の約{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.ratioVsAllStudents}倍でした（倍率はどうする先生独自試算）。ただしこの調査は悉皆調査ではなく、全国{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyRequestedSchools.toLocaleString()}校に依頼し{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyRespondedSchools}校が回答した（回答率{FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.surveyResponseRatePercent}%）サンプル調査で、資料自身も「結果が一部の地方に偏っている可能性がある」と注意しています。対象も小・中学校のみ（高校は含みません）。全国の確定値ではない点にご注意ください。
+            </div>
+            <NewsStatsChart
+              stats={[
+                { label: '全児童生徒', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.allStudents.total.percent, unit: '%' },
+                { label: '特別支援学級在籍', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.specialClass.total.percent, unit: '%' },
+                { label: '通級指導を受けていた', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.resourceRoom.total.percent, unit: '%' },
+                { label: '通常学級・支援の求めあり', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.regularClassNeedsSupport.total.percent, unit: '%' },
+                { label: 'いずれか該当（計）', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent, unit: '%' },
+              ]}
+            />
+            <Link href="/data/futoukou/hattatsushougai" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>
