@@ -99,6 +99,15 @@ export default async function EventDetailPage({
   const todayJst = todayJstDateString();
   const current = isEventCurrent(event, todayJst);
 
+  // 2027-01-01追加、「場所のマップ」との要望を受けて。会場開催（format==='venue'）
+  // イベントのみ対象。FutokoEventには番地までの確認済み住所フィールドが無いため、
+  // /gakko/school/[no]等の他の施設系ページと同じ考え方で、主催者名＋都道府県で
+  // マップ検索する（架空の住所を作らない。ピンの精度は住所そのものより落ちる）。
+  // APIキー不要のGoogleマップ埋め込み（maps.google.com/maps?...&output=embed）を利用。
+  const mapQuery = event.format === 'venue' && event.prefecture
+    ? `${event.organizer} ${event.prefecture}`
+    : null;
+
   // schema.org/Event構造化データ。Googleのイベント構造化データガイドラインでは
   // startDateが必須のため、開催日が確定しているイベント（オンデマンド配信等、
   // eventDateがnullのものを除く）にのみ付与する（/gakko/school/[no]のJSON-LDと
@@ -255,6 +264,28 @@ export default async function EventDetailPage({
               {event.prefecture ? `・会場：${event.prefecture}` : ''}
             </div>
             {event.note && <div className="muted" style={{ fontSize: 12 }}>{event.note}</div>}
+            {mapQuery && (
+              <div style={{ width: '100%' }}>
+                <iframe
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=k&z=15&output=embed`}
+                  width="100%"
+                  height={200}
+                  style={{ border: 0, borderRadius: 12, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`${event.organizer}の地図`}
+                />
+                <a
+                  href={`https://www.google.com/maps/search/${encodeURIComponent(mapQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="muted"
+                  style={{ fontSize: 12, textDecoration: 'underline', display: 'inline-block', marginTop: 4 }}
+                >
+                  Googleマップで開く ›
+                </a>
+              </div>
+            )}
             {/* 2026-12-29、「申し込み詳細はこちら、が1番目立ってるけど、これ離脱増やし
                 ちゃうから」との指摘を受けてbtn-primary（濃い緑の全幅ボタン）から
                 btn-secondary（白背景＋緑枠の控えめなボタン）に変更。外部の申込ページへの
