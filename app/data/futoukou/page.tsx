@@ -57,6 +57,7 @@ import {
   FUTOUKOU_ICT_MENTAL_HEALTH_CHECK_R8,
   FUTOUKOU_SC_SSW_CASES,
   FUTOUKOU_IJIME_JUUDAIJITAI,
+  FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN,
   FUTOUKOU_BUDGET_EARLY_TRANSITION_R9,
   FUTOUKOU_SUPPORT_CENTER_USAGE_R7,
   FUTOUKOU_SC_SOUDAN_NAIYOU_R6,
@@ -1032,6 +1033,23 @@ export default function FutoukouDataPage() {
               ]}
             />
             <Link href="/data/futoukou/ijimejuudaijitai" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
+              このデータだけをシェアする →
+            </Link>
+          </div>
+
+          {/* 2027-01-02追加。'ijimejuudaijitai'カード（重大事態全体のうち第2号＝長期欠席
+              に関するものが63.8%）の続き。今回は第1号（生命・心身・財産の被害）768件を
+              被害の内容で4区分に分けた内訳を見せる（出典・検証経緯はlib/data/futoukouStats.ts
+              のコメント参照）。 */}
+          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+            <div className="answer-label" style={{ fontSize: 14 }}>いじめ重大事態、被害の内訳は「精神的な被害」が6割超（{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.label}）</div>
+            <div className="qtext" style={{ fontSize: 13 }}>
+              いじめの「重大事態」のうち生命・心身・財産の被害が生じた疑いがあるケース（第1号、{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.total.toLocaleString()}件）を被害の内容で見ると、「{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].label}」が{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].count.toLocaleString()}件（{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].percent}%）で最も多く、次いで「{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[1].label}」{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[1].percent}%、「{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[0].label}」{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[0].percent}%、「{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[3].label}」{FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[3].percent}%と続きます。「精神」は被害の類型としての集計区分で、個別の診断名・症状の詳細を示すものではありません。
+            </div>
+            <NewsStatsChart
+              stats={FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items.map((i) => ({ label: i.label, value: i.percent, unit: '%' }))}
+            />
+            <Link href="/data/futoukou/ijimejuudaijitaitaiyou" style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>
               このデータだけをシェアする →
             </Link>
           </div>

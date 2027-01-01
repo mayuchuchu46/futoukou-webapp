@@ -69,6 +69,7 @@ import {
   FUTOUKOU_ATTENDANCE_COUNTED_ICT_HOME_R7,
   FUTOUKOU_SPECIAL_SUPPORT_SURGE_R7,
   FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6,
+  FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN,
 } from './futoukouStats';
 
 export type FutoukouChartStat = { label: string; value: number; unit: string };
@@ -1371,6 +1372,25 @@ export const FUTOUKOU_DATA_CARDS: FutoukouDataCard[] = [
         { label: '通常学級・支援の求めあり', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.regularClassNeedsSupport.total.percent, unit: '%' },
         { label: 'いずれか該当（計）', value: FUTOUKOU_DEVELOPMENTAL_DISABILITY_R6.anyApplicable.total.percent, unit: '%' },
       ],
+    },
+  },
+  {
+    // 2027-01-02追加。'ijimejuudaijitai'カード（重大事態全体のうち第2号＝長期欠席に関する
+    // ものが63.8%）の続き。今回は第1号（生命・心身・財産の被害、768件）を被害の内容で
+    // 4区分（生命／身体／精神／金品等）に分けた内訳を見せる（出典・検証経緯はfutoukouStats.ts
+    // のコメント参照）。「精神」は被害類型としての集計区分であり、個人の診断名・症状を
+    // 示すものではない点に注意。
+    slug: 'ijimejuudaijitaitaiyou',
+    addedAt: '2027-01-02',
+    title: 'いじめ重大事態、被害の内訳は「精神的な被害」が6割超',
+    headlineValue: `${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].percent}%`,
+    headlineLabel: `いじめ重大事態のうち生命・心身・財産の被害（第1号、${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.total.toLocaleString()}件）の態様別内訳で最も多いのは「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].label}」（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.label}）`,
+    description: `いじめの「重大事態」のうち、長期欠席（不登校に近い区分、第2号）ではなく生命・心身・財産に重大な被害が生じた疑いがある「第1号」（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.total.toLocaleString()}件）を被害の内容で見ると、「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].label}」が${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].count.toLocaleString()}件（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].percent}%）で最も多く、次いで「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[1].label}」${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[1].count.toLocaleString()}件（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[1].percent}%）、「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[0].label}」${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[0].count.toLocaleString()}件（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[0].percent}%）、「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[3].label}」${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[3].count.toLocaleString()}件（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[3].percent}%）と続きます（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.label}、文部科学省）。「精神」は被害の類型としての集計区分であり、個別の診断名や症状の詳細を示すものではありません。`,
+    tweetText: `いじめの「重大事態」のうち、生命・心身・財産に関わる被害（第1号、${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.total.toLocaleString()}件）を内容別に見ると、「${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].label}」が${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items[2].percent}%で最多でした（文部科学省、${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.label}）。`,
+    chart: {
+      type: 'bars',
+      caption: `いじめ重大事態のうち第1号（生命・心身・財産の被害）${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.total.toLocaleString()}件の内訳（${FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.label}）。`,
+      stats: FUTOUKOU_IJIME_JUUDAIJITAI_TYPE1_BREAKDOWN.items.map((i) => ({ label: i.label, value: i.percent, unit: '%' })),
     },
   },
 ];
