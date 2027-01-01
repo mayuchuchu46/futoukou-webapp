@@ -15,7 +15,6 @@ import NewsTeaser from '@/components/NewsTeaser';
 import FutoukouDataTeaser from '@/components/FutoukouDataTeaser';
 import EventsCalendarTeaser from '@/components/EventsCalendarTeaser';
 import KotobaTeaser from '@/components/KotobaTeaser';
-import GohoubiTeaser from '@/components/GohoubiTeaser';
 import GohoubiFeedCard from '@/components/GohoubiFeedCard';
 import MimamoriShindanTeaser from '@/components/MimamoriShindanTeaser';
 import FeaturedGakkoRanking from '@/components/FeaturedGakkoRanking';
@@ -741,7 +740,11 @@ export default function HomeClient({
                         showExtras）の3件目の位置にだけ、最新の「親のご褒美クラブ」
                         投稿を1件差し込む。絞り込み中は出さない（文脈と無関係な投稿が
                         紛れ込むのを避けるため）。 */}
-                    {showExtras && i === 1 && <GohoubiFeedCard />}
+                    {/* 2027-01-01、「親のご褒美クラブはイマイチだから、この機能削除して
+                        いい」との指摘を受けて非表示化。/gohoubi関連のページ・API・
+                        投稿データ自体は残したまま、入口（このフィード挿入とバナー）
+                        だけを消している（「入口だけ隠す」方針で対応）。 */}
+                    {false && showExtras && i === 1 && <GohoubiFeedCard />}
                   </Fragment>
                 ))}
               {/* AUTO_LOAD_MAXまではスクロールで自動読み込み（sentinel要素）。
@@ -838,22 +841,14 @@ export default function HomeClient({
             {/* 子どもの本音翻訳・親のご褒美クラブ（どちらも「入力すると提案が返ってくる
                 ミニツール」で見た目も共通のCTA型カード、KotobaTeaser.tsx参照）を
                 2カラムグリッドに並べ、縦の占有を半分程度に圧縮した（2026-12-02）。
-                各カード内部（KotobaTeaser・GohoubiTeaser）には手を入れていないため、
-                PC側（PcSidebar内、別のラッパーdiv）の見た目には影響しない。
-                ご褒美クラブ側は最新プレビュー取得で更新性が高い。
                 [2026-12-13] どうする先生語録（/goroku、GorokuTeaser）は「イマイチ」
-                との指摘を受けて機能ごと削除したため、ここにあった入口バナーも除去。 */}
+                との指摘を受けて機能ごと削除したため、ここにあった入口バナーも除去。
+                [2027-01-01] 親のご褒美クラブも「イマイチだから」との指摘で入口を
+                非表示化（/gohoubi自体とAPI・投稿データは残す）。本音翻訳だけが残る
+                ため、2カラムグリッドをやめて単独で全幅表示にした。 */}
             {showExtras && (
-              <div
-                className="home-minitools-mobile"
-                style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}
-              >
-                <div className="home-kotoba-mobile">
-                  <KotobaTeaser />
-                </div>
-                <div className="home-gohoubi-mobile">
-                  <GohoubiTeaser />
-                </div>
+              <div className="home-kotoba-mobile">
+                <KotobaTeaser />
               </div>
             )}
 

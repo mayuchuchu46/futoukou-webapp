@@ -12,7 +12,6 @@ import TodayQuestionTeaser from './TodayQuestionTeaser';
 import MimamoriShindanTeaser from './MimamoriShindanTeaser';
 import FeaturedGakkoRanking from './FeaturedGakkoRanking';
 import KotobaTeaser from './KotobaTeaser';
-import GohoubiTeaser from './GohoubiTeaser';
 import MyRegionCard from './MyRegionCard';
 import EventsCalendarTeaser from './EventsCalendarTeaser';
 import { Consultation } from '@/lib/types';
@@ -281,16 +280,9 @@ export default function PcSidebar({
         </div>
       )}
 
-      {/* 「親のご褒美クラブ」の誘導バナー。「みんなのご褒美」の
-          最新1件をプレビュー表示するため更新性が高い（2026-12-07、上位に移動）。
-          以前はホーム本文（.home-main-col）にPC・モバイル共通で出していたが、
-          「PCはこの２つはサイドにおくのでいいかも」との指摘を受けてこちらに移動。
-          本文側（app/HomeClient.tsx）はモバイル専用（.home-kotoba-mobile）にした。 */}
-      {isDesktop && (
-        <div className="home-gohoubi-side">
-          <GohoubiTeaser />
-        </div>
-      )}
+      {/* 2027-01-01、「親のご褒美クラブはイマイチだから、この機能削除していい」
+          との指摘を受けて非表示化。/gohoubi関連のページ・API・投稿データ自体は
+          残したまま、このサイドバナー（入口）だけを消している。 */}
 
       {ranking.length >= 3 && (
         <div className="ranking home-ranking">

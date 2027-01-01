@@ -139,13 +139,14 @@ export default async function AboutPage() {
             <strong>不登校ニュース</strong>：不登校に関連する国の発表・自治体の取り組み・報道などの最新ニュースをまとめています。
           </div>
           <Link href="/news" className="btn-secondary">不登校ニュースを見る</Link>
+          {/* 2027-01-01、「親のご褒美クラブはイマイチだから、この機能削除していい」
+              との指摘を受けて、このページの入口リンクのみ除去（/gohoubi自体は残す）。 */}
           <div className="qtext">
-            <strong>見守り力タイプ診断・子どもの本音翻訳・親のご褒美クラブ</strong>：気軽に使える診断・翻訳・記録ツールも用意しています。
+            <strong>見守り力タイプ診断・子どもの本音翻訳</strong>：気軽に使える診断・翻訳ツールも用意しています。
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <Link href="/shindan/mimamori" className="btn-secondary">見守り力タイプ診断</Link>
             <Link href="/kotoba" className="btn-secondary">子どもの本音翻訳</Link>
-            <Link href="/gohoubi" className="btn-secondary">親のご褒美クラブ</Link>
           </div>
           <div className="qtext">
             <strong>子どもとの関わり方 実践プログラム（有料）</strong>：現役スクールカウンセラーである公認心理師が、オンラインワークショップ・個別カウンセリング・オンラインコミュニティで3ヶ月間伴走する期間限定のプログラムです。くわしくは専用ページをご覧ください。
