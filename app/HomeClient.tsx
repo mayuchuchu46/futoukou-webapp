@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
@@ -92,10 +93,14 @@ function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeP
   return (
     <div className={`card ${className}`} style={{ alignItems: 'flex-start', gap: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-        {/* 2027-01-01、「アイコン変えたい」との指摘を受けて、🏫（従来型の「学校建築」
-            を連想させ、不登校の子向けに多様な学び場を探すという趣旨と合わない）から、
-            「探す」のニュアンスに合う🧭（コンパス）に変更。 */}
-        <div className="answer-label" style={{ fontSize: 14 }}>🧭 学び場を探す</div>
+        {/* 2027-01-01、「アイコン変えたい」→「オリジナルのイラストがいい」との
+            指摘を受けて、絵文字（🏫→🧭）から、サイト既存の手描き風イラスト
+            アイコン（/assets/icon_cap.png、BottomNav.tsxの「学び場」タブと同じ
+            シリーズ）に変更。ブランドカラーの線画で統一感が出る。 */}
+        <div className="answer-label" style={{ fontSize: 14, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <Image src="/assets/icon_cap.png" alt="" width={16} height={16} />
+          学び場を探す
+        </div>
         <Link
           href="/gakko/matome"
           style={{
