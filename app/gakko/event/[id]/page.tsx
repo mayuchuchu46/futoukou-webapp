@@ -246,11 +246,14 @@ export default async function EventDetailPage({
           )}
 
           {!current && (
-            <div className="card" style={{ alignItems: 'flex-start', gap: 4, background: 'var(--clay-bg)', border: 'none' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--clay-text)' }}>
+            // 2027-01-01、「この使ってる茶色やめたいなあ」との指摘を受けてclayから
+            // orangeに変更（開催形式バッジに使ったlilacは別の意味で既に使っているため、
+            // 「注意・もう終了」のニュアンスが伝わるorangeを選んだ）。
+            <div className="card" style={{ alignItems: 'flex-start', gap: 4, background: 'var(--orange-bg)', border: 'none' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--orange-text)' }}>
                 このイベントは開催日または申込締切を過ぎています
               </div>
-              <div style={{ fontSize: 12, color: 'var(--clay-text)' }}>
+              <div style={{ fontSize: 12, color: 'var(--orange-text)' }}>
                 参考情報として残していますが、現在は申し込めません。
               </div>
             </div>

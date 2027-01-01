@@ -274,10 +274,12 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
                 fontSize: 12,
                 marginTop: 2,
                 fontWeight: e.applicationDeadline && e.applicationDeadline <= todayJst ? 700 : 400,
+                // 2027-01-01、詳細ページの「開催終了」表示と同じ理由（「この使ってる
+                // 茶色やめたいなあ」）でclay-textからorange-textに変更。
                 color:
                   e.applicationDeadline &&
                   Math.round((new Date(e.applicationDeadline).getTime() - new Date(todayJst).getTime()) / 86400000) <= 3
-                    ? 'var(--clay-text)'
+                    ? 'var(--orange-text)'
                     : undefined,
               }}
             >
