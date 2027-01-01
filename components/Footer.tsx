@@ -1,5 +1,9 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { MANAPRI_COLUMNS } from '@/lib/data/manapriColumns';
+import type { ManapriColumnItem } from '@/app/api/manapri-columns/route';
 
 // サイト全体のフッター。コピーライト表記と、利用規約・プライバシーポリシー・
 // 特定商取引法に基づく表記への導線をまとめて置く（2026-10-19追加）。
@@ -14,32 +18,72 @@ import { MANAPRI_COLUMNS } from '@/lib/data/manapriColumns';
 // （ビルド時）に1回だけ評価される場所に移すことで回避している。
 const currentYear = new Date().getFullYear();
 
+// 初期表示用のフォールバック（APIから取得できるまでの間・取得失敗時）。
+// lib/data/manapriColumns.tsの手動データを使う（画像は無いのでnull）。
+const FALLBACK_COLUMNS: ManapriColumnItem[] = MANAPRI_COLUMNS.map((c) => ({
+  title: c.title,
+  url: c.url,
+  date: c.date,
+  imageUrl: null,
+}));
+
+// 2027-01-01、ここまでの変遷：
+// (1) 「manapriを見る」だけの固定バナー → 「こんな感じではなくて」
+// (2) 個別コラムへの地味なテキストリンク → 「バナーはでないの？」
+// (3) 白背景のバナーカードを縦に並べる → 「バナーイメージは載せないの？」
+//     「縦に並べるより、スライドとかで横に流せるといいな」「更新されたら自動で」
+// という指摘を経て、最終的に以下の形にした：
+// - manapri.netのWordPress標準REST API（/wp-json/wp/v2/posts）から最新5件を
+//   自動取得するAPIルート（app/api/manapri-columns/route.ts）を新設し、
+//   アイキャッチ画像つきで表示する（lib/data/manapriColumns.tsの手動更新は
+//   不要になった。取得に失敗した場合のみ、そのファイルの手動データに
+//   フォールバックする）。
+// - 縦リストではなく横スクロールのスライド（カードを横に並べ、
+//   overflow-x:auto + scroll-snapで流せるようにする）にした。
 export default function Footer() {
+  const [columns, setColumns] = useState<ManapriColumnItem[]>(FALLBACK_COLUMNS);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/manapri-columns')
+      .then((res) => res.json())
+      .then((data: { columns?: ManapriColumnItem[] }) => {
+        if (!cancelled && Array.isArray(data.columns) && data.columns.length > 0) {
+          setColumns(data.columns);
+        }
+      })
+      .catch(() => {
+        // 取得に失敗してもフォールバック（初期state）のまま表示を続ける。
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <footer className="site-footer">
-      {/* manapri（manapri.net）のコラムへの導線（2027-01-01追加）。最初は
-          「manapriを見る」だけの固定バナーにし、次に地味なテキストリンクに
-          したが、「バナーはでないの？」との指摘を受けて、個別記事の関連コラム
-          （app/news/[id]/page.tsxのrelatedColumnカード）と同じ「白背景の
-          バナーカード」の見た目に変更した。リンク先・タイトルは
-          lib/data/manapriColumns.tsで手動管理（manapri側に最新コラムを
-          自動取得できるAPIが無いため。新しいコラムが出たらそのファイルを
-          更新する運用）。 */}
       <div className="site-footer-columns">
-        <div className="muted" style={{ fontSize: 12 }}>manapriの新着コラム</div>
-        {MANAPRI_COLUMNS.map((c) => (
-          <a
-            key={c.url}
-            href={c.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card"
-            style={{ alignItems: 'flex-start', gap: 4, textDecoration: 'none', color: 'inherit', textAlign: 'left', width: '100%' }}
-          >
-            <div className="answer-label" style={{ fontSize: 14 }}>{c.title}</div>
-            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>コラムを読む ›</span>
-          </a>
-        ))}
+        <div className="muted" style={{ fontSize: 12, padding: '0 16px' }}>manapriの新着コラム</div>
+        <div className="site-footer-columns-slider">
+          {columns.map((c) => (
+            <a
+              key={c.url}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-column-card"
+            >
+              {c.imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.imageUrl} alt="" className="site-footer-column-image" />
+              ) : (
+                <div className="site-footer-column-image site-footer-column-image--placeholder" aria-hidden="true" />
+              )}
+              <div className="site-footer-column-title">{c.title}</div>
+              <span className="site-footer-column-cta">コラムを読む ›</span>
+            </a>
+          ))}
+        </div>
       </div>
       <nav className="site-footer-links">
         <Link href="/terms">利用規約・免責事項</Link>

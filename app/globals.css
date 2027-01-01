@@ -535,20 +535,66 @@ h2.pagetitle {
   color: var(--muted);
   font-size: 11px;
 }
-/* manapriの新着コラムへの導線（2027-01-01追加）。.site-footer自体が
-   text-align:centerのため、タイトルが長くても読みやすいよう幅を絞る。 */
+/* manapriの新着コラムへの導線（2027-01-01追加）。画像つきバナーカードを
+   「縦に並べるより、スライドとかで横に流せるといいな」との指摘を受けて、
+   横スクロール＋スクロールスナップのスライドにした。.site-footer自体が
+   text-align:centerだが、このスライドは画面幅いっぱいまで使いたいため
+   max-widthは付けず、text-alignだけ左寄せに上書きする。 */
 .site-footer-columns {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-width: 420px;
+  gap: 8px;
   width: 100%;
 }
-.site-footer-columns a {
-  text-decoration: none;
+.site-footer-columns-slider {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 16px 10px;
+  -webkit-overflow-scrolling: touch;
 }
-.site-footer-columns a:hover {
-  text-decoration: underline;
+.site-footer-column-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.site-footer-column-image {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  background: var(--bg);
+}
+.site-footer-column-image--placeholder {
+  background: linear-gradient(135deg, var(--teal-bg), var(--lilac-bg));
+}
+.site-footer-column-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0 10px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.site-footer-column-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--main);
+  padding: 0 10px 10px;
 }
 
 /* TOPページ「参加できるイベント・セミナー」カレンダー（EventsCalendarTeaser.tsx、
