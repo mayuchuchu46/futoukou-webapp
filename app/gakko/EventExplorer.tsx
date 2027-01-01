@@ -180,7 +180,11 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
           </div>
           <div className="qtext" style={{ fontWeight: 700 }}>{e.title}</div>
           <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{e.organizer}</div>
-          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{e.eventDateLabel}</div>
+          {/* 2027-01-01、「わかりやすいように、日付だけ大きめに出すとか」との指摘を
+              受けて、開催日時だけ他のmuted行より目立つ見た目にした（太字・一回り
+              大きいフォント・ブランドカラー）。参加を決める上でまず見るのが
+              日時のため、一覧をざっと流し見るだけで拾えるようにする狙い。 */}
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--main)', marginTop: 4 }}>{e.eventDateLabel}</div>
           {deadlineNote && (
             <div
               className="muted"
