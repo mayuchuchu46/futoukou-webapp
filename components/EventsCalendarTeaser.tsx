@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { EVENTS, eventTargetLabel, getCurrentEvents } from '@/lib/data/events';
 import { todayJstDateString } from '@/lib/dailyQuestions';
@@ -79,7 +80,15 @@ export default function EventsCalendarTeaser({
   return (
     <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>📅 参加できるイベント・セミナー</div>
+        {/* 2027-01-01、「カレンダーのところも使うならイラスト」との指摘を受けて、
+            絵文字📅から、サイト既存の手描き風イラストアイコンと同じ画風
+            （白地・太い線画・背景のパステルオレンジの影）で新規生成した
+            /assets/icon_calendar.pngに変更。既存セットにカレンダーの
+            アイコンが無かったため今回新しく作成した。 */}
+        <div className="answer-label" style={{ fontSize: 14, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <Image src="/assets/icon_calendar.png" alt="" width={16} height={16} />
+          参加できるイベント・セミナー
+        </div>
         {/* 2026-12-08、イベント一覧ページ（/gakko?type=event）自体にもこのカレンダーを
             設置したため（「カレンダーのせたい、ここにも」）、そのページ上では
             自分自身へのリンクになってしまう「すべて見る」を隠せるようにした。
