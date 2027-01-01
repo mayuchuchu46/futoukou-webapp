@@ -87,15 +87,49 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
         {/* 一覧にもチラシ画像のサムネイルを表示する（2026-12-13追加、
             「一覧にもアイコン出せるといいよねー」との指摘を受けて）。
             静的データ（手動収集分）は常にphotoUrlが無いため、会員投稿の
-            イベントにのみ表示される。 */}
-        {e.photoUrl && (
+            イベントにのみ表示される。
+
+            2027-01-01追加：静的データのイベントにも「そのイベントの一次情報の
+            チラシ画像を追加したい」との要望を受けたが、lib/data/events.tsの
+            photoUrlコメントにある通り、第三者制作のチラシ・バナー画像を無断で
+            使うのは著作権侵害リスクがあるため、画像そのものは複製しない方針とした
+            （相談の上で①リンクカード化／②許諾を得た分のみ実画像／③自治体等の
+            二次利用規定の確認、の3案のうち①を採用）。
+            代わりに、sourceUrl（裏取り済みの一次情報URL）があるイベントには、
+            サムネイル枠に「一次情報あり」を示す控えめなアイコンを置く。このカード
+            自体が/gakko/event/[id]への内部リンクになっているため、ここに外部リンク
+            (<a>)を入れ子にすると不正なHTMLになる。実際の一次情報リンクは詳細ページ
+            （「申し込み・詳細はこちら」ボタン）に既にあるため、ここはクリック不可の
+            視覚的な目印のみとする。 */}
+        {e.photoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={e.photoUrl}
             alt=""
             style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
           />
-        )}
+        ) : e.sourceUrl ? (
+          <div
+            aria-hidden="true"
+            style={{
+              width: 64,
+              height: 64,
+              borderRadius: 8,
+              flexShrink: 0,
+              background: 'var(--bg)',
+              border: '1px solid var(--border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+              <path d="M14 3v4h4" />
+              <path d="M8.5 12.5h7M8.5 15.5h7M8.5 9.5h3" />
+            </svg>
+          </div>
+        ) : null}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
             <span
