@@ -388,6 +388,27 @@ export default function PcSidebar({
         </div>
       )}
 
+      {/* 「子どもとの関わり方実践プログラム」（3ヶ月プログラム、/oyako-program）への
+          誘導バナー（2027-01-01追加、「サイドバナーにも、3ヶ月プログラムのバナー
+          出しておきたい」との依頼）。ホームのヒーローカルーセルに既にあるのと同じ
+          画像（/assets/home_hero_oyako.jpg）を使い回している。中身が変わらない
+          静的なCTAバナーのため、同じく静的なKotobaTeaser・MimamoriShindanTeaser
+          と同じグループ（更新性の低いグループ）に置いた。 */}
+      {isDesktop && (
+        <div className="home-oyako-side">
+          <Link href="/oyako-program" className="card" style={{ padding: 0, overflow: 'hidden' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/home_hero_oyako.jpg"
+              alt="公認心理師が伴走　子どもとの関わり方を学ぶ3ヶ月実践プログラム　全6回・個別カウンセリング付き　2027年2月開講・先着6名"
+              width={1774}
+              height={887}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </Link>
+        </div>
+      )}
+
       {/* 拡散をメインに置いた「見守り力タイプ診断」への誘導バナー（2026-11-01追加）。
           静的な画像バナーで中身が変わらないため、2026-12-07の並び順見直しで
           更新性の低いグループへ移動した。以前はHomeClient.tsx本文側（PC・モバイル
