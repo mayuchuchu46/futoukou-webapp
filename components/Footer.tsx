@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MANAPRI_COLUMNS } from '@/lib/data/manapriColumns';
 
 // サイト全体のフッター。コピーライト表記と、利用規約・プライバシーポリシー・
 // 特定商取引法に基づく表記への導線をまとめて置く（2026-10-19追加）。
@@ -16,10 +17,26 @@ const currentYear = new Date().getFullYear();
 export default function Footer() {
   return (
     <footer className="site-footer">
-      {/* 2027-01-01、一度「manapriを見る」固定バナーを設置したが「こんな感じでは
-          なくて」「manapriで使ってるバナーをそのまま載せることはできない？」との
-          指摘を受けて削除。manapri側で実際に使っている画像バナーをもらって
-          差し替える方針に変更（検討中）。 */}
+      {/* manapri（manapri.net）のコラムへの導線（2027-01-01追加）。最初は
+          「manapriを見る」だけの固定バナーにしたが「それぞれのコラムに直接
+          行けるといい」との指摘を受けて、個別コラムへの直リンクに変更した。
+          リンク先・タイトルはlib/data/manapriColumns.tsで手動管理（manapri側に
+          最新コラムを自動取得できるAPIが無いため。新しいコラムが出たら
+          そのファイルを更新する運用）。 */}
+      <div className="site-footer-columns">
+        <div className="muted" style={{ fontSize: 12, padding: '0 16px' }}>manapriの新着コラム</div>
+        {MANAPRI_COLUMNS.map((c) => (
+          <a
+            key={c.url}
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'block', padding: '4px 16px', fontSize: 13, fontWeight: 700, color: 'var(--main)' }}
+          >
+            {c.title} ›
+          </a>
+        ))}
+      </div>
       <nav className="site-footer-links">
         <Link href="/terms">利用規約・免責事項</Link>
         <Link href="/privacy">プライバシーポリシー</Link>

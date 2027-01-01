@@ -535,6 +535,21 @@ h2.pagetitle {
   color: var(--muted);
   font-size: 11px;
 }
+/* manapriの新着コラムへの導線（2027-01-01追加）。.site-footer自体が
+   text-align:centerのため、タイトルが長くても読みやすいよう幅を絞る。 */
+.site-footer-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 420px;
+  width: 100%;
+}
+.site-footer-columns a {
+  text-decoration: none;
+}
+.site-footer-columns a:hover {
+  text-decoration: underline;
+}
 
 /* TOPページ「参加できるイベント・セミナー」カレンダー（EventsCalendarTeaser.tsx、
    2026-12-07追加）。7列グリッドの簡易月間カレンダー。日付ボタンは最小タップ領域
