@@ -58,6 +58,61 @@ const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
 // カレンダー表示モードを作りたい」との依頼。カレンダーモードで日付を選んだ時にも
 // 同じ詳しいカード（サムネイル・バッジ・説明文等）を出すため、見た目を二重に
 // メンテナンスしなくて済むようにしている）。
+// 2027-01-01追加：静的イベント（photoUrlを持たない手動収集分）の一覧サムネイルに
+// 表示する、開催形式（オンライン／会場開催／オンデマンド）別のイメージイラスト。
+// 「チラシ画像を載せたい」という要望には著作権上の理由で応えられないため、その
+// 代替として自作したオリジナル図形（全て自作のSVG図形のみで構成、実在のロゴ・
+// イラスト・写真は一切使用していない）。色はブランドカラーの範囲内で使用。
+function EventTypeThumbnail({ format }: { format: FutokoEvent['format'] }) {
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: 64,
+        height: 64,
+        borderRadius: 8,
+        flexShrink: 0,
+        overflow: 'hidden',
+        border: '1px solid var(--border)',
+        background: 'var(--card)',
+      }}
+    >
+      <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        {format === 'online' && (
+          <>
+            {/* ノートPC風：画面に再生ボタン＝オンライン配信・ビデオ通話のイメージ */}
+            <rect x="11" y="15" width="42" height="27" rx="4" fill="var(--teal-bg)" stroke="var(--teal-text)" strokeWidth="2" />
+            <circle cx="32" cy="28.5" r="7" fill="var(--teal-text)" />
+            <path d="M29.5 25l6 3.5-6 3.5z" fill="var(--card)" />
+            <rect x="24" y="46" width="16" height="4" rx="2" fill="var(--teal-text)" />
+            <rect x="16" y="51" width="32" height="3" rx="1.5" fill="var(--teal-bg)" stroke="var(--teal-text)" strokeWidth="1" />
+          </>
+        )}
+        {format === 'venue' && (
+          <>
+            {/* 地図ピン＝会場開催（現地に行く）のイメージ */}
+            <path
+              d="M32 9c-9 0-16 7-16 16 0 11.5 16 30 16 30s16-18.5 16-30c0-9-7-16-16-16z"
+              fill="var(--orange-bg)"
+              stroke="var(--orange-text)"
+              strokeWidth="2"
+            />
+            <circle cx="32" cy="25" r="7" fill="var(--orange-text)" />
+          </>
+        )}
+        {format === 'ondemand' && (
+          <>
+            {/* 角丸スクエア＋再生ボタン＝いつでも見られる録画配信のイメージ */}
+            <rect x="10" y="10" width="44" height="44" rx="10" fill="var(--moss-bg)" stroke="var(--moss-text)" strokeWidth="2" />
+            <circle cx="32" cy="32" r="13" fill="var(--card)" />
+            <path d="M28.5 25.5l11 6.5-11 6.5z" fill="var(--moss-text)" />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
 function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
   const deadlineNote = formatDeadlineNote(e.applicationDeadline, todayJst);
   return (
@@ -109,35 +164,12 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
             style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
           />
         ) : e.sourceUrl ? (
-          // 2027-01-01、「何もない画像だけど、何か載せれないかなあ…イメージ画像でも
-          // いいから」との指摘を受けて、最初に作った地味な線画アイコンから、
-          // ブランドカラーを使った色付きの「カレンダー」イラスト（自作・オリジナル）
-          // に差し替えた。実物のチラシ画像ではなく汎用イメージのため、著作権上の
-          // 懸念なしに全ての静的イベントに表示できる。
-          <div
-            aria-hidden="true"
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 8,
-              flexShrink: 0,
-              overflow: 'hidden',
-              border: '1px solid var(--border)',
-            }}
-          >
-            <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="0" width="64" height="64" fill="var(--card)" />
-              <rect x="0" y="0" width="64" height="18" fill="var(--teal-text)" />
-              <rect x="14" y="0" width="5" height="10" rx="2.5" fill="var(--teal-bg)" />
-              <rect x="45" y="0" width="5" height="10" rx="2.5" fill="var(--teal-bg)" />
-              <rect x="10" y="28" width="12" height="12" rx="3" fill="var(--slate-bg)" />
-              <rect x="26" y="28" width="12" height="12" rx="3" fill="var(--lilac-bg)" />
-              <rect x="42" y="28" width="12" height="12" rx="3" fill="var(--moss-bg)" />
-              <rect x="10" y="44" width="12" height="12" rx="3" fill="var(--slate-bg)" />
-              <circle cx="32" cy="50" r="6" fill="var(--orange-text)" />
-              <rect x="42" y="44" width="12" height="12" rx="3" fill="var(--lilac-bg)" />
-            </svg>
-          </div>
+          // 2027-01-01、「カレンダーじゃなくて、なんかイベントのイメージ置けない？
+          // タイプ別に」との指摘を受けて、全イベント共通のカレンダーイラストから、
+          // 開催形式（オンライン／会場開催／オンデマンド）ごとに絵柄を変える
+          // EventTypeThumbnailに差し替えた。いずれも自作のオリジナル図形のみで
+          // 構成しており、実物のチラシ画像は使っていない。
+          <EventTypeThumbnail format={e.format} />
         ) : null}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
