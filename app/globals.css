@@ -1541,6 +1541,19 @@ a.card:hover {
   font-size: 18px;
   line-height: 1;
 }
+/* /gakko?type=event（EventExplorer.tsx）のイベント一覧カード。a.card:hoverと
+   同じ浮き上がり演出に加え、枠線をブランドカラーに変える（2027-01-01追加、
+   イベントページのUI/UX改善の一環。「見た目・デザインのトーン」への対応）。
+   一覧カードはa.cardではなく専用のインラインstyleを使っているため、
+   このクラスで同等のホバー演出だけを追加している。 */
+.event-list-row {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.event-list-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border-color: var(--main);
+}
 
 .row { display: flex; justify-content: space-between; align-items: center; }
 .cat-badge { display: inline-flex; align-self: flex-start; padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; }

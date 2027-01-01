@@ -180,6 +180,12 @@ export default function EventExplorer({
                 <Link
                   key={e.id}
                   href={`/gakko/event/${e.id}`}
+                  // 2027-01-01、UI/UX改善（「見た目・デザインのトーン」「一覧カードの
+                  // 情報過多・見づらさ」への対応）：他のクリック可能カード（a.card）と
+                  // 同じホバー演出（浮き上がり＋枠線のアクセントカラー化）を
+                  // .event-list-rowで付与し、クリックできる見た目を一覧の他要素と
+                  // 統一した。
+                  className="event-list-row"
                   style={{
                     display: 'block',
                     border: '1px solid var(--border)',
@@ -305,7 +311,10 @@ export default function EventExplorer({
                       {deadlineNote}
                     </div>
                   )}
-                  <div className="qtext" style={{ fontSize: 13, marginTop: 6 }}>{e.description}</div>
+                  {/* 2027-01-01、「一覧カードの情報過多・見づらさ」への対応：説明文が
+                      長いイベントだとカードの縦幅がまちまちになり一覧全体が間延びして
+                      見えるため、2行でクランプした（詳細は個別ページで読める）。 */}
+                  <div className="qtext qtext-clamp-2" style={{ fontSize: 13, marginTop: 6 }}>{e.description}</div>
                   <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
                     参加費：{e.feeLabel}
                     {e.prefecture ? `・会場：${e.prefecture}` : ''}
