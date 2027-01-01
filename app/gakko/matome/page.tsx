@@ -58,14 +58,22 @@ const ONLINE_GROUPS = [
 // 都道府県による絞り込みが効かずここだけ件数が増え続けていく一方なので、今後
 // 掲載数が増えてもこのページの縦幅が際限なく伸びないよう上限を設けている
 // （2026-10-22追加）。
-const ONLINE_PREVIEW_LIMIT = 6;
+//
+// 【2027-01-01追記】当初6件だったが、「UIUX改善したい」との依頼を受けて画面を
+// 確認したところ、都道府県未選択のままだと掲載順の先頭（たまたま同じ地域）の
+// 学校が住所付きでずらずら並ぶだけで、見ている人にはほぼ無関係な情報が長々と
+// 表示される形になっていた（都道府県選択までの導線を短くする一連の見直しの一環）。
+// 「選ぶとこれくらい絞り込める」という一部抜粋の役割には3件で十分なため、3件に縮小した。
+const ONLINE_PREVIEW_LIMIT = 3;
 
 // 都道府県未選択時、種類の絞り込みチップで1種類だけに絞った場合に「都道府県を
 // 選んでください」という文言だけが出て中身が空に見える、という指摘を受け
 // （2026-11-02）、学びの多様化学校・フリースクール・通信制高校・定時制高校・
 // 助成金の5カテゴリも、全国データの先頭からこの件数まではその場で一覧表示する
 // ようにした（オンラインフリースクールのONLINE_PREVIEW_LIMITと同じ考え方）。
-const NATIONWIDE_PREVIEW_LIMIT = 8;
+// 【2027-01-01追記】ONLINE_PREVIEW_LIMITと同じ理由（都道府県未選択時のプレビューが
+// 掲載順の先頭の地域に偏って無関係な情報が多く、情報量が多すぎるとの指摘）で8→3に縮小。
+const NATIONWIDE_PREVIEW_LIMIT = 3;
 
 export async function generateMetadata({
   searchParams,
@@ -704,20 +712,12 @@ export default async function GakkoMatomePage({
             </div>
           </div>
 
-          {/* 学年・通う頻度などの条件で絞り込むページへの入口（2026-10-30追加）。
-              トップの入口を1つにまとめたため、条件で探したい人はここから入る。 */}
-          <Link
-            href="/gakko/shindan"
-            className="card"
-            style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <span>
-              <span style={{ display: 'block', fontWeight: 700 }}>学び場マッチング</span>
-              <span className="muted" style={{ display: 'block', fontSize: 12 }}>学年・好きなこと・通う頻度などを選んで、お子さんに合う学校を絞り込む</span>
-            </span>
-            <span className="muted">›</span>
-          </Link>
-
+          {/* 【2027-01-01】「UIUX改善したい」との指摘を受けて画面を確認したところ、
+              このページの主機能である都道府県選択（直下のカード）が、紹介カードの後
+              さらに「学び場マッチング」カード1つ分スクロールしないと出てこず、
+              到達までの導線が長くなっていた。「学び場マッチング」は条件診断という
+              別の探し方への入口（サブ導線）のため、主導線である都道府県選択カードを
+              先に出し、こちらは後ろに回した（要素自体は変更なし）。 */}
           <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>{selected ? '都道府県を選び直す' : '都道府県から探す'}</div>
             {/* 以前はこの下にPREFECTURES全47件のチップ一覧も並べていたが、プルダウンと
@@ -734,6 +734,20 @@ export default async function GakkoMatomePage({
               </Suspense>
             </div>
           </div>
+
+          {/* 学年・通う頻度などの条件で絞り込むページへの入口（2026-10-30追加）。
+              2027-01-01、主導線（都道府県選択カード、上）の後ろに移動（理由は上のコメント参照）。 */}
+          <Link
+            href="/gakko/shindan"
+            className="card"
+            style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+          >
+            <span>
+              <span style={{ display: 'block', fontWeight: 700 }}>学び場マッチング</span>
+              <span className="muted" style={{ display: 'block', fontSize: 12 }}>学年・好きなこと・通う頻度などを選んで、お子さんに合う学校を絞り込む</span>
+            </span>
+            <span className="muted">›</span>
+          </Link>
 
           <MatomeTypeFilter sections={sections} />
 
