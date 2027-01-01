@@ -109,6 +109,11 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
             style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
           />
         ) : e.sourceUrl ? (
+          // 2027-01-01、「何もない画像だけど、何か載せれないかなあ…イメージ画像でも
+          // いいから」との指摘を受けて、最初に作った地味な線画アイコンから、
+          // ブランドカラーを使った色付きの「カレンダー」イラスト（自作・オリジナル）
+          // に差し替えた。実物のチラシ画像ではなく汎用イメージのため、著作権上の
+          // 懸念なしに全ての静的イベントに表示できる。
           <div
             aria-hidden="true"
             style={{
@@ -116,17 +121,21 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
               height: 64,
               borderRadius: 8,
               flexShrink: 0,
-              background: 'var(--bg)',
+              overflow: 'hidden',
               border: '1px solid var(--border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
             }}
           >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-              <path d="M14 3v4h4" />
-              <path d="M8.5 12.5h7M8.5 15.5h7M8.5 9.5h3" />
+            <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="64" height="64" fill="var(--card)" />
+              <rect x="0" y="0" width="64" height="18" fill="var(--teal-text)" />
+              <rect x="14" y="0" width="5" height="10" rx="2.5" fill="var(--teal-bg)" />
+              <rect x="45" y="0" width="5" height="10" rx="2.5" fill="var(--teal-bg)" />
+              <rect x="10" y="28" width="12" height="12" rx="3" fill="var(--slate-bg)" />
+              <rect x="26" y="28" width="12" height="12" rx="3" fill="var(--lilac-bg)" />
+              <rect x="42" y="28" width="12" height="12" rx="3" fill="var(--moss-bg)" />
+              <rect x="10" y="44" width="12" height="12" rx="3" fill="var(--slate-bg)" />
+              <circle cx="32" cy="50" r="6" fill="var(--orange-text)" />
+              <rect x="42" y="44" width="12" height="12" rx="3" fill="var(--lilac-bg)" />
             </svg>
           </div>
         ) : null}
