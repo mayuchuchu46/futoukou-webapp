@@ -16,6 +16,28 @@ const currentYear = new Date().getFullYear();
 export default function Footer() {
   return (
     <footer className="site-footer">
+      {/* manapri（manapri.net）のコラムへの導線（2027-01-01追加、「どうする先生の
+          ページに、manapriのコラム乗っけたい」との依頼を受けて）。個別記事の
+          関連コラムリンク（lib/data/news.tsのrelatedColumn、記事ごとに手動設定）
+          とは別に、サイト全体向けの固定バナーとしてフッターに設置した。
+          中身の更新はmanapri側で行うため、こちら側の保守は不要。 */}
+      <a
+        href="https://manapri.net/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="card"
+        style={{
+          alignItems: 'flex-start',
+          gap: 2,
+          textDecoration: 'none',
+          color: 'inherit',
+          margin: '0 16px 16px',
+        }}
+      >
+        <div className="muted" style={{ fontSize: 12 }}>運営：まゆみん（manapri）</div>
+        <div className="answer-label" style={{ fontSize: 14 }}>不登校に関するコラムも発信しています</div>
+        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>manapriを見る ›</span>
+      </a>
       <nav className="site-footer-links">
         <Link href="/terms">利用規約・免責事項</Link>
         <Link href="/privacy">プライバシーポリシー</Link>
