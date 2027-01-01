@@ -21,7 +21,8 @@ import { SITE_URL } from '@/lib/site';
 // 価格・お支払い方法は企画の進行に合わせて今後も変わりうる。
 // 開催日程は2026-11-28に確定：2027年2月・3月・4月の第2・第4日曜日
 // （2/14, 2/28, 3/14, 3/28, 4/11, 4/25）、各回21:00〜（Projectのareaファイル参照）。
-// 早期割引（2026-11-28確定）：2026年12月31日までの申込みで¥3,000引き（¥66,800）。
+// 早期割引（2026-11-28確定、2026年12月31日までの申込みで¥3,000引き・¥66,800）は
+// 期限切れのため2027-01-01に表示を終了し、通常価格¥69,800に統一（ユーザー指示）。
 // 申込締切は2027年1月31日、最少催行人数は4名（先着順、定員6名）。
 //
 // 特定商取引法に基づく表記：サイト共通の/tokushohoページは、サイト本体の有料機能
@@ -527,19 +528,15 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
           <span style="color: var(--mute); white-space: nowrap">対象</span><span>小学生～高校生くらいのお子さんを持つ保護者（目安。発達特性・診断の有無は問いません）</span>
           <span style="color: var(--mute); white-space: nowrap">日程</span><span>2027年2月14日（日）・2月28日（日）・3月14日（日）・3月28日（日）・4月11日（日）・4月25日（日）　全6回、各回21:00〜</span>
           <span style="color: var(--mute); white-space: nowrap">開催方法</span><span>オンライン</span>
-          <span style="color: var(--mute); white-space: nowrap">早期割引</span><span>2026年12月31日（木）までのお申込みで¥3,000引き（¥66,800）</span>
           <span style="color: var(--mute); white-space: nowrap">申込締切</span><span>2027年1月31日（日）</span>
           <span style="color: var(--mute); white-space: nowrap">お支払い方法</span><span>お申込み後ご案内します</span>
         </div>
         <div style="flex:1 1 220px;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--peach);border-radius:14px;padding:28px">
-          <div style="font-size:11px;font-weight:700;color:#FFFDF9;background:var(--coral);padding:4px 14px;border-radius:999px;letter-spacing:0.04em">早期割引キャンペーン実施中</div>
-          <div style="font-size:13px;font-weight:600;color:var(--coral);letter-spacing:0.04em">初回特別価格</div>
+          <div style="font-size:13px;font-weight:600;color:var(--coral);letter-spacing:0.04em">参加費</div>
           <div style="display:flex;align-items:baseline;gap:10px">
-            <div style="font-size:16px;color:var(--mute);text-decoration:line-through">¥69,800</div>
-            <div style="font-size:clamp(28px,9vw,38px);font-weight:700;font-family:'Fraunces',serif;color:var(--ink)">¥66,800</div>
+            <div style="font-size:clamp(28px,9vw,38px);font-weight:700;font-family:'Fraunces',serif;color:var(--ink)">¥69,800</div>
           </div>
           <div style="font-size:13px;color:var(--mute)">（3ヶ月・税込）</div>
-          <div style="font-size:12px;font-weight:600;color:var(--coral);text-align:center">2026年12月31日（木）までのお申込み限定</div>
           <a href="https://forms.gle/VMunyinEv4MfTV368" target="_blank" class="btn" style="width:100%">お申し込みはこちら</a>
           <div style="font-size:12px;color:var(--coral);font-weight:600;text-align:center">お申込み後、コミュニティにも準備次第、先にご案内できます</div>
           <div style="font-size:12px;color:var(--mute);text-align:center">ご夫婦でご参加の場合、お二人目は半額（¥34,900）</div>
@@ -564,7 +561,7 @@ const PAGE_BODY = `<div id="top" style="width:100%;max-width:100%;overflow-x:hid
     <details style="background:var(--peach);border-radius:10px;padding:16px 24px">
       <summary style="cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);text-align:center;list-style:none">特定商取引法に基づく表記を見る</summary>
     <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-soft);margin-top:16px">
-      <div>販売価格：¥69,800（税込）※2026年12月31日までのお申込みは早期割引価格¥66,800（税込）</div>
+      <div>販売価格：¥69,800（税込）</div>
       <div>お支払い方法：ご申込後の一括前払い</div>
       <div>お支払い時期：お申込みから1週間以内</div>
       <div>提供時期：2027年2月14日・2月28日・3月14日・3月28日・4月11日・4月25日（全6回、各回21:00〜）</div>
