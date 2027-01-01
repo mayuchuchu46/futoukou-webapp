@@ -2343,3 +2343,31 @@ details[open] > .free-directory-toggle::after { content: '閉じる ‹'; }
 }
 .event-hero-title { font-size: 13px; font-weight: 700; color: var(--orange-text); }
 .event-hero-count { margin-left: auto; flex: 0 0 auto; font-size: 11px; color: var(--orange-text); opacity: 0.8; }
+/* イベント一覧（/gakko?type=event、EventExplorer.tsx）の「一覧／カレンダー」
+   表示切り替え。当初は他の絞り込みチップ（chip-tag）と同じ見た目にしていたが、
+   「カレンダーがあること気付けにくいよね」との指摘を受けて、全幅2分割の
+   はっきりしたセグメントコントロールに変更した（2027-01-01）。 */
+.event-view-toggle {
+  display: flex;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.event-view-toggle-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.event-view-toggle-btn.active {
+  background: var(--orange-text);
+  color: #fff;
+}

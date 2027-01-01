@@ -409,34 +409,35 @@ export default function EventExplorer({
       </div>
 
       <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: 8 }}>
-          <div className="answer-label" style={{ fontSize: 14 }}>
-            今参加できるイベント・セミナー（{filtered.length}件）
-          </div>
-          {/* 2027-01-01追加：「一覧表示とは別にカレンダー表示モードを作りたい」との
-              依頼を受けて、一覧／カレンダーの表示切り替えタブを追加。絞り込み
-              チップ（対象／開催形式／都道府県）と同じchip-tagの見た目に揃え、
-              独自のタブスタイルを新設しないようにした。 */}
-          <div className="chip-row" role="tablist" aria-label="表示方法">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'list'}
-              onClick={() => setViewMode('list')}
-              className={`chip chip-tag${viewMode === 'list' ? ' active' : ''}`}
-            >
-              一覧
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'calendar'}
-              onClick={() => setViewMode('calendar')}
-              className={`chip chip-tag${viewMode === 'calendar' ? ' active' : ''}`}
-            >
-              カレンダー
-            </button>
-          </div>
+        <div className="answer-label" style={{ fontSize: 14 }}>
+          今参加できるイベント・セミナー（{filtered.length}件）
+        </div>
+
+        {/* 2027-01-01、「カレンダーがあること気付けにくいよね」との指摘を受けて
+            改修。最初はchip-tagと同じ小さな見た目で見出しの右に添えていたが、
+            他の絞り込みチップに紛れて気付かれにくかった。見出しの下に独立した
+            行として、全幅2分割の大きめのセグメントコントロール
+            （.event-view-toggle）に変更し、「表示を切り替えられる」こと自体が
+            一目で伝わるようにした。 */}
+        <div className="event-view-toggle" role="tablist" aria-label="表示方法">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'list'}
+            onClick={() => setViewMode('list')}
+            className={`event-view-toggle-btn${viewMode === 'list' ? ' active' : ''}`}
+          >
+            一覧
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'calendar'}
+            onClick={() => setViewMode('calendar')}
+            className={`event-view-toggle-btn${viewMode === 'calendar' ? ' active' : ''}`}
+          >
+            カレンダーで見る
+          </button>
         </div>
 
         {filtered.length === 0 ? (
