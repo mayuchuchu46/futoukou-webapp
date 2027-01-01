@@ -85,9 +85,11 @@ export default function EventsCalendarTeaser({
             （白地・太い線画・背景のパステルオレンジの影）で新規生成した
             /assets/icon_calendar.pngに変更。既存セットにカレンダーの
             アイコンが無かったため今回新しく作成した。 */}
+        {/* 2027-01-01、「参加できるイベント・セミナー、は、イベント・セミナーだけ
+            でいい」との指摘を受けて、見出しを短縮。 */}
         <div className="answer-label" style={{ fontSize: 14, display: 'flex', alignItems: 'center', gap: 5 }}>
           <Image src="/assets/icon_calendar.png" alt="" width={16} height={16} />
-          参加できるイベント・セミナー
+          イベント・セミナー
         </div>
         {/* 2026-12-08、イベント一覧ページ（/gakko?type=event）自体にもこのカレンダーを
             設置したため（「カレンダーのせたい、ここにも」）、そのページ上では
