@@ -1000,7 +1000,11 @@ h2.pagetitle {
   padding: 8px 18px 90px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  /* 2027-01-01、「全体のデザイン、もうちょっと洗練したシンプルなデザインに」
+     （「余白を増やす」を含む）との指摘を受けて8px→10pxに。2026-10-15に
+     「スマホの上下余白を詰める」指摘で12px→8pxにした経緯があるため、
+     そこまでは戻さず控えめに広げるにとどめた。 */
+  gap: 10px;
   /* 「スマホでヘッダーが見えなくなる」不具合、これまでは.header側（兄弟要素）に
      個別にGPU合成レイヤー昇格を足す対症療法を重ねてきたが（.header/.header-row/
      .account-tab/.scroll-top-btn等）、今回ニュース欄追加でページが長くなり
@@ -1021,13 +1025,15 @@ h2.pagetitle {
    右サイドに回し、検索・カテゴリ・一覧を左に広く使う2カラムレイアウトにする。
    モバイル（.home-layoutがgridになる前）はDOM順そのまま（ランキング→検索→カテゴリ→
    タグ→一覧）の1カラムで、見た目は今までと変わらない。 */
-.home-layout { display: flex; flex-direction: column; gap: 8px; }
+.home-layout { display: flex; flex-direction: column; gap: 10px; }
 /* .home-main-colはPC版では.home-layoutの左カラムになるが、モバイルでは
    ただのdivとして.home-layout（flex column, gap）に直接積まれるだけなので、
    ここでも同じflex column + gapを指定しておかないと中身同士の余白が詰まってしまう。
    （2026-10-15、スマホの上下余白を詰める指摘を受けて12px→8pxに変更。
-   PC側は下の@media内で16pxのまま。） */
-.home-main-col { display: flex; flex-direction: column; gap: 8px; }
+   PC側は下の@media内で16pxのまま。2027-01-01、「デザインを洗練してシンプルに
+   （余白を増やす）」との指摘を受けて8px→10pxに。詰めすぎと言われた8pxまでは
+   戻さず、控えめに広げた。） */
+.home-main-col { display: flex; flex-direction: column; gap: 10px; }
 
 /* 「データで見る不登校」バナーのPC専用コピー（.home-news-data-row内）。
    モバイルではデフォルトで隠し、960px以上の中でのみ表示する（下の@media内で
@@ -1554,14 +1560,19 @@ h2.pagetitle {
 .catmenu-chip.cat-daily.active { background: var(--lilac-bg); color: var(--lilac-text); }
 .catmenu-chip.cat-other.active { background: #EFEFEF; color: var(--muted); }
 
+/* 2027-01-01、「全体のデザイン、もうちょっと洗練したシンプルなデザインに」
+   （余白を増やす／カードの装飾を減らす）との指摘を受けて調整。
+   padding 18→20px、gap 8→10pxで余白を増やし、border-radius 14→12pxで
+   やや締まった印象に。ホバー時の浮き上がり演出（translateY）は「装飾」寄りと
+   判断して削除し、影だけのシンプルな変化に絞った（下のa.card:hoverも同様）。 */
 .card {
   background: var(--card);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 12px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  gap: 10px;
+  transition: box-shadow 0.15s ease;
 }
 /* 一覧（ホーム・マイページ・専門家プロフィール等）で質問カードが連続して並ぶと、
    背景色（--bg）とカード背景（--card）の差だけでは境目が分かりにくいとの指摘を
@@ -1576,8 +1587,7 @@ h2.pagetitle {
    （クリック不可）には付けない（2026-10-17、「他のバナーやボタンも同様にして」
    との要望を受けて、TOPのヒーローバナーに入れたホバー演出を他の導線にも展開）。 */
 a.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 /* そのページの主機能（1つだけ）のカードを、同格の他のカードより視覚的に
    目立たせたいときに付ける左アクセント線＋薄い色味（2027-01-01追加、
