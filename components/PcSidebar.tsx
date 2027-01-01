@@ -213,7 +213,19 @@ export default function PcSidebar({
             誘導強化」との指摘を受けて、学び場TOPへの誘導文言を追加した。 */}
         <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
           <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
-          <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--orange-text)', marginTop: 1 }}>
+          <div
+            style={{
+              display: 'inline-block',
+              marginTop: 5,
+              marginBottom: 2,
+              padding: '5px 14px',
+              borderRadius: 999,
+              background: 'var(--orange-bg)',
+              color: 'var(--orange-text)',
+              fontSize: 12,
+              fontWeight: 800,
+            }}
+          >
             学び場トップを見る ›
           </div>
         </Link>

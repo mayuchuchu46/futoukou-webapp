@@ -98,7 +98,19 @@ function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeP
             したい、誘導強化」との指摘を受けて、数字があった位置に学び場TOP
             （/gakko/matome）への誘導文言を追加した。 */}
         <div className="muted" style={{ fontSize: 12 }}>全国の不登校の進路選択肢を掲載</div>
-        <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--orange-text)', marginTop: 2 }}>
+        <div
+          style={{
+            display: 'inline-block',
+            marginTop: 6,
+            marginBottom: 2,
+            padding: '6px 16px',
+            borderRadius: 999,
+            background: 'var(--orange-bg)',
+            color: 'var(--orange-text)',
+            fontSize: 14,
+            fontWeight: 800,
+          }}
+        >
           学び場トップを見る ›
         </div>
       </Link>
