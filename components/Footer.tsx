@@ -18,22 +18,26 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       {/* manapri（manapri.net）のコラムへの導線（2027-01-01追加）。最初は
-          「manapriを見る」だけの固定バナーにしたが「それぞれのコラムに直接
-          行けるといい」との指摘を受けて、個別コラムへの直リンクに変更した。
-          リンク先・タイトルはlib/data/manapriColumns.tsで手動管理（manapri側に
-          最新コラムを自動取得できるAPIが無いため。新しいコラムが出たら
-          そのファイルを更新する運用）。 */}
+          「manapriを見る」だけの固定バナーにし、次に地味なテキストリンクに
+          したが、「バナーはでないの？」との指摘を受けて、個別記事の関連コラム
+          （app/news/[id]/page.tsxのrelatedColumnカード）と同じ「白背景の
+          バナーカード」の見た目に変更した。リンク先・タイトルは
+          lib/data/manapriColumns.tsで手動管理（manapri側に最新コラムを
+          自動取得できるAPIが無いため。新しいコラムが出たらそのファイルを
+          更新する運用）。 */}
       <div className="site-footer-columns">
-        <div className="muted" style={{ fontSize: 12, padding: '0 16px' }}>manapriの新着コラム</div>
+        <div className="muted" style={{ fontSize: 12 }}>manapriの新着コラム</div>
         {MANAPRI_COLUMNS.map((c) => (
           <a
             key={c.url}
             href={c.url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: 'block', padding: '4px 16px', fontSize: 13, fontWeight: 700, color: 'var(--main)' }}
+            className="card"
+            style={{ alignItems: 'flex-start', gap: 4, textDecoration: 'none', color: 'inherit', textAlign: 'left', width: '100%' }}
           >
-            {c.title} ›
+            <div className="answer-label" style={{ fontSize: 14 }}>{c.title}</div>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--main)' }}>コラムを読む ›</span>
           </a>
         ))}
       </div>
