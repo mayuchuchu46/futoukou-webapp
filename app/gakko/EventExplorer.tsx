@@ -90,8 +90,10 @@ export default function EventExplorer({
           誘導バナーが最初に目に入ってしまうため、今どのページを見ているか一目で
           わかる帯を一番上に追加した。フリースクールタブの.free-heroと同じ、
           1行に収まる軽量な構成を踏襲している。 */}
+      {/* 2027-01-01、「アイコンはやめたい。載せるならちゃんと作ったイラストがいい」
+          との指摘を受けて、絵文字（📅）のアイコンを撤去した。代わりの画像は
+          依頼されていないため、現時点ではテキストのみの帯にしている。 */}
       <div className="event-hero">
-        <div className="event-hero-icon" aria-hidden="true">📅</div>
         <div className="event-hero-title">イベント・セミナー情報</div>
         <div className="event-hero-count">今参加できるもの{current.length}件</div>
       </div>
