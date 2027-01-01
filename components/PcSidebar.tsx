@@ -206,30 +206,33 @@ export default function PcSidebar({
           HomeClient.tsx側と同じ2列のミニ統計リスト（.facility-count-grid、
           app/globals.css）に変更し、さらに「地味すぎる」との指摘を受けて
           種類ごとにアイコン＋パステル背景色を付けた（2026-11-08）。 */}
-      <div className="card" style={{ alignItems: 'center', gap: 4, textAlign: 'center' }}>
+      <div className="card" style={{ alignItems: 'flex-start', gap: 6 }}>
         {/* 2027-01-01、「2,379件、って出さなくていいかも」との指摘を受けて、
             大きな合計件数の表示を削除（HomeClient.tsx側と同様）。さらに
-            「数字なくし代わりに、クリックしたら学び場のTOPに行くようにしたい、
-            誘導強化」との指摘を受けて、学び場TOPへの誘導文言を追加した。 */}
-        <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-          <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
-          <div
+            「配置デザインもうちょっと改善して〜センスよく」との指摘を受けて、
+            muted小見出し＋ボタンの縦積みから、EventsCalendarTeaser.tsxと同じ
+            「アイコン付き見出し（左）＋ピル型CTA（右）」のヘッダー構成に
+            統一した（HomeClient.tsx側と同様）。 */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+          <div className="answer-label" style={{ fontSize: 12.5 }}>🏫 学び場を探す</div>
+          <Link
+            href="/gakko/matome"
             style={{
-              display: 'inline-block',
-              marginTop: 5,
-              marginBottom: 2,
-              padding: '5px 14px',
-              borderRadius: 999,
-              background: 'var(--orange-bg)',
+              fontSize: 10.5,
+              fontWeight: 700,
               color: 'var(--orange-text)',
-              fontSize: 12,
-              fontWeight: 800,
+              background: 'var(--orange-bg)',
+              padding: '3px 9px',
+              borderRadius: 999,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
             }}
           >
-            学び場トップを見る ›
-          </div>
-        </Link>
-        <div className="facility-count-grid" style={{ fontSize: 10 }}>
+            すべて見る ›
+          </Link>
+        </div>
+        <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
+        <div className="facility-count-grid" style={{ fontSize: 10, width: '100%' }}>
           <Link href="/gakko?type=free" className="facility-count-item" style={{ background: 'var(--moss-bg)', color: 'var(--moss-text)' }}>
             <span className="facility-count-item-icon">🏠</span>
             <span className="facility-count-item-label">フリースクール</span>

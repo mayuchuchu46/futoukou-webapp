@@ -85,36 +85,32 @@ type FacilityCountBadgeProps = {
 };
 
 function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeProps) {
+  // 2027-01-01、「配置デザインもうちょっと改善して〜センスよく」との指摘を受けて、
+  // 「muted小見出し＋ボタン」を縦に積んだだけのレイアウトから、
+  // EventsCalendarTeaser.tsx（参加できるイベント・セミナーカード）と同じ
+  // 「アイコン付き見出し（左）＋ピル型CTA（右）」のヘッダー構成に統一した。
   return (
-    <div className={`card ${className}`} style={{ alignItems: 'center', gap: 6, textAlign: 'center' }}>
-      <Link
-        href="/gakko/matome"
-        style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-      >
-        {/* 2027-01-01、「2,379件、って出さなくていいかも」との指摘を受けて、
-            大きな合計件数の表示を削除。内訳グリッド（下の種類別カード）は
-            そのまま残している。
-            さらに「数字なくし代わりに、クリックしたら学び場のTOPに行くように
-            したい、誘導強化」との指摘を受けて、数字があった位置に学び場TOP
-            （/gakko/matome）への誘導文言を追加した。 */}
-        <div className="muted" style={{ fontSize: 12 }}>全国の不登校の進路選択肢を掲載</div>
-        <div
+    <div className={`card ${className}`} style={{ alignItems: 'flex-start', gap: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+        <div className="answer-label" style={{ fontSize: 14 }}>🏫 学び場を探す</div>
+        <Link
+          href="/gakko/matome"
           style={{
-            display: 'inline-block',
-            marginTop: 6,
-            marginBottom: 2,
-            padding: '6px 16px',
-            borderRadius: 999,
-            background: 'var(--orange-bg)',
+            fontSize: 12.5,
+            fontWeight: 700,
             color: 'var(--orange-text)',
-            fontSize: 14,
-            fontWeight: 800,
+            background: 'var(--orange-bg)',
+            padding: '4px 10px',
+            borderRadius: 999,
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
           }}
         >
-          学び場トップを見る ›
-        </div>
-      </Link>
-      <div className="facility-count-grid" style={{ fontSize: 11 }}>
+          すべて見る ›
+        </Link>
+      </div>
+      <div className="muted" style={{ fontSize: 12 }}>全国の不登校の進路選択肢を掲載</div>
+      <div className="facility-count-grid" style={{ fontSize: 11, width: '100%' }}>
         {FACILITY_COUNT_ITEMS.map((item) => (
           <Link
             key={item.key}
