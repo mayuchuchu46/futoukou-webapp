@@ -97,13 +97,18 @@ export default function PcSidebar({
   // プルダウン）にも同じ内容を追加したが、「PCのサイドのメニューも残してね」との
   // 指摘を受け、こちらのPCサイド版は削除せず残す（ヘッダーのプルダウンと重複する形に
   // なるが、両方に導線を置く方針）（2026-10-18）。
+  // 2027-01-01、「全体のデザイン、もうちょっと洗練したシンプルなデザインに」の
+  // 確認中に発見：このメニューだけ絵文字のまま残っていた。不足していた分
+  // （学びの多様化学校・教育支援センター・通信制高校・定時制高校・助成金・
+  // ニュース・データ）は新規生成し、他で使っているもの（📖→book、🧭→cap、
+  // 🏠→house、💻→event_online）は流用して、サイト全体の手描き風イラストに統一。
   const gakkoLinks = (
     <div className="card" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
       <Link
         href="/theme"
         style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '13px 16px', borderBottom: '1px solid var(--border)', textDecoration: 'none', color: 'var(--text)' }}
       >
-        <span style={{ fontSize: 18 }} aria-hidden="true">📖</span>
+        <Image src="/assets/icon_book.png" alt="" width={18} height={18} />
         <span style={{ flex: 1, fontWeight: 700, fontSize: 14 }}>不登校お悩み辞典</span>
         <span className="muted">›</span>
       </Link>
@@ -117,26 +122,26 @@ export default function PcSidebar({
         href="/gakko/matome"
         style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '13px 16px', borderBottom: '1px solid var(--border)', textDecoration: 'none', color: 'var(--text)' }}
       >
-        <span style={{ fontSize: 18 }} aria-hidden="true">🧭</span>
+        <Image src="/assets/icon_cap.png" alt="" width={18} height={18} />
         <span style={{ flex: 1, fontWeight: 700, fontSize: 14 }}>学び場トップ（都道府県から探す）</span>
         <span className="muted">›</span>
       </Link>
       {[
-        { href: '/gakko', icon: '🏫', label: '学びの多様化学校' },
-        { href: '/gakko?type=free', icon: '🏠', label: 'フリースクール（地域）' },
-        { href: '/gakko?type=shien', icon: '🧑‍🏫', label: '教育支援センター' },
-        { href: '/gakko?type=online', icon: '💻', label: 'オンラインフリースクール' },
-        { href: '/gakko?type=tsushin', icon: '📮', label: '通信制高校（広域）' },
-        { href: '/gakko?type=teiji', icon: '🌙', label: '定時制高校' },
-        { href: '/gakko?type=josei', icon: '💴', label: '助成金・支援制度' },
+        { href: '/gakko', icon: '/assets/icon_school_building.png', label: '学びの多様化学校' },
+        { href: '/gakko?type=free', icon: '/assets/icon_house.png', label: 'フリースクール（地域）' },
+        { href: '/gakko?type=shien', icon: '/assets/icon_support_center.png', label: '教育支援センター' },
+        { href: '/gakko?type=online', icon: '/assets/icon_event_online.png', label: 'オンラインフリースクール' },
+        { href: '/gakko?type=tsushin', icon: '/assets/icon_mailbox.png', label: '通信制高校（広域）' },
+        { href: '/gakko?type=teiji', icon: '/assets/icon_moon.png', label: '定時制高校' },
+        { href: '/gakko?type=josei', icon: '/assets/icon_yen.png', label: '助成金・支援制度' },
         // 「ニュース一覧への導線が弱い」との指摘を受けて追加（2026-10-29）。
         // このカード（gakkoLinks）はPC右サイド・モバイル本文下の両方、
         // ほぼ全ページに出るため、ホーム限定のNewsTeaserバナーよりも
         // 恒常的な導線になる。
-        { href: '/news', icon: '📰', label: 'ニュース' },
+        { href: '/news', icon: '/assets/icon_newspaper.png', label: 'ニュース' },
         // 「データで見る不登校」ページへの導線（2026-11-08追加）。ニュースと同じ
         // 「公的データを紹介する」系のコンテンツのため、ニュースの直後に置いた。
-        { href: '/data/futoukou', icon: '📊', label: 'データで見る不登校' },
+        { href: '/data/futoukou', icon: '/assets/icon_chart.png', label: 'データで見る不登校' },
       ].map((item, i, arr) => (
         <Link
           key={item.href}
@@ -151,7 +156,7 @@ export default function PcSidebar({
             color: 'var(--text)',
           }}
         >
-          <span style={{ fontSize: 18 }} aria-hidden="true">{item.icon}</span>
+          <Image src={item.icon} alt="" width={18} height={18} />
           <span style={{ flex: 1, fontWeight: 700, fontSize: 14 }}>{item.label}</span>
           <span className="muted">›</span>
         </Link>
