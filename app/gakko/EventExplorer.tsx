@@ -84,6 +84,24 @@ export default function EventExplorer({
 
   return (
     <>
+      {/* 「子どもとの関わり方実践プログラム」（3ヶ月プログラム、/oyako-program）への
+          誘導バナー（2027-01-01追加）。PCサイドバー（PcSidebar.tsx、
+          .home-oyako-side）に同じバナーを追加したのに続き、「イベントページのTOP
+          にも出しておいてもいいかもね」との依頼を受けて、このページ本文側
+          （PC・モバイル共通で表示される一覧の冒頭）にも設置した。サイドバナーは
+          PC（960px以上）限定でスマホには出ないため、スマホ利用者にも届くよう
+          ここでは幅の出し分けをしていない。 */}
+      <Link href="/oyako-program" className="card" style={{ padding: 0, overflow: 'hidden' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/home_hero_oyako.jpg"
+          alt="公認心理師が伴走　子どもとの関わり方を学ぶ3ヶ月実践プログラム　全6回・個別カウンセリング付き　2027年2月開講・先着6名"
+          width={1774}
+          height={887}
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+        />
+      </Link>
+
       {/* 2026-12-08、カレンダー形式の俯瞰表示をこのページ自体にも設置
           （「カレンダーのせたい、ここにも」）。当初はフィルターと一覧の間に置いたが、
           「最初にカレンダー持ってくるのがなんかいい気がした」との指摘を受け、
