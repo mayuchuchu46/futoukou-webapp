@@ -84,6 +84,18 @@ export default function EventExplorer({
 
   return (
     <>
+      {/* 2027-01-01追加：「ここはイベントページだよってのがわかるようにしたい」との
+          指摘を受けて設置。このタブにはgakkoタブのような画像ヒーローバナーが無く
+          （<h1>もsr-onlyで画面上は見えない）、直後に置いた3ヶ月プログラムの
+          誘導バナーが最初に目に入ってしまうため、今どのページを見ているか一目で
+          わかる帯を一番上に追加した。フリースクールタブの.free-heroと同じ、
+          1行に収まる軽量な構成を踏襲している。 */}
+      <div className="event-hero">
+        <div className="event-hero-icon" aria-hidden="true">📅</div>
+        <div className="event-hero-title">イベント・セミナー情報</div>
+        <div className="event-hero-count">今参加できるもの{current.length}件</div>
+      </div>
+
       {/* 「子どもとの関わり方実践プログラム」（3ヶ月プログラム、/oyako-program）への
           誘導バナー（2027-01-01追加）。PCサイドバー（PcSidebar.tsx、
           .home-oyako-side）に同じバナーを追加したのに続き、「イベントページのTOP
