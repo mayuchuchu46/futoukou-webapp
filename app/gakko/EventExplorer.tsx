@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   EVENTS,
   eventFormatLabel,
@@ -61,9 +62,20 @@ const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
 // 2027-01-01追加：静的イベント（photoUrlを持たない手動収集分）の一覧サムネイルに
 // 表示する、開催形式（オンライン／会場開催／オンデマンド）別のイメージイラスト。
 // 「チラシ画像を載せたい」という要望には著作権上の理由で応えられないため、その
-// 代替として自作したオリジナル図形（全て自作のSVG図形のみで構成、実在のロゴ・
-// イラスト・写真は一切使用していない）。色はブランドカラーの範囲内で使用。
+// 代替として自作したオリジナル図形を使用している。
+// 2027-01-01、「このマーク、Googleマップとかにできないんだっけ」→実写地図化は
+// APIキー未取得・一覧で最大24件同時表示だと重くなる等の制約があり見送り、
+// 代わりに「なんかイベントにもっと合うイラストにできない？」との指摘を受けて、
+// 無機質な二色SVG図形から、サイト既存の手描き風イラストアイコン（icon_cap.png等）
+// と同じ画風（白地・太い線画・背景のオレンジの影）で新規生成した
+// /assets/icon_event_*.pngに差し替えた。
 function EventTypeThumbnail({ format }: { format: FutokoEvent['format'] }) {
+  const src =
+    format === 'online'
+      ? '/assets/icon_event_online.png'
+      : format === 'venue'
+      ? '/assets/icon_event_venue.png'
+      : '/assets/icon_event_ondemand.png';
   return (
     <div
       aria-hidden="true"
@@ -75,40 +87,12 @@ function EventTypeThumbnail({ format }: { format: FutokoEvent['format'] }) {
         overflow: 'hidden',
         border: '1px solid var(--border)',
         background: 'var(--card)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
-      <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        {format === 'online' && (
-          <>
-            {/* ノートPC風：画面に再生ボタン＝オンライン配信・ビデオ通話のイメージ */}
-            <rect x="11" y="15" width="42" height="27" rx="4" fill="var(--teal-bg)" stroke="var(--teal-text)" strokeWidth="2" />
-            <circle cx="32" cy="28.5" r="7" fill="var(--teal-text)" />
-            <path d="M29.5 25l6 3.5-6 3.5z" fill="var(--card)" />
-            <rect x="24" y="46" width="16" height="4" rx="2" fill="var(--teal-text)" />
-            <rect x="16" y="51" width="32" height="3" rx="1.5" fill="var(--teal-bg)" stroke="var(--teal-text)" strokeWidth="1" />
-          </>
-        )}
-        {format === 'venue' && (
-          <>
-            {/* 地図ピン＝会場開催（現地に行く）のイメージ */}
-            <path
-              d="M32 9c-9 0-16 7-16 16 0 11.5 16 30 16 30s16-18.5 16-30c0-9-7-16-16-16z"
-              fill="var(--orange-bg)"
-              stroke="var(--orange-text)"
-              strokeWidth="2"
-            />
-            <circle cx="32" cy="25" r="7" fill="var(--orange-text)" />
-          </>
-        )}
-        {format === 'ondemand' && (
-          <>
-            {/* 角丸スクエア＋再生ボタン＝いつでも見られる録画配信のイメージ */}
-            <rect x="10" y="10" width="44" height="44" rx="10" fill="var(--moss-bg)" stroke="var(--moss-text)" strokeWidth="2" />
-            <circle cx="32" cy="32" r="13" fill="var(--card)" />
-            <path d="M28.5 25.5l11 6.5-11 6.5z" fill="var(--moss-text)" />
-          </>
-        )}
-      </svg>
+      <Image src={src} alt="" width={44} height={44} />
     </div>
   );
 }
