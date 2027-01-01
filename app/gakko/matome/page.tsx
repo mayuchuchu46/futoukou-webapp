@@ -243,6 +243,7 @@ export default async function GakkoMatomePage({
                   <Link
                     key={s.no}
                     href={`/gakko/school/${s.no}`}
+                    className="matome-list-row"
                     style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                   >
                     <div className="qtext" style={{ fontWeight: 700 }}>
@@ -266,6 +267,7 @@ export default async function GakkoMatomePage({
                 <Link
                   key={s.no}
                   href={`/gakko/school/${s.no}`}
+                  className="matome-list-row"
                   style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                 >
                   <div className="qtext" style={{ fontWeight: 700 }}>
@@ -312,6 +314,7 @@ export default async function GakkoMatomePage({
                   <Link
                     key={s.no}
                     href={`/gakko/free/${s.no}`}
+                    className="matome-list-row"
                     style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                   >
                     <div className="qtext" style={{ fontWeight: 700 }}>{s.name}</div>
@@ -339,6 +342,7 @@ export default async function GakkoMatomePage({
                 <Link
                   key={s.no}
                   href={`/gakko/free/${s.no}`}
+                  className="matome-list-row"
                   style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                 >
                   <div className="qtext" style={{ fontWeight: 700 }}>{s.name}</div>
@@ -376,6 +380,7 @@ export default async function GakkoMatomePage({
                   <Link
                     key={s.no}
                     href={`/gakko/tsushin/${s.no}`}
+                    className="matome-list-row"
                     style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                   >
                     <div className="qtext" style={{ fontWeight: 700 }}>{s.name}</div>
@@ -399,6 +404,7 @@ export default async function GakkoMatomePage({
                   <Link
                     key={s.no}
                     href={`/gakko/tsushin/${s.no}`}
+                    className="matome-list-row"
                     style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                   >
                     <div className="qtext" style={{ fontWeight: 700 }}>{s.name}</div>
@@ -428,7 +434,8 @@ export default async function GakkoMatomePage({
                       <Link
                         key={s.no}
                         href={`/gakko/tsushin/${s.no}`}
-                        style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
+                        className="matome-list-row"
+                    style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                       >
                         <div className="qtext" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           {s.name}
@@ -491,6 +498,7 @@ export default async function GakkoMatomePage({
                   <Link
                     key={s.no}
                     href={`/gakko/teiji/${s.no}`}
+                    className="matome-list-row"
                     style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                   >
                     <div className="qtext" style={{ fontWeight: 700 }}>{s.name}</div>
@@ -512,6 +520,7 @@ export default async function GakkoMatomePage({
                 <Link
                   key={s.no}
                   href={`/gakko/teiji/${s.no}`}
+                  className="matome-list-row"
                   style={{ display: 'block', borderTop: '1px solid var(--border)', paddingTop: 10, textDecoration: 'none', color: 'inherit' }}
                 >
                   <div className="qtext" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
@@ -718,7 +727,10 @@ export default async function GakkoMatomePage({
               到達までの導線が長くなっていた。「学び場マッチング」は条件診断という
               別の探し方への入口（サブ導線）のため、主導線である都道府県選択カードを
               先に出し、こちらは後ろに回した（要素自体は変更なし）。 */}
-          <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
+          {/* 2027-01-01追加：このページの主機能であることが一目でわかるよう、
+              同格の白カードが並ぶ中でここだけ.card-primary（左アクセント線＋
+              薄い色味）で視覚的に目立たせる。 */}
+          <div className="card card-primary" style={{ alignItems: 'flex-start', gap: 10 }}>
             <div className="answer-label" style={{ fontSize: 14 }}>{selected ? '都道府県を選び直す' : '都道府県から探す'}</div>
             {/* 以前はこの下にPREFECTURES全47件のチップ一覧も並べていたが、プルダウンと
                 内容が完全に重複しており冗長なため削除した（2026-10-22、「ここはプルダウン

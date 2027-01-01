@@ -1515,6 +1515,32 @@ a.card:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
+/* そのページの主機能（1つだけ）のカードを、同格の他のカードより視覚的に
+   目立たせたいときに付ける左アクセント線＋薄い色味（2027-01-01追加、
+   /gakko/matomeのUI/UX見直しの一環。「任せる」との依頼を受けて、色調面の
+   改善として、横並びの白カードばかりで主従がつきにくい点に対応）。
+   ブランドカラー（--main）を使い、他の色（ピンクのCTA等）とは役割を分ける。 */
+.card-primary {
+  background: var(--teal-bg);
+  border-left: 4px solid var(--main);
+}
+/* /gakko/matomeの各カテゴリ一覧内、学校名のリンク行に「›」を付けてクリック
+   できる見た目を明確にする（2027-01-01追加）。既存のdisplay:blockな行構造は
+   変えず、右側に余白を作ってCSSの疑似要素で矢印を重ねるだけにしている
+   （JSX側の構造変更を最小限にするため）。 */
+.matome-list-row {
+  position: relative;
+  padding-right: 20px;
+}
+.matome-list-row::after {
+  content: '›';
+  position: absolute;
+  right: 2px;
+  top: 10px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+}
 
 .row { display: flex; justify-content: space-between; align-items: center; }
 .cat-badge { display: inline-flex; align-self: flex-start; padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; }
