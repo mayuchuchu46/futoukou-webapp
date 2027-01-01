@@ -151,28 +151,48 @@ export default function ExpertsTeaser({
           専門家・経験者それぞれに分けないと、経験者のカードから専門家一覧に
           連れて行かれてしまう（2026-11-07、「専門家と経験者それぞれの一覧が出てきて、
           そこから直接選ぶ」との指摘を受けて、/senpai一覧ページの新設に合わせて修正）。 */}
-      <div style={{ display: 'flex', gap: 14, margin: '2px 0 0' }}>
+      {/* 2027-01-01、「UIUX改善した方がいいところある？」との指摘を受けて見つけた
+          不統一点（学び場・イベントセミナーの見出しは今回ピル型バッジに統一したのに、
+          ここだけ地味なテキストリンク「→」のままだった）を解消。backlinkの
+          地味なテキストから、同じオレンジのピル型バッジに変更した。 */}
+      <div style={{ display: 'flex', gap: 8, margin: '2px 0 0', flexWrap: 'wrap' }}>
         <a
           href="/experts"
-          className="backlink"
-          style={{ margin: 0, fontSize: 13 }}
           onClick={(e) => {
             e.preventDefault();
             router.push('/experts');
           }}
+          style={{
+            fontSize: 12.5,
+            fontWeight: 700,
+            color: 'var(--orange-text)',
+            background: 'var(--orange-bg)',
+            padding: '4px 10px',
+            borderRadius: 999,
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
-          専門家一覧をすべて見る →
+          専門家一覧を見る ›
         </a>
         <a
           href="/senpai"
-          className="backlink"
-          style={{ margin: 0, fontSize: 13 }}
           onClick={(e) => {
             e.preventDefault();
             router.push('/senpai');
           }}
+          style={{
+            fontSize: 12.5,
+            fontWeight: 700,
+            color: 'var(--orange-text)',
+            background: 'var(--orange-bg)',
+            padding: '4px 10px',
+            borderRadius: 999,
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
-          経験者一覧をすべて見る →
+          経験者一覧を見る ›
         </a>
       </div>
     </div>
