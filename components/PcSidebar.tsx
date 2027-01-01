@@ -214,7 +214,7 @@ export default function PcSidebar({
             「アイコン付き見出し（左）＋ピル型CTA（右）」のヘッダー構成に
             統一した（HomeClient.tsx側と同様）。 */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <div className="answer-label" style={{ fontSize: 12.5 }}>🏫 学び場を探す</div>
+          <div className="answer-label" style={{ fontSize: 12.5 }}>🧭 学び場を探す</div>
           <Link
             href="/gakko/matome"
             style={{

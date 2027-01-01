@@ -92,7 +92,10 @@ function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeP
   return (
     <div className={`card ${className}`} style={{ alignItems: 'flex-start', gap: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>🏫 学び場を探す</div>
+        {/* 2027-01-01、「アイコン変えたい」との指摘を受けて、🏫（従来型の「学校建築」
+            を連想させ、不登校の子向けに多様な学び場を探すという趣旨と合わない）から、
+            「探す」のニュアンスに合う🧭（コンパス）に変更。 */}
+        <div className="answer-label" style={{ fontSize: 14 }}>🧭 学び場を探す</div>
         <Link
           href="/gakko/matome"
           style={{
