@@ -112,13 +112,16 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
               {eventTargetLabel(e.target)}
             </span>
             <span
+              /* 2027-01-01、「この茶色はやめたい」との指摘を受け、開催形式バッジの
+                 色をclay（茶系）からlilac（紫系）に変更。対象バッジ（slate/teal）・
+                 参加費バッジ（moss/orange）とも被らない色として選んだ。 */
               style={{
                 fontSize: 11,
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 999,
-                background: 'var(--clay-bg)',
-                color: 'var(--clay-text)',
+                background: 'var(--lilac-bg)',
+                color: 'var(--lilac-text)',
                 whiteSpace: 'nowrap',
               }}
             >
@@ -178,7 +181,11 @@ function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
               </span>
             )}
           </div>
-          <div className="qtext" style={{ fontWeight: 700 }}>{e.title}</div>
+          {/* 2027-01-01、「イベントのタイトルがもっと目立った方がいい」との指摘を
+              受けて、基準の.qtext（14px）より一回り大きく太くした。直後に大きくした
+              開催日時（15px）より少し大きいサイズにして、タイトルが一覧の中で
+              一番目立つ要素であることを保っている。 */}
+          <div className="qtext" style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.4 }}>{e.title}</div>
           <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{e.organizer}</div>
           {/* 2027-01-01、「わかりやすいように、日付だけ大きめに出すとか」との指摘を
               受けて、開催日時だけ他のmuted行より目立つ見た目にした（太字・一回り
