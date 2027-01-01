@@ -85,7 +85,22 @@ export default function EventsCalendarTeaser({
             自分自身へのリンクになってしまう「すべて見る」を隠せるようにした。
             TOPページ（app/HomeClient.tsx、PcSidebar.tsx）側は従来通り表示。 */}
         {!hideViewAllLink && (
-          <Link href="/gakko?type=event" className="muted" style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange-text)', textDecoration: 'none' }}>
+          // 2027-01-01、「カレンダーの『すべて見る」が目立ちにくい」「投稿する
+          // ボタンより『すべて見る」の方目立たせていいかも」との指摘を受けて、
+          // 地味なテキストリンクから、背景色付きの小さなピル型バッジに変更した。
+          <Link
+            href="/gakko?type=event"
+            style={{
+              fontSize: 12.5,
+              fontWeight: 700,
+              color: 'var(--orange-text)',
+              background: 'var(--orange-bg)',
+              padding: '4px 10px',
+              borderRadius: 999,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+            }}
+          >
             すべて見る ›
           </Link>
         )}

@@ -92,10 +92,10 @@ function FacilityCountBadge({ total, breakdown, className }: FacilityCountBadgeP
         href="/gakko/matome"
         style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
       >
+        {/* 2027-01-01、「2,379件、って出さなくていいかも」との指摘を受けて、
+            大きな合計件数の表示を削除。内訳グリッド（下の種類別カード）は
+            そのまま残している。 */}
         <div className="muted" style={{ fontSize: 12 }}>全国の不登校の進路選択肢を掲載</div>
-        <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--orange-text)', lineHeight: 1.2 }}>
-          {total.toLocaleString()}件
-        </div>
       </Link>
       <div className="facility-count-grid" style={{ fontSize: 11 }}>
         {FACILITY_COUNT_ITEMS.map((item) => (

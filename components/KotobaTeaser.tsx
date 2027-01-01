@@ -19,6 +19,10 @@ import Image from 'next/image';
 // app/result等のicon_bulbと同じシリーズ）に変更。ブランドカラーの線画で統一感が出る。
 export default function KotobaTeaser() {
   return (
+    // 2027-01-01、「子供の本音翻訳も目立たせていいかもね」との指摘を受けて、
+    // GohoubiTeaserと共通だった「白背景＋細枠線」の控えめなデザインから、
+    // このバナーだけ塗りつぶし背景（var(--sub)、ブランドカラーの薄緑）に変更。
+    // アイコンも一回り大きく、タイトルのフォントサイズも上げた。
     <Link
       href="/kotoba"
       className="card home-kotoba-link"
@@ -28,9 +32,9 @@ export default function KotobaTeaser() {
         alignItems: 'center',
         gap: 12,
         margin: '0 0 10px',
-        padding: '12px 14px',
-        border: '1px solid var(--border)',
-        background: 'var(--card)',
+        padding: '14px 16px',
+        border: 'none',
+        background: 'var(--sub)',
         textDecoration: 'none',
         color: 'inherit',
       }}
@@ -39,22 +43,22 @@ export default function KotobaTeaser() {
         aria-hidden="true"
         style={{
           flex: '0 0 auto',
-          width: 40,
-          height: 40,
+          width: 48,
+          height: 48,
           borderRadius: '50%',
-          background: 'var(--sub)',
+          background: 'var(--card)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        <Image src="/assets/icon_comment.png" alt="" width={22} height={22} />
+        <Image src="/assets/icon_comment.png" alt="" width={26} height={26} />
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: 'var(--main)' }}>子どもの本音翻訳</span>
-        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--muted)', marginTop: 3 }}>子供が言った一言を、気持ちと返し方に変換します</span>
+        <span style={{ display: 'block', fontWeight: 800, fontSize: 16, color: 'var(--main)' }}>子どもの本音翻訳</span>
+        <span style={{ display: 'block', fontSize: 12, color: 'var(--text)', marginTop: 3 }}>子供が言った一言を、気持ちと返し方に変換します</span>
       </span>
-      <span style={{ flex: '0 0 auto', color: 'var(--main)', fontWeight: 700 }}>›</span>
+      <span style={{ flex: '0 0 auto', color: 'var(--main)', fontWeight: 700, fontSize: 18 }}>›</span>
     </Link>
   );
 }

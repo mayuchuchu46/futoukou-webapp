@@ -208,11 +208,10 @@ export default function PcSidebar({
           app/globals.css）に変更し、さらに「地味すぎる」との指摘を受けて
           種類ごとにアイコン＋パステル背景色を付けた（2026-11-08）。 */}
       <div className="card" style={{ alignItems: 'center', gap: 4, textAlign: 'center' }}>
+        {/* 2027-01-01、「2,379件、って出さなくていいかも」との指摘を受けて、
+            大きな合計件数の表示を削除（HomeClient.tsx側と同様）。 */}
         <Link href="/gakko/matome" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
           <div className="muted" style={{ fontSize: 10 }}>全国の不登校の進路選択肢を掲載</div>
-          <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--orange-text)', lineHeight: 1.2 }}>
-            {TOTAL_FACILITY_COUNT.toLocaleString()}件
-          </div>
         </Link>
         <div className="facility-count-grid" style={{ fontSize: 10 }}>
           <Link href="/gakko?type=free" className="facility-count-item" style={{ background: 'var(--moss-bg)', color: 'var(--moss-text)' }}>
