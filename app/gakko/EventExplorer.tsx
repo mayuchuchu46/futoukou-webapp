@@ -47,6 +47,174 @@ function formatDeadlineNote(applicationDeadline: string | null, todayJst: string
   return `申込締切：${applicationDeadline}`;
 }
 
+function toDateKey(y: number, m: number, d: number): string {
+  return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
+
+// 2027-01-01追加：一覧カードの1件分の表示を、一覧モード・カレンダーモードの
+// どちらからも呼べるよう独立したコンポーネントに切り出した（「一覧表示とは別に
+// カレンダー表示モードを作りたい」との依頼。カレンダーモードで日付を選んだ時にも
+// 同じ詳しいカード（サムネイル・バッジ・説明文等）を出すため、見た目を二重に
+// メンテナンスしなくて済むようにしている）。
+function EventListItem({ e, todayJst }: { e: FutokoEvent; todayJst: string }) {
+  const deadlineNote = formatDeadlineNote(e.applicationDeadline, todayJst);
+  return (
+    // 2026-12-08、以前は外部の申込ページ（e.url）に直接飛ぶリンクだったが、
+    // SEO対策として個別詳細ページ（/gakko/event/[id]）を新設したのに合わせて
+    // 内部リンクに変更した。外部の申込先は詳細ページ側の「申し込み・詳細は
+    // こちら」ボタンから開ける（app/gakko/event/[id]/page.tsx参照）。
+    <Link
+      href={`/gakko/event/${e.id}`}
+      // 2027-01-01、UI/UX改善（「見た目・デザインのトーン」「一覧カードの
+      // 情報過多・見づらさ」への対応）：他のクリック可能カード（a.card）と
+      // 同じホバー演出（浮き上がり＋枠線のアクセントカラー化）を
+      // .event-list-rowで付与し、クリックできる見た目を一覧の他要素と
+      // 統一した。
+      className="event-list-row"
+      style={{
+        display: 'block',
+        border: '1px solid var(--border)',
+        borderRadius: 12,
+        padding: '12px 14px',
+        width: '100%',
+        textDecoration: 'none',
+        color: 'inherit',
+      }}
+    >
+      <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+        {/* 一覧にもチラシ画像のサムネイルを表示する（2026-12-13追加、
+            「一覧にもアイコン出せるといいよねー」との指摘を受けて）。
+            静的データ（手動収集分）は常にphotoUrlが無いため、会員投稿の
+            イベントにのみ表示される。 */}
+        {e.photoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={e.photoUrl}
+            alt=""
+            style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
+          />
+        )}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: e.target === 'professional' ? 'var(--slate-bg)' : 'var(--teal-bg)',
+                color: e.target === 'professional' ? 'var(--slate-text)' : 'var(--teal-text)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {eventTargetLabel(e.target)}
+            </span>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: 'var(--clay-bg)',
+                color: 'var(--clay-text)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {eventFormatLabel(e.format)}
+            </span>
+            {e.fee === 0 ? (
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: 'var(--moss-bg)',
+                  color: 'var(--moss-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                無料
+              </span>
+            ) : e.fee === null ? (
+              // 2026-12-29追加：一次情報に参加費の記載が見当たらない候補も、
+              // 他の要件（不登校との関連・日時・会場・申込URL・運営主体）を
+              // 満たしていれば掲載できるようにした（feeがnullの場合）。
+              // 「無料」「有料」のどちらかに推測で寄せず、未確認であることが
+              // 分かるバッジにする（具体的な案内はカード下部のfeeLabelを参照）。
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: 'var(--slate-bg)',
+                  color: 'var(--slate-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                参加費要確認
+              </span>
+            ) : (
+              // 2026-12-08、UI改善：有料イベントはこれまでバッジが無く、本文末尾の
+              // 「参加費：◯◯円」まで読まないと有料だと分からなかった。一覧を
+              // ざっと流し見るだけで無料／有料が判別できるよう、金額そのもの
+              // （feeLabelは「（税込）」等の注記を含み長いことがあるため）ではなく
+              // 「有料」バッジのみ追加（具体額はカード下部のfeeLabelで引き続き表示）。
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 999,
+                  background: 'var(--orange-bg)',
+                  color: 'var(--orange-text)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                有料
+              </span>
+            )}
+          </div>
+          <div className="qtext" style={{ fontWeight: 700 }}>{e.title}</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{e.organizer}</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{e.eventDateLabel}</div>
+          {deadlineNote && (
+            <div
+              className="muted"
+              style={{
+                fontSize: 12,
+                marginTop: 2,
+                fontWeight: e.applicationDeadline && e.applicationDeadline <= todayJst ? 700 : 400,
+                color:
+                  e.applicationDeadline &&
+                  Math.round((new Date(e.applicationDeadline).getTime() - new Date(todayJst).getTime()) / 86400000) <= 3
+                    ? 'var(--clay-text)'
+                    : undefined,
+              }}
+            >
+              {deadlineNote}
+            </div>
+          )}
+          {/* 2027-01-01、「一覧カードの情報過多・見づらさ」への対応：説明文が
+              長いイベントだとカードの縦幅がまちまちになり一覧全体が間延びして
+              見えるため、2行でクランプした（詳細は個別ページで読める）。 */}
+          <div className="qtext qtext-clamp-2" style={{ fontSize: 13, marginTop: 6 }}>{e.description}</div>
+          <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
+            参加費：{e.feeLabel}
+            {e.prefecture ? `・会場：${e.prefecture}` : ''}
+          </div>
+          <div style={{ fontSize: 12, marginTop: 6, fontWeight: 700, color: 'var(--orange-text)' }}>
+            詳細を見る ›
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function EventExplorer({
   initialPref,
   submittedEvents = [],
@@ -61,6 +229,17 @@ export default function EventExplorer({
   const [pref, setPref] = useState<string | null>(initialPref);
 
   const todayJst = todayJstDateString();
+
+  // 2027-01-01追加：「一覧表示とは別にカレンダー表示モードを作りたい」との依頼。
+  // ページ上部の小さな月間カレンダー（EventsCalendarTeaser）は常設の「お知らせ」
+  // 的な位置づけのまま残し、こちらは絞り込み結果（filtered）と連動する、一覧の
+  // 代わりとなる本格的な表示モードとして分離した。
+  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
+  const todayDateForCalendar = new Date(todayJst);
+  const [viewYear, setViewYear] = useState(todayDateForCalendar.getFullYear());
+  const [viewMonth, setViewMonth] = useState(todayDateForCalendar.getMonth()); // 0-indexed
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+
   // submittedEvents（会員投稿の承認済み分）は、渡される時点で既に鮮度フィルタ済み
   // （lib/eventSubmissions.ts の getApprovedEventSubmissions）。
   const current = [...getCurrentEvents(todayJst), ...submittedEvents];
@@ -81,6 +260,43 @@ export default function EventExplorer({
   for (const e of current) {
     if (e.prefecture) prefCounts.set(e.prefecture, (prefCounts.get(e.prefecture) ?? 0) + 1);
   }
+
+  // カレンダーモード用のデータ組み立て。絞り込み結果（filtered）のうち開催日が
+  // 確定しているものだけを日付ごとにまとめる。EventsCalendarTeaser.tsxと同じ
+  // グリッド生成ロジックだが、対象はfiltered（対象／開催形式／都道府県の絞り込み
+  // 適用後）にしている点が異なる（絞り込んだのにカレンダーだけ全件出ると混乱
+  // するため）。
+  const filteredDated = filtered.filter((e) => e.eventDate);
+  const filteredOndemand = filtered.filter((e) => !e.eventDate);
+  const eventsByDate = new Map<string, typeof filteredDated>();
+  for (const e of filteredDated) {
+    if (!e.eventDate) continue;
+    const list = eventsByDate.get(e.eventDate) ?? [];
+    list.push(e);
+    eventsByDate.set(e.eventDate, list);
+  }
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const startWeekday = firstOfMonth.getDay(); // 0=Sun
+  const calendarCells: (number | null)[] = [
+    ...Array.from({ length: startWeekday }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+  ];
+  function goMonth(diff: number) {
+    let y = viewYear;
+    let m = viewMonth + diff;
+    if (m < 0) {
+      m = 11;
+      y -= 1;
+    } else if (m > 11) {
+      m = 0;
+      y += 1;
+    }
+    setViewYear(y);
+    setViewMonth(m);
+    setSelectedDate(null);
+  }
+  const selectedEvents = selectedDate ? eventsByDate.get(selectedDate) ?? [] : [];
 
   return (
     <>
@@ -193,172 +409,132 @@ export default function EventExplorer({
       </div>
 
       <div className="card" style={{ alignItems: 'flex-start', gap: 10 }}>
-        <div className="answer-label" style={{ fontSize: 14 }}>
-          今参加できるイベント・セミナー（{filtered.length}件）
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: 8 }}>
+          <div className="answer-label" style={{ fontSize: 14 }}>
+            今参加できるイベント・セミナー（{filtered.length}件）
+          </div>
+          {/* 2027-01-01追加：「一覧表示とは別にカレンダー表示モードを作りたい」との
+              依頼を受けて、一覧／カレンダーの表示切り替えタブを追加。絞り込み
+              チップ（対象／開催形式／都道府県）と同じchip-tagの見た目に揃え、
+              独自のタブスタイルを新設しないようにした。 */}
+          <div className="chip-row" role="tablist" aria-label="表示方法">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'list'}
+              onClick={() => setViewMode('list')}
+              className={`chip chip-tag${viewMode === 'list' ? ' active' : ''}`}
+            >
+              一覧
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'calendar'}
+              onClick={() => setViewMode('calendar')}
+              className={`chip chip-tag${viewMode === 'calendar' ? ' active' : ''}`}
+            >
+              カレンダー
+            </button>
+          </div>
         </div>
+
         {filtered.length === 0 ? (
           <div className="muted">
             条件に一致するイベントは見つかりませんでした。絞り込みを変えてお試しください。
           </div>
-        ) : (
+        ) : viewMode === 'list' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-            {filtered.map((e) => {
-              const deadlineNote = formatDeadlineNote(e.applicationDeadline, todayJst);
-              return (
-                // 2026-12-08、以前は外部の申込ページ（e.url）に直接飛ぶリンクだったが、
-                // SEO対策として個別詳細ページ（/gakko/event/[id]）を新設したのに合わせて
-                // 内部リンクに変更した。外部の申込先は詳細ページ側の「申し込み・詳細は
-                // こちら」ボタンから開ける（app/gakko/event/[id]/page.tsx参照）。
-                <Link
-                  key={e.id}
-                  href={`/gakko/event/${e.id}`}
-                  // 2027-01-01、UI/UX改善（「見た目・デザインのトーン」「一覧カードの
-                  // 情報過多・見づらさ」への対応）：他のクリック可能カード（a.card）と
-                  // 同じホバー演出（浮き上がり＋枠線のアクセントカラー化）を
-                  // .event-list-rowで付与し、クリックできる見た目を一覧の他要素と
-                  // 統一した。
-                  className="event-list-row"
-                  style={{
-                    display: 'block',
-                    border: '1px solid var(--border)',
-                    borderRadius: 12,
-                    padding: '12px 14px',
-                    width: '100%',
-                    textDecoration: 'none',
-                    color: 'inherit',
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                    {/* 一覧にもチラシ画像のサムネイルを表示する（2026-12-13追加、
-                        「一覧にもアイコン出せるといいよねー」との指摘を受けて）。
-                        静的データ（手動収集分）は常にphotoUrlが無いため、会員投稿の
-                        イベントにのみ表示される。 */}
-                    {e.photoUrl && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={e.photoUrl}
-                        alt=""
-                        style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }}
-                      />
-                    )}
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                    <span
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        borderRadius: 999,
-                        background: e.target === 'professional' ? 'var(--slate-bg)' : 'var(--teal-bg)',
-                        color: e.target === 'professional' ? 'var(--slate-text)' : 'var(--teal-text)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {eventTargetLabel(e.target)}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        borderRadius: 999,
-                        background: 'var(--clay-bg)',
-                        color: 'var(--clay-text)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {eventFormatLabel(e.format)}
-                    </span>
-                    {e.fee === 0 ? (
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: 999,
-                          background: 'var(--moss-bg)',
-                          color: 'var(--moss-text)',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        無料
-                      </span>
-                    ) : e.fee === null ? (
-                      // 2026-12-29追加：一次情報に参加費の記載が見当たらない候補も、
-                      // 他の要件（不登校との関連・日時・会場・申込URL・運営主体）を
-                      // 満たしていれば掲載できるようにした（feeがnullの場合）。
-                      // 「無料」「有料」のどちらかに推測で寄せず、未確認であることが
-                      // 分かるバッジにする（具体的な案内はカード下部のfeeLabelを参照）。
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: 999,
-                          background: 'var(--slate-bg)',
-                          color: 'var(--slate-text)',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        参加費要確認
-                      </span>
-                    ) : (
-                      // 2026-12-08、UI改善：有料イベントはこれまでバッジが無く、本文末尾の
-                      // 「参加費：◯◯円」まで読まないと有料だと分からなかった。一覧を
-                      // ざっと流し見るだけで無料／有料が判別できるよう、金額そのもの
-                      // （feeLabelは「（税込）」等の注記を含み長いことがあるため）ではなく
-                      // 「有料」バッジのみ追加（具体額はカード下部のfeeLabelで引き続き表示）。
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: 999,
-                          background: 'var(--orange-bg)',
-                          color: 'var(--orange-text)',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        有料
-                      </span>
-                    )}
-                  </div>
-                  <div className="qtext" style={{ fontWeight: 700 }}>{e.title}</div>
-                  <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{e.organizer}</div>
-                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{e.eventDateLabel}</div>
-                  {deadlineNote && (
-                    <div
-                      className="muted"
-                      style={{
-                        fontSize: 12,
-                        marginTop: 2,
-                        fontWeight: e.applicationDeadline && e.applicationDeadline <= todayJst ? 700 : 400,
-                        color:
-                          e.applicationDeadline &&
-                          Math.round((new Date(e.applicationDeadline).getTime() - new Date(todayJst).getTime()) / 86400000) <= 3
-                            ? 'var(--clay-text)'
-                            : undefined,
-                      }}
-                    >
-                      {deadlineNote}
-                    </div>
-                  )}
-                  {/* 2027-01-01、「一覧カードの情報過多・見づらさ」への対応：説明文が
-                      長いイベントだとカードの縦幅がまちまちになり一覧全体が間延びして
-                      見えるため、2行でクランプした（詳細は個別ページで読める）。 */}
-                  <div className="qtext qtext-clamp-2" style={{ fontSize: 13, marginTop: 6 }}>{e.description}</div>
-                  <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
-                    参加費：{e.feeLabel}
-                    {e.prefecture ? `・会場：${e.prefecture}` : ''}
-                  </div>
-                  <div style={{ fontSize: 12, marginTop: 6, fontWeight: 700, color: 'var(--orange-text)' }}>
-                    詳細を見る ›
-                  </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+            {filtered.map((e) => (
+              <EventListItem key={e.id} e={e} todayJst={todayJst} />
+            ))}
+          </div>
+        ) : (
+          <div style={{ width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+              <button
+                type="button"
+                onClick={() => goMonth(-1)}
+                aria-label="前の月"
+                style={{ background: 'none', border: 'none', fontSize: 16, cursor: 'pointer', padding: '2px 8px', color: 'var(--main)' }}
+              >
+                ‹
+              </button>
+              <div style={{ fontWeight: 700, fontSize: 13, fontFamily: '"M PLUS Rounded 1c", sans-serif' }}>
+                {viewYear}年{viewMonth + 1}月
+              </div>
+              <button
+                type="button"
+                onClick={() => goMonth(1)}
+                aria-label="次の月"
+                style={{ background: 'none', border: 'none', fontSize: 16, cursor: 'pointer', padding: '2px 8px', color: 'var(--main)' }}
+              >
+                ›
+              </button>
+            </div>
+
+            <div className="events-calendar-grid">
+              {WEEKDAY_LABELS.map((w) => (
+                <div key={w} className="events-calendar-weekday">{w}</div>
+              ))}
+              {calendarCells.map((d, i) => {
+                if (d === null) return <div key={`blank-${i}`} />;
+                const key = toDateKey(viewYear, viewMonth, d);
+                const dayEvents = eventsByDate.get(key);
+                const isToday = key === todayJst;
+                const isSelected = key === selectedDate;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    disabled={!dayEvents}
+                    onClick={() => setSelectedDate(isSelected ? null : key)}
+                    className="events-calendar-day"
+                    style={{
+                      background: isSelected ? 'var(--main)' : dayEvents ? 'var(--orange-bg)' : 'transparent',
+                      color: isSelected ? '#fff' : dayEvents ? 'var(--orange-text)' : isToday ? 'var(--main)' : 'var(--muted)',
+                      fontWeight: dayEvents || isToday ? 700 : 400,
+                      border: isToday && !isSelected ? '1.5px solid var(--main)' : '1.5px solid transparent',
+                      cursor: dayEvents ? 'pointer' : 'default',
+                    }}
+                  >
+                    {d}
+                    {dayEvents && <span className="events-calendar-dot" style={{ background: isSelected ? '#fff' : 'var(--orange-text)' }} />}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', marginTop: 12 }}>
+              {selectedDate ? (
+                selectedEvents.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 13 }}>この日のイベントはありません。</div>
+                ) : (
+                  <>
+                    <div className="muted" style={{ fontSize: 12 }}>{selectedDate}のイベント</div>
+                    {selectedEvents.map((e) => (
+                      <EventListItem key={e.id} e={e} todayJst={todayJst} />
+                    ))}
+                  </>
+                )
+              ) : (
+                <div className="muted" style={{ fontSize: 13 }}>
+                  日付を選ぶと、その日のイベントがここに表示されます（絞り込み条件は一覧と共通です）。
+                </div>
+              )}
+
+              {/* オンデマンド（開催日未確定）のイベントはカレンダー上に出せないため、
+                  日付選択の有無にかかわらず常にここに表示する。 */}
+              {filteredOndemand.length > 0 && (
+                <>
+                  <div style={{ borderTop: '1px solid var(--border)', width: '100%', marginTop: 4 }} />
+                  <div className="muted" style={{ fontSize: 12 }}>いつでも参加できる（オンデマンド）</div>
+                  {filteredOndemand.map((e) => (
+                    <EventListItem key={e.id} e={e} todayJst={todayJst} />
+                  ))}
+                </>
+              )}
+            </div>
           </div>
         )}
       </div>
