@@ -247,9 +247,16 @@ export default function HomeClient({
   // @media (min-width: 960px) と合わせている）以上の画面幅では、この機能を
   // 導入した当初の件数（8件。スマホ向けに5→3と縮小する前の値）をPC版の
   // 標準件数として使う。SSR時はモバイル扱い（3件）にしておき、マウント後に
-  // 実際の画面幅を見てPC側ならvisibleCount/PAGE_SIZEを8件相当に切り替える。
+  // 実際の画面幅を見てPC側ならvisibleCount/PAGE_SIZEを切り替える。
+  //
+  // 【2027-01-01追記】PC版は右カラム（PcSidebar、多数のミニリストを縦に並べた
+  // 構成）の方が左カラム（この「みんなの投稿」欄）より丈が長く、左カラムが
+  // 「もっと見る」ボタンの少し下（専門家募集バナーの後）で終わってしまうため、
+  // その下に大きな余白ができていた。「パソコンの場合、みんなの投稿もうちょっと
+  // 出してもいいかもね、再度バナーの長さと同じになるくらい」との指摘を受けて、
+  // PC版の初期表示件数を8→16に増やし、右カラムとの丈の差を縮めた。
   const MOBILE_PAGE_SIZE = 3;
-  const PC_PAGE_SIZE = 8;
+  const PC_PAGE_SIZE = 16;
   const [isPc, setIsPc] = useState(false);
   useEffect(() => {
     const mql = window.matchMedia('(min-width: 960px)');
