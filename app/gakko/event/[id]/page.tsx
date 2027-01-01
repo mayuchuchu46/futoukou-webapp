@@ -186,13 +186,16 @@ export default async function EventDetailPage({
               {eventTargetLabel(event.target)}
             </span>
             <span
+              /* 2027-01-01、一覧カード（EventExplorer.tsx）側は既に「この茶色は
+                 やめたい」との指摘でclay→lilacに変更済みだったが、詳細ページ側の
+                 同じバッジの変更が漏れていたため、ここでも揃えた。 */
               style={{
                 fontSize: 11,
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 999,
-                background: 'var(--clay-bg)',
-                color: 'var(--clay-text)',
+                background: 'var(--lilac-bg)',
+                color: 'var(--lilac-text)',
                 whiteSpace: 'nowrap',
               }}
             >
