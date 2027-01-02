@@ -6,6 +6,7 @@
 // 施設・学校自身がfacility_info_submissionsの提案フォームからアップロードし、
 // 運営の承認を経て公開した写真のみを表示する。公開バケット（facility-photos）に保存。
 import { getSupabaseAdmin } from '@/lib/supabase';
+import { optimizeImageForUpload } from '@/lib/imageOptimize';
 
 export const FACILITY_PHOTO_BUCKET = 'facility-photos';
 
@@ -20,13 +21,13 @@ export function isAllowedFacilityPhotoType(type: string): boolean {
 // submissionId（facility_info_submissionsの行id）ごとにパスを固定し、公開URLを返す。
 export async function uploadFacilityPhoto(submissionId: string, file: File): Promise<string> {
   const supabase = getSupabaseAdmin();
-  const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg';
+  const rawBuffer = Buffer.from(await file.arrayBuffer());
+  const { buffer, contentType, ext } = await optimizeImageForUpload(rawBuffer, { maxWidth: 1600 });
   const path = `${submissionId}/photo.${ext}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
 
   const { error } = await supabase.storage
     .from(FACILITY_PHOTO_BUCKET)
-    .upload(path, buffer, { contentType: file.type, upsert: true });
+    .upload(path, buffer, { contentType, upsert: true });
 
   if (error) throw error;
 
