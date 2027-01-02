@@ -26,8 +26,33 @@ async function countSince(filters: { authorId?: string; ip?: string; requestType
 const AI_CONSULT_USER_DAILY_LIMIT = 10;
 const AI_CONSULT_IP_DAILY_LIMIT = 20;
 
+// 2027-01-02追加：上記の1日単位の上限とは別に、短時間の連続投稿（スクリプトによる
+// 連打）だけを狙い撃ちでブロックするスロットル。公開相談フィードにスパム的な
+// 【テスト投稿】が複数件混入した件（1日の上限には遠く及ばない件数だったため、
+// 既存の日次上限では防げなかった）を受けて追加。人間がフォームに記入して送信する
+// 間隔としては不自然に短い秒数だけを対象にするので、通常利用への影響はほぼない。
+const AI_CONSULT_BURST_INTERVAL_SECONDS = 20;
+
 export async function checkAiConsultRateLimit(authorId: string, ip: string | null): Promise<LimitResult> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const burstSince = new Date(Date.now() - AI_CONSULT_BURST_INTERVAL_SECONDS * 1000).toISOString();
+
+  const burstCount = await countSince({ authorId, requestType: 'ai', onlyType: true }, burstSince);
+  if (burstCount >= 1) {
+    return {
+      ok: false,
+      message: '連続でのご利用が検知されました。少し間隔をあけてから再度お試しください。',
+    };
+  }
+  if (ip) {
+    const ipBurstCount = await countSince({ ip, requestType: 'ai', onlyType: true }, burstSince);
+    if (ipBurstCount >= 1) {
+      return {
+        ok: false,
+        message: '連続でのご利用が検知されました。少し間隔をあけてから再度お試しください。',
+      };
+    }
+  }
 
   const globalCount = await countSince({ requestType: 'ai', onlyType: true }, since);
   if (globalCount >= 300) {
