@@ -4,6 +4,7 @@
 // 誰でも閲覧できる前提の情報なので、公開バケット（expert-photos、public: true）に保存し、
 // Supabaseの公開URL（getPublicUrl）をそのまま experts.photo_url に入れる。
 import { getSupabaseAdmin } from '@/lib/supabase';
+import { optimizeImageForUpload } from '@/lib/imageOptimize';
 
 export const EXPERT_PHOTO_BUCKET = 'expert-photos';
 
@@ -22,13 +23,17 @@ export function isAllowedPhotoType(type: string): boolean {
 // 誘導するために設定する画像）を共存させている。
 async function uploadExpertImage(expertId: string, file: File, kind: 'photo' | 'banner'): Promise<string> {
   const supabase = getSupabaseAdmin();
-  const ext = file.name.includes('.') ? file.name.split('.').pop() : 'jpg';
+  const rawBuffer = Buffer.from(await file.arrayBuffer());
+  // プロフィール写真（アイコン）は800pxもあれば一覧・詳細どちらでも十分な解像度。
+  // バナーはリンク誘導用の横長画像なので、もう少し余裕を持たせて1600px。
+  const { buffer, contentType, ext } = await optimizeImageForUpload(rawBuffer, {
+    maxWidth: kind === 'banner' ? 1600 : 800,
+  });
   const path = `${expertId}/${kind}.${ext}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
 
   const { error } = await supabase.storage
     .from(EXPERT_PHOTO_BUCKET)
-    .upload(path, buffer, { contentType: file.type, upsert: true });
+    .upload(path, buffer, { contentType, upsert: true });
 
   if (error) throw error;
 
